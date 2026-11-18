@@ -37,14 +37,21 @@
   <link rel="icon" href="/v2/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/v2/apple-touch-icon.png">
   <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/v2/assets/site.css?v=ffdf801712">
+  <link rel="stylesheet" href="/v2/assets/site.css?v=17eddd6179">
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/v2/*"},"eagerness":"moderate"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jeffery Ho","url":"https://jefferyho.com/v2/","alternateName":"Jeffery","image":"https://jefferyho.com/v2/avatar.png","jobTitle":"高级产品设计师","description":"Jeffery Ho，深圳的高级产品设计师，做智能猫砂机、喂食器、扫地机器人、割草机等智能硬件的软件体验。这里记录设计、科技与阅读。","address":{"@type":"PostalAddress","addressLocality":"深圳","addressCountry":"CN"},"sameAs":["https://quaily.com/jefferystudio"]}</script>
 </head>
 <body>
-  <header class="top">
+  <header class="top" data-top>
     <div class="wrap">
       <a class="brand" href="/v2/"><img class="brand-mark" src="/v2/favicon.png" width="24" height="24" alt="">Jeffery Ho</a>
+      <nav class="nav" id="site-nav" aria-label="主导航">
+          <a href="/v2/#thoughts" data-nav="thoughts">想法</a>
+          <a href="/v2/#public" data-nav="public">公开分享</a>
+          <a href="/v2/#projects" data-nav="projects">项目</a>
+          <a href="/v2/#photography" data-nav="photography">摄影</a>
+          <a href="/v2/#about" data-nav="about">关于</a>
+      </nav>
       <div class="tools">
         <a class="tool" href="/v2/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
         <button class="tool" type="button" data-theme-toggle data-label-system="主题：跟随系统" data-label-light="主题：浅色" data-label-dark="主题：深色" aria-label="主题：跟随系统">
@@ -52,11 +59,14 @@
       <svg class="icon icon-light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
       <svg class="icon icon-dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
         </button>
+        <button class="tool menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="菜单">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M2.5 5.5h11"/><path class="l2" d="M2.5 10.5h11"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap home">
     <section class="hero">
       <img class="avatar" src="/v2/avatar.png" width="96" height="96" alt="Jeffery 的插画头像">
       <h1>Jeffery Ho</h1>
@@ -74,17 +84,12 @@
       </div>
     </section>
 
-    <div class="filters" role="group" aria-label="按类别筛选">
-      <button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button>
-      <button class="filter" type="button" data-filter="thoughts" aria-pressed="false">想法</button>
-      <button class="filter" type="button" data-filter="public" aria-pressed="false">公开分享</button>
-      <button class="filter" type="button" data-filter="projects" aria-pressed="false">项目</button>
-      <button class="filter" type="button" data-filter="photography" aria-pressed="false">摄影</button>
-      <button class="filter" type="button" data-filter="about" aria-pressed="false">关于</button>
-    </div>
-
-    <section class="section" id="thoughts" data-cat="thoughts" aria-labelledby="h-thoughts">
+    <section class="section" id="thoughts" data-section="thoughts" aria-labelledby="h-thoughts">
+      <div class="section-head">
         <h2 id="h-thoughts">想法</h2>
+        <span class="count">8</span>
+      </div>
+      <div class="section-body">
         <ul class="list">
           <li><a href="/v2/writing/meditation/"><span class="item-title">离冥想最近的一次“接触”</span><span class="item-meta"><time datetime="2026-05-19">2026.05.19</time></span></a></li>
           <li><a href="/v2/writing/before-turning-thirty/"><span class="item-title">写在 30 岁前夕</span><span class="item-meta"><time datetime="2025-10-15">2025.10.15</time></span></a></li>
@@ -95,19 +100,29 @@
           <li><a href="/v2/writing/weekly-20/"><span class="item-title">Weekly 20 从内容分发到工具体验</span><span class="item-meta"><time datetime="2022-07-31">2022.07.31</time></span></a></li>
           <li><a href="/v2/writing/weekly-19/"><span class="item-title">Weekly 19 设计师的面试官心得</span><span class="item-meta"><time datetime="2022-06-18">2022.06.18</time></span></a></li>
         </ul>
+      </div>
     </section>
 
-    <section class="section" id="public" data-cat="public" aria-labelledby="h-public">
+    <section class="section" id="public" data-section="public" aria-labelledby="h-public">
+      <div class="section-head">
         <h2 id="h-public">公开分享</h2>
+        <span class="count">3</span>
+      </div>
+      <div class="section-body">
         <ul class="list">
           <li><a href="/v2/writing/wwdc26/"><span class="item-title">WWDC26 观后感（设计吐槽 &amp; 期待）</span><span class="item-meta"><time datetime="2026-06-10">2026.06.10</time></span></a></li>
           <li><a href="/v2/writing/my-recording-stack/"><span class="item-title">我的记录战队：flomo + 语雀 + Notion</span><span class="item-meta">小红书 · <time datetime="2022-10-08">2022.10.08</time></span></a></li>
           <li><a href="/v2/writing/flomo-notion-yuque/"><span class="item-title">我的 flomo 心得，及 Notion、语雀、flomo 如何搭配使用</span><span class="item-meta">微信公众号 · <time datetime="2020-12-13">2020.12.13</time></span></a></li>
         </ul>
+      </div>
     </section>
 
-    <section class="section" id="projects" data-cat="projects" aria-labelledby="h-projects">
+    <section class="section" id="projects" data-section="projects" aria-labelledby="h-projects">
+      <div class="section-head">
         <h2 id="h-projects">项目</h2>
+        <span class="count">10</span>
+      </div>
+      <div class="section-body">
         <div class="grid">
           <a class="card" href="/v2/projects/rereading-hig/">
             <div class="card-visual"><img src="/v2/covers/hig.jpg" alt="" width="1000" height="562" loading="lazy" decoding="async"></div>
@@ -160,10 +175,15 @@
             <p>提案</p>
           </a>
         </div>
+      </div>
     </section>
 
-    <section class="section" id="photography" data-cat="photography" aria-labelledby="h-photography">
+    <section class="section" id="photography" data-section="photography" aria-labelledby="h-photography">
+      <div class="section-head">
         <h2 id="h-photography">摄影</h2>
+        <span class="count">2</span>
+      </div>
+      <div class="section-body">
         <div class="grid">
           <a class="card" href="/v2/photography/nothing-ear-1/">
             <div class="card-visual"><img src="/v2/covers/nothing-ear.jpg" alt="" width="1000" height="562" loading="lazy" decoding="async"></div>
@@ -176,15 +196,21 @@
             <p>Interiors 类别入围</p>
           </a>
         </div>
+      </div>
     </section>
 
-    <section class="section" id="about" data-cat="about" aria-labelledby="h-about">
+    <section class="section" id="about" data-section="about" aria-labelledby="h-about">
+      <div class="section-head">
         <h2 id="h-about">关于</h2>
+        <span class="count">3</span>
+      </div>
+      <div class="section-body">
         <ul class="list">
           <li><a href="/v2/about/personal-manual/"><span class="item-title">个人说明书</span><span class="item-meta"><time datetime="2022-09-23">2022.09.23</time></span></a></li>
           <li><a href="/v2/about/personal-swot/"><span class="item-title">基于 SWOT 分析自己</span><span class="item-meta"><time datetime="2022-09-23">2022.09.23</time></span></a></li>
           <li><a href="/v2/about/creativity-questions/"><span class="item-title">和创造力有关的 6 个问题</span><span class="item-meta"><time datetime="2022-09-23">2022.09.23</time></span></a></li>
         </ul>
+      </div>
     </section>
   </main>
 
@@ -199,6 +225,6 @@
       </nav>
     </div>
   </footer>
-  <script src="/v2/assets/site.js?v=30ce5ca586" defer></script>
+  <script src="/v2/assets/site.js?v=996361fab6" defer></script>
 </body>
 </html>

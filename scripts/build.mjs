@@ -84,8 +84,9 @@ const i18n = {
       "喜欢创造和整理。如果你有好的软件机会，欢迎找我喝杯咖啡。",
     ],
     sections: { thoughts: "想法", public: "公开分享", projects: "项目", photography: "摄影", about: "关于" },
-    all: "全部",
-    filterLabel: "按类别筛选",
+    nav: "主导航",
+    menu: "菜单",
+    toc: "本页目录",
     other: { href: `${BASE}en/`, label: "EN", lang: "en", aria: "Switch to English" },
     theme: { system: "主题：跟随系统", light: "主题：浅色", dark: "主题：深色" },
     avatarAlt: "Jeffery 的插画头像",
@@ -110,8 +111,9 @@ const i18n = {
       "I love making and organizing things. If you have an interesting software opportunity, let’s grab a coffee.",
     ],
     sections: { thoughts: "Thoughts", public: "In public", projects: "Projects", photography: "Photography", about: "About" },
-    all: "All",
-    filterLabel: "Filter by category",
+    nav: "Main",
+    menu: "Menu",
+    toc: "On this page",
     other: { href: BASE, label: "中文", lang: "zh-CN", aria: "切换到中文" },
     theme: { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" },
     avatarAlt: "Illustrated portrait of Jeffery",
@@ -174,16 +176,28 @@ function head({ t, title, description, url, image, alternates, type, jsonld, ext
 </head>`;
 }
 
-function header(t, { langToggle }) {
+const ORDER = ["thoughts", "public", "projects", "photography", "about"];
+
+function header(t, { langToggle, current }) {
   const toggle = langToggle
     ? `
         <a class="tool" href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}" aria-label="${esc(t.other.aria)}">${t.other.label}</a>`
     : "";
-  return `  <header class="top">
+  // On the homepage the links scroll to sections (site.js marks the visible one); elsewhere they mark the page's section.
+  const links = ORDER.map(
+    (k) => `          <a href="${t.path}#${k}" data-nav="${k}"${k === current ? ' aria-current="true"' : ""}>${esc(t.sections[k])}</a>`
+  ).join("\n");
+  return `  <header class="top" data-top>
     <div class="wrap">
       <a class="brand" href="${t.path}"><img class="brand-mark" src="${BASE}favicon.png" width="24" height="24" alt="">Jeffery Ho</a>
+      <nav class="nav" id="site-nav" aria-label="${esc(t.nav)}">
+${links}
+      </nav>
       <div class="tools">${toggle}
         <button class="tool" type="button" data-theme-toggle data-label-system="${esc(t.theme.system)}" data-label-light="${esc(t.theme.light)}" data-label-dark="${esc(t.theme.dark)}" aria-label="${esc(t.theme.system)}">${ICONS}
+        </button>
+        <button class="tool menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="${esc(t.menu)}">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M2.5 5.5h11"/><path class="l2" d="M2.5 10.5h11"/></svg>
         </button>
       </div>
     </div>
@@ -233,7 +247,7 @@ ${items
 
 function homePage(lang) {
   const t = i18n[lang];
-  const order = ["thoughts", "public", "projects", "photography", "about"];
+  const order = ORDER;
   const body = {
     thoughts: list(home.thoughts, t, lang),
     public: list(home.public, t, lang),
@@ -262,7 +276,7 @@ ${head({ t, title: t.title, description: t.description, url: SITE + t.path, imag
 <body>
 ${header(t, { langToggle: true })}
 
-  <main class="wrap">
+  <main class="wrap home">
     <section class="hero">
       <img class="avatar" src="${BASE}avatar.png" width="96" height="96" alt="${esc(t.avatarAlt)}">
       <h1>Jeffery Ho</h1>
@@ -275,16 +289,16 @@ ${follow.map((f) => `        <a class="chip" href="${esc(f.url)}">${esc(f[lang])
       </div>
     </section>
 
-    <div class="filters" role="group" aria-label="${esc(t.filterLabel)}">
-      <button class="filter" type="button" data-filter="all" aria-pressed="true">${esc(t.all)}</button>
-${order.map((k) => `      <button class="filter" type="button" data-filter="${k}" aria-pressed="false">${esc(t.sections[k])}</button>`).join("\n")}
-    </div>
-
 ${order
   .map(
-    (k) => `    <section class="section" id="${k}" data-cat="${k}" aria-labelledby="h-${k}">
+    (k) => `    <section class="section" id="${k}" data-section="${k}" aria-labelledby="h-${k}">
+      <div class="section-head">
         <h2 id="h-${k}">${esc(t.sections[k])}</h2>
+        <span class="count">${home[k].length}</span>
+      </div>
+      <div class="section-body">
         ${body[k]}
+      </div>
     </section>`
   )
   .join("\n\n")}
@@ -317,6 +331,40 @@ ${chapters.map((c) => `  <li><a href="${urlOf(c)}"><span class="item-title">${es
 </ol>`;
 }
 
+// Gives each prose h2/h3 an id and returns the outline for the "on this page" rail.
+function outline(html) {
+  const items = [];
+  const out = html.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => {
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    if (!text) return m;
+    const id = `s-${items.length + 1}`;
+    items.push({ tag, id, text });
+    return `<${tag} id="${id}"${attrs}>${inner}</${tag}>`;
+  });
+  return { html: out, items };
+}
+
+function tocRail(items, t) {
+  if (items.length < 3) return "";
+  return `<nav class="toc" aria-label="${esc(t.toc)}">
+        <p class="rail-title">${esc(t.toc)}</p>
+        <ul>
+${items.map((h) => `          <li class="toc-${h.tag}"><a href="#${h.id}" data-toc>${h.text}</a></li>`).join("\n")}
+        </ul>
+      </nav>`;
+}
+
+function chapterRail(p) {
+  const index = bySlug["rereading-hig"];
+  const link = (c, label) => `          <li><a href="${urlOf(c)}"${c === p ? ' aria-current="page"' : ""}>${esc(label)}</a></li>`;
+  return `<nav class="side-nav" aria-label="${esc(index.zh)}">
+        <p class="rail-title"><a href="${urlOf(index)}">${esc(index.zh)}</a></p>
+        <ul>
+${[link(index, "概览"), ...chapters.map((c) => link(c, c.zh))].join("\n")}
+        </ul>
+      </nav>`;
+}
+
 function crumbs(p) {
   const t = i18n.zh;
   const section = p.section === "writing" ? p.group : p.section;
@@ -334,7 +382,7 @@ function articlePage(p) {
     resolveLink: resolver(p),
     collection: (n) => (p.slug === "rereading-hig" ? chapterList() : null),
   };
-  const bodyHtml = renderBlocks(d.body, ctx);
+  const { html: bodyHtml, items: headings } = outline(renderBlocks(d.body, ctx));
   const text = textOf(d.body);
   const description = p.summary ?? (text ? text.slice(0, 110) + (text.length > 110 ? "…" : "") : `${p.zh} · Jeffery Ho`);
   const img = firstImage(d.body);
@@ -387,9 +435,13 @@ function articlePage(p) {
 <html lang="zh-CN">
 ${head({ t, title: `${p.zh} · Jeffery Ho`, description, url, image, alternates: false, type: "article", jsonld, extra })}
 <body>
-${header(t, { langToggle: false })}
+${header(t, { langToggle: false, current: p.section === "writing" ? p.group : p.section })}
 
-  <main class="wrap article">
+  <div class="wrap doc">
+    <aside class="rail rail-left">
+      ${p.parent === "rereading-hig" || p.slug === "rereading-hig" ? chapterRail(p) : ""}
+    </aside>
+  <main class="article">
     ${crumbs(p)}
     <header class="article-head">
       <h1>${esc(p.zh)}</h1>
@@ -404,6 +456,10 @@ ${bodyHtml}
     ${external}
     ${pager}
   </main>
+    <aside class="rail rail-right">
+      ${tocRail(headings, t)}
+    </aside>
+  </div>
 
 ${footer("zh")}
 </body>

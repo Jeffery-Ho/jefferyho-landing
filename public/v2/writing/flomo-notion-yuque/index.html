@@ -34,25 +34,39 @@
   <link rel="icon" href="/v2/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/v2/apple-touch-icon.png">
   <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/v2/assets/site.css?v=ffdf801712">
+  <link rel="stylesheet" href="/v2/assets/site.css?v=17eddd6179">
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/v2/*"},"eagerness":"moderate"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我的 flomo 心得，及 Notion、语雀、flomo 如何搭配使用","description":"分享我的几个数据：使用flomo 27 天，累计 57 个memo，连续达成率100%。 下面会从WHY-HOW-WHAT来讲一下我在flomo这些天的使用体验。 1 WHY flomo？ 首先说下背景，我是一名体验设计…","url":"https://jefferyho.com/v2/writing/flomo-notion-yuque/","image":"https://jefferyho.com/v2/media/flomo-notion-yuque/01.jpg","inLanguage":"zh-CN","datePublished":"2020-12-13","dateModified":"2025-10-16","author":{"@type":"Person","name":"Jeffery Ho","url":"https://jefferyho.com/v2/"}}</script>
 </head>
 <body>
-  <header class="top">
+  <header class="top" data-top>
     <div class="wrap">
       <a class="brand" href="/v2/"><img class="brand-mark" src="/v2/favicon.png" width="24" height="24" alt="">Jeffery Ho</a>
+      <nav class="nav" id="site-nav" aria-label="主导航">
+          <a href="/v2/#thoughts" data-nav="thoughts">想法</a>
+          <a href="/v2/#public" data-nav="public" aria-current="true">公开分享</a>
+          <a href="/v2/#projects" data-nav="projects">项目</a>
+          <a href="/v2/#photography" data-nav="photography">摄影</a>
+          <a href="/v2/#about" data-nav="about">关于</a>
+      </nav>
       <div class="tools">
         <button class="tool" type="button" data-theme-toggle data-label-system="主题：跟随系统" data-label-light="主题：浅色" data-label-dark="主题：深色" aria-label="主题：跟随系统">
       <svg class="icon icon-system" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="8.5" rx="1.5"/><path d="M5.5 13.5h5"/></svg>
       <svg class="icon icon-light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
       <svg class="icon icon-dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
         </button>
+        <button class="tool menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="菜单">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M2.5 5.5h11"/><path class="l2" d="M2.5 10.5h11"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap article">
+  <div class="wrap doc">
+    <aside class="rail rail-left">
+      
+    </aside>
+  <main class="article">
     <nav class="crumbs" aria-label="面包屑"><a href="/v2/#public">公开分享</a></nav>
     <header class="article-head">
       <h1>我的 flomo 心得，及 Notion、语雀、flomo 如何搭配使用</h1>
@@ -64,19 +78,19 @@
 
 <p>分享我的几个数据：使用flomo 27 天，累计 57 个memo，连续达成率100%。</p>
 <p>下面会从WHY-HOW-WHAT来讲一下我在flomo这些天的使用体验。</p>
-<h2>1 WHY flomo？</h2>
+<h2 id="s-1">1 WHY flomo？</h2>
 <p>首先说下背景，我是一名体验设计师，日常记录想法💡对我来说属于思维沉淀的一个过程。</p>
 <p>我最开始应该是在产品沉思录上看到这款产品，其实一直苦于寻找一款足够“轻”的记录工具，在“轻”这一点上，我认为flomo做到了以下两点：</p>
 <p><strong>1.“记录”这个行为本身足够轻</strong><br>Flomo可以与我们的微信进行联动，通过订阅flomo的服务号，我们就可以像给文件传输助手发消息一样把内容发布到我们的flomo信息流上。<br>这个功能，重新调整了我们的记录路径，从以往的<br>打开某个app或者网页——找到发布按钮——点击输入框——开始编辑<br>类似这样的一个流程，调整到<br>微信内找到flomo服务号——点击进入——点击输入框——开始编辑<br>如果你刚好把flomo服务号置顶在你的聊天列表上，那么路径上还可以省去”通过搜索寻找flomo“这一步；<br>这样的一个操作路径，与我们日常的微信聊天方式非常类似，我觉得这是flomo这个功能做得很取巧的一步，正因为很接近我们的日常习惯，所以才显示足够”轻“，非常感谢flomo团队的努力。</p>
 <p><strong>2.“查看”这个行为足够轻</strong><br>在flomo上，我们所有的消息都直接以信息流的形式呈现在首页，你说关于消息主体这块儿，还有没有二级页面？没有，就是这么简单直接。</p>
 <p>除此之外，flomo左上角的成就网格，每天只要写上一个memo，就可以点亮一个格子，并且当天记录越多，格子颜色也会越深，我可以直观看到我的记录从无——有——多的变化过程，并且这个位置在用户视觉动线的起点，用户每次进来第一时间都会看到这个成就，可以刺激用户多做记录。</p>
 <p>以上的“轻”和“成就”，就是我开始使用flomo的理由。</p>
-<h2>2 HOW flomo？</h2>
+<h2 id="s-2">2 HOW flomo？</h2>
 <p>我日常的使用场景大多发生在移动环境中，因此我用得最多的是微信输入和app(严格来说是PWA)上，对我来说，记录一般会发生在早晚通勤、午间和周末午间，记录内容必须遵循以下特点：</p>
 <p>1.原创，非原创的想法对我来说记录下来没有意义，这些想法通常来源于我对环境、行业、职业、个人的思考；</p>
 <p>2.感兴趣，我认为要开始一件事情首先是需要对它“感兴趣”，当我开始对某几个领域感兴趣之后，我才会以这些领域为圆心，画圆，把这个圆，不断扩大；</p>
 <p><strong>3.无负担，我每天只会记录1-2条，这是现阶段最符合我的生活节奏的一个数量，我认为“记录”这个事情本身必须无负担，当我觉得我需要记录我的想法，我会打开flomo，这是“习惯”；但如果我为了保持记录而“提醒”了自己去开始创造想法并且记录，这就成了“任务”，也就成为了一个有终点的计划。</strong><br>我认为这对“想法”本身，不是好的“养成”方式。</p>
-<h2>3 WHAT flomo？</h2>
+<h2 id="s-3">3 WHAT flomo？</h2>
 <p>我目前用于记录的工具有三个：</p>
 <p>Notion：用于编辑我的个人博客(jefferyho.com)，并且对外发布，这里会有我经过沉淀之后的思考，属于“重”型记录工具；</p>
 <p>语雀：用于搜集我日常感兴趣的文章，以及发布我个人结构化后的思考，使用它是因为它在文档编辑的格式支持上很友好，也支持markdown，并且注重“知识库”的概念，我很尊重语雀团队对这个形态所做的一切；</p>
@@ -91,6 +105,17 @@
     <a class="n-card n-card-source" href="https://mp.weixin.qq.com/s/gye5hmJsBTA2ZdWDW39gpw" rel="noopener" target="_blank"><span class="n-card-title">原文发布于 · 微信公众号「flomo浮墨笔记」</span><span class="n-card-host">mp.weixin.qq.com</span></a>
     
   </main>
+    <aside class="rail rail-right">
+      <nav class="toc" aria-label="本页目录">
+        <p class="rail-title">本页目录</p>
+        <ul>
+          <li class="toc-h2"><a href="#s-1" data-toc>1 WHY flomo？</a></li>
+          <li class="toc-h2"><a href="#s-2" data-toc>2 HOW flomo？</a></li>
+          <li class="toc-h2"><a href="#s-3" data-toc>3 WHAT flomo？</a></li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
 
   <footer class="foot">
     <div class="wrap">
@@ -103,6 +128,6 @@
       </nav>
     </div>
   </footer>
-  <script src="/v2/assets/site.js?v=30ce5ca586" defer></script>
+  <script src="/v2/assets/site.js?v=996361fab6" defer></script>
 </body>
 </html>

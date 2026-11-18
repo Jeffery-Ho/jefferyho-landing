@@ -34,25 +34,39 @@
   <link rel="icon" href="/v2/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/v2/apple-touch-icon.png">
   <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/v2/assets/site.css?v=ffdf801712">
+  <link rel="stylesheet" href="/v2/assets/site.css?v=17eddd6179">
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/v2/*"},"eagerness":"moderate"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","headline":"Telegram 设计分享频道","description":"在 Telegram 持续整理和分享设计、产品与工具信息。","url":"https://jefferyho.com/v2/projects/telegram-design-channel/","image":"https://jefferyho.com/v2/media/telegram-design-channel/01.jpg","inLanguage":"zh-CN","datePublished":"2022-10-08","dateModified":"2025-10-16","author":{"@type":"Person","name":"Jeffery Ho","url":"https://jefferyho.com/v2/"}}</script>
 </head>
 <body>
-  <header class="top">
+  <header class="top" data-top>
     <div class="wrap">
       <a class="brand" href="/v2/"><img class="brand-mark" src="/v2/favicon.png" width="24" height="24" alt="">Jeffery Ho</a>
+      <nav class="nav" id="site-nav" aria-label="主导航">
+          <a href="/v2/#thoughts" data-nav="thoughts">想法</a>
+          <a href="/v2/#public" data-nav="public">公开分享</a>
+          <a href="/v2/#projects" data-nav="projects" aria-current="true">项目</a>
+          <a href="/v2/#photography" data-nav="photography">摄影</a>
+          <a href="/v2/#about" data-nav="about">关于</a>
+      </nav>
       <div class="tools">
         <button class="tool" type="button" data-theme-toggle data-label-system="主题：跟随系统" data-label-light="主题：浅色" data-label-dark="主题：深色" aria-label="主题：跟随系统">
       <svg class="icon icon-system" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="8.5" rx="1.5"/><path d="M5.5 13.5h5"/></svg>
       <svg class="icon icon-light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
       <svg class="icon icon-dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
         </button>
+        <button class="tool menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="菜单">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M2.5 5.5h11"/><path class="l2" d="M2.5 10.5h11"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap article">
+  <div class="wrap doc">
+    <aside class="rail rail-left">
+      
+    </aside>
+  <main class="article">
     <nav class="crumbs" aria-label="面包屑"><a href="/v2/#projects">项目</a></nav>
     <header class="article-head">
       <h1>Telegram 设计分享频道</h1>
@@ -69,6 +83,10 @@
     
     
   </main>
+    <aside class="rail rail-right">
+      
+    </aside>
+  </div>
 
   <footer class="foot">
     <div class="wrap">
@@ -81,6 +99,6 @@
       </nav>
     </div>
   </footer>
-  <script src="/v2/assets/site.js?v=30ce5ca586" defer></script>
+  <script src="/v2/assets/site.js?v=996361fab6" defer></script>
 </body>
 </html>
