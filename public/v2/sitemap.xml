@@ -2,17 +2,87 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jefferyho.com/v2/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/"/>
   </url>
   <url>
     <loc>https://jefferyho.com/v2/en/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/projects/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/projects/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/en/projects/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/projects/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/writing/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/writing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/writing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/writing/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/en/writing/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/writing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/writing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/writing/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/photography/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/photography/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/photography/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/photography/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/en/photography/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/photography/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/photography/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/photography/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/tools/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/tools/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/tools/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/en/tools/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/tools/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/tools/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/map/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/map/"/>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/en/map/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jefferyho.com/v2/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jefferyho.com/v2/en/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jefferyho.com/v2/map/"/>
   </url>
   <url>
     <loc>https://jefferyho.com/v2/projects/rereading-hig/</loc>
@@ -25,6 +95,10 @@
   <url>
     <loc>https://jefferyho.com/v2/projects/telegram-design-channel/</loc>
     <lastmod>2025-10-16</lastmod>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/projects/smart-litter-box/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://jefferyho.com/v2/projects/iot-open-platform/</loc>
@@ -105,6 +179,10 @@
   <url>
     <loc>https://jefferyho.com/v2/writing/weekly-19/</loc>
     <lastmod>2025-10-16</lastmod>
+  </url>
+  <url>
+    <loc>https://jefferyho.com/v2/writing/polaris-story/</loc>
+    <lastmod>2026-10-08</lastmod>
   </url>
   <url>
     <loc>https://jefferyho.com/v2/writing/wwdc26/</loc>

@@ -19,12 +19,13 @@ Never add the catch-all routes here, and list the zone's routes after each deplo
 
 | Path | Purpose |
 | --- | --- |
-| `content/pages.mjs` | Every migrated page: Notion ID, section, slug, titles, summary, project facts, cover |
+| `content/pages.mjs` | Every migrated page: Notion ID, section, slug, titles, summary, project facts, cover; plus `ventures` (independent products on their own sites) and `independentSlugs` |
 | `content/notion/<id>.json` | Page bodies pulled from Notion (simplified block tree) |
 | `content/external/<id>.json` | Imported originals for pages whose Notion body only links out (Quaily, WeChat); used when the Notion body is empty |
 | `scripts/notion-sync.mjs` | Pulls pages and images from the public Notion site into `content/notion/` and `public/v2/media/` |
 | `scripts/render-notion.mjs` | Renders the block tree to HTML |
-| `scripts/build.mjs` | Generates the home pages, one page per entry, and `public/v2/sitemap.xml` |
+| `scripts/build.mjs` | Generates the home pages, one page per entry, and `public/v2/sitemap.xml`; every page is the same app shell (sidebar, tab bar, one panel) |
+| `public/v2/assets/site.js` | Theme, sidebar search, resize/collapse and mobile drawer, home filters and typing line, in-page tabs (fetches a page and moves its panel in) |
 | `scripts/og.swift` | Renders `public/v2/og.png`, `og-en.png`, `apple-touch-icon.png`, `favicon.png` from `avatar.png` (macOS) |
 | `public/v2/` | Static files served by the Worker (`covers/`, `media/`, `assets/`, pages) |
 | `archive/notion-media/` | Original Notion images, kept for reference; not deployed |

@@ -15,7 +15,8 @@ const MEDIA = join(ROOT, "public", "v2", "media");
 const TMP = join(ROOT, ".cache", "notion-images");
 
 const only = process.argv.slice(2);
-const targets = only.length ? pages.filter((p) => only.includes(p.slug)) : pages;
+const syncable = pages.filter((p) => !p.externalOnly);
+const targets = only.length ? syncable.filter((p) => only.includes(p.slug)) : syncable;
 
 const unwrap = (rec) => rec?.value?.value ?? rec?.value;
 

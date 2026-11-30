@@ -52,7 +52,7 @@ for og in ogs {
         bg.setFill(); CGRect(x: 0, y: 0, width: 1200, height: 630).fill()
         // soft glow
         let space = CGColorSpaceCreateDeviceRGB()
-        let grad = CGGradient(colorsSpace: space, colors: [NSColor(srgbRed: 0.37, green: 0.42, blue: 0.82, alpha: 0.22).cgColor, NSColor.clear.cgColor] as CFArray, locations: [0, 1])!
+        let grad = CGGradient(colorsSpace: space, colors: [NSColor(srgbRed: 0x3f / 255, green: 0x7a / 255, blue: 0x5c / 255, alpha: 0.24).cgColor, NSColor.clear.cgColor] as CFArray, locations: [0, 1])!
         ctx.drawRadialGradient(grad, startCenter: CGPoint(x: 1050, y: 620), startRadius: 0, endCenter: CGPoint(x: 1050, y: 620), endRadius: 620, options: [])
         text("jefferyho.com", font(26, .medium), muted, at: CGPoint(x: 80, y: 508))
         avatarPlate(in: CGRect(x: 820, y: 210, width: 300, height: 300), radius: 150)

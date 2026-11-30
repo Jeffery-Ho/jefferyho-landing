@@ -26,6 +26,17 @@ export const pages = [
     meta: { 状态: "已上线", 入口: "24PX's Channel" },
   },
   {
+    id: "ubpet-smart-litter-box", section: "projects", slug: "smart-litter-box", externalOnly: true, ogCover: true,
+    zh: "智能猫砂机系列的软件设计", en: "Smart litter box series software design", cover: "smart-litter-box.jpg",
+    d: { zh: "智能硬件", en: "Smart hardware" },
+    search: "ubtech ubpet air宠物 furrytail robotail c10 c20 c30 c40 优必选 猫砂盆 宠物",
+    summary: {
+      zh: "在优必选主导 C10 至 C40 四代智能猫砂机的 App 产品规划与交互设计，打通远程清理、多猫如厕识别、便仓提醒及售后运营链路，支撑系列实现整体盈利。",
+      en: "Led app product planning and interaction design across four generations of UBTECH smart litter boxes (C10–C40), covering remote care, multi-cat tracking, waste-bin reminders, and post-launch operations for a profitable hardware line.",
+    },
+    meta: { 角色: "软件规划与交互设计", 公司: "优必选", 周期: "2022.10 — 至今", 范围: "C10 — C40 四代机型" },
+  },
+  {
     id: "da64dd8a-09b4-4880-b288-616044a57c6e", section: "projects", slug: "iot-open-platform",
     zh: "物联网开放平台", en: "IoT open platform", cover: "iot.jpg", d: { zh: "平台设计", en: "Platform design" },
     summary: "公司年度重点项目，通过把握设计调性、规则和引导、简化复杂任务构成第一版，已上线，个人职级获得晋级。",
@@ -104,6 +115,16 @@ export const pages = [
   },
 
   // Writing · In public
+  {
+    id: "wx-2247483992-1", section: "writing", group: "public", slug: "polaris-story", externalOnly: true,
+    zh: "找不到 ChatGPT 里的一个数字，我用一天做了个插件",
+    en: "Couldn't find one number in ChatGPT, so I built an extension in a day",
+    src: { zh: "微信公众号", en: "WeChat" },
+    external: {
+      href: "https://mp.weixin.qq.com/s?__biz=MzA4MjU3Nzg0NQ==&mid=2247483992&idx=1&sn=de9cb440343d95b9deb2bf7cfe839f4e&chksm=9f82d282a8f55b944f6cbadfabc5025027a5bcfa7f4aab2f1ccf588b57f6bc8c45b536db0642#rd",
+      label: "微信公众号「Jeffery做产品」",
+    },
+  },
   { id: "37b2fd95-f55e-8008-9bff-e84844983b1a", section: "writing", group: "public", slug: "wwdc26", zh: "WWDC26 观后感（设计吐槽 & 期待）", en: "WWDC26 takeaways: design gripes & hopes" },
   {
     id: "acd09984-3f35-45c7-914d-67c1c5b6de72", section: "writing", group: "public", slug: "flomo-notion-yuque",
@@ -138,3 +159,259 @@ export const pages = [
 ];
 
 export const pagePath = (p) => (p.parent ? `${p.section}/${p.parent}/${p.slug}/` : `${p.section}/${p.slug}/`);
+
+// Independent products that live on their own sites. Each gets /v2/projects/<slug>/, which opens in an
+// in-site tab: `embed` sites load in an iframe; the others (their site forbids framing) show an intro page.
+export const ventures = [
+  {
+    section: "projects", slug: "polaris", zh: "Polaris", en: "Polaris", cover: "polaris.jpg", href: "https://polaris-ai.work",
+    embed: true, embedOrigins: ["https://jefferyho.com"],
+    d: { zh: "AI 长回答导航 · Chrome 扩展", en: "Navigate long AI chats · Chrome extension" },
+    summary: {
+      zh: "为 ChatGPT、Claude、Gemini、Grok、DeepSeek 等 AI 的长回答加上标题标记和一键跳转，全部在本地处理。",
+      en: "Adds heading markers and one-click jumps to long answers on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more. Everything runs locally.",
+    },
+  },
+  {
+    section: "projects", slug: "recap", zh: "Recap", en: "Recap", cover: "recap.jpg", href: "https://www.recapmoments.app",
+    embed: true,
+    d: { zh: "每周照片回顾 · iOS App", en: "Your weekly photos · iOS app" },
+    summary: {
+      zh: "自动按周整理照片的 iOS App：按周、地点和内容归档，清理相似照片，挑出最好的分享。",
+      en: "The photo organizer that sorts on its own: organize every week, explore your photo memories, share the best of them.",
+    },
+  },
+];
+
+// Projects done on my own (the rest of section "projects" is client and employer work).
+export const independentSlugs = ["rereading-hig", "xiaobot-column", "telegram-design-channel"];
+
+// Daily design & engineering stack shown on /v2/tools/ and /v2/en/tools/.
+export const toolCategories = [
+  { key: "all", zh: "全部", en: "All" },
+  { key: "design", zh: "设计", en: "Design" },
+  { key: "coding", zh: "编码", en: "Coding" },
+  { key: "inspiration", zh: "灵感整理", en: "Inspiration" },
+  { key: "productivity", zh: "效率工具", en: "Productivity" },
+];
+
+export const tools = [
+  {
+    slug: "codex",
+    name: "Codex",
+    category: "coding",
+    icon: "tools/codex.png",
+    href: "https://openai.com/codex/",
+    tag: { zh: "AI 编程", en: "AI Coding" },
+    desc: {
+      zh: "生图好用",
+      en: "Surprisingly great at generating images.",
+    },
+  },
+  {
+    slug: "claude",
+    name: "Claude",
+    category: "coding",
+    icon: "tools/claude.png",
+    href: "https://claude.ai/",
+    tag: { zh: "AI 编程", en: "AI Coding" },
+    desc: {
+      zh: "夯中夯👍",
+      en: "Absolute GOAT 👍",
+    },
+  },
+  {
+    slug: "antigravity",
+    name: "Antigravity",
+    category: "coding",
+    icon: "tools/antigravity.png",
+    href: "https://antigravity.google/",
+    tag: { zh: "AI 编程", en: "AI Coding" },
+    desc: {
+      zh: "人上人",
+      en: "Top tier.",
+    },
+  },
+  {
+    slug: "grok-bot",
+    name: "Grok Bot",
+    category: "productivity",
+    icon: "tools/grok-bot.png",
+    href: "https://x.ai/bot/",
+    tag: { zh: "AI 助手", en: "AI Agent" },
+    desc: {
+      zh: "代码之外的事&个人健康管理",
+      en: "Everything beyond code & personal health management.",
+    },
+  },
+  {
+    slug: "dia",
+    name: "Dia",
+    category: "productivity",
+    icon: "tools/dia.png",
+    href: "https://www.diabrowser.com/",
+    tag: { zh: "桌面浏览器", en: "Desktop Browser" },
+    desc: {
+      zh: "桌面主力浏览器",
+      en: "My primary desktop browser.",
+    },
+  },
+  {
+    slug: "xcode",
+    name: "Xcode",
+    category: "coding",
+    icon: "tools/xcode.png",
+    href: "https://developer.apple.com/xcode/",
+    tag: { zh: "原生开发", en: "Apple IDE" },
+    desc: {
+      zh: "Build启动器",
+      en: "Build launcher.",
+    },
+  },
+  {
+    slug: "figma",
+    name: "Figma",
+    category: "design",
+    icon: "tools/figma.png",
+    href: "https://www.figma.com/",
+    tag: { zh: "界面设计", en: "Interface Design" },
+    desc: {
+      zh: "我很怀念它",
+      en: "I miss it fondly.",
+    },
+  },
+  {
+    slug: "linear",
+    name: "Linear",
+    category: "productivity",
+    icon: "tools/linear.png",
+    href: "https://linear.app/",
+    tag: { zh: "项目管理", en: "Issue Tracking" },
+    desc: {
+      zh: "项目管理",
+      en: "Project management.",
+    },
+  },
+  {
+    slug: "hive",
+    name: "Hive",
+    category: "inspiration",
+    icon: "tools/hive.png",
+    href: "https://hive.ink/",
+    tag: { zh: "视觉参考库", en: "Visual Library" },
+    desc: {
+      zh: "个人心目中最佳跨端素材管理工具",
+      en: "My personal favorite cross-platform asset manager.",
+    },
+  },
+  {
+    slug: "tweed",
+    name: "Tweed",
+    category: "productivity",
+    icon: "tools/tweed.png",
+    href: "https://tweedbrowser.com/",
+    tag: { zh: "移动端浏览器", en: "Mobile Browser" },
+    desc: {
+      zh: "个人心目中最佳移动端浏览器",
+      en: "My personal favorite mobile browser.",
+    },
+  },
+  {
+    slug: "nowdex",
+    name: "Nowdex",
+    category: "productivity",
+    icon: "tools/nowdex.png",
+    href: "https://nowdex.app/",
+    tag: { zh: "用量监控", en: "Usage Widget" },
+    desc: {
+      zh: "AI Coding必备",
+      en: "Essential for AI coding.",
+    },
+  },
+  {
+    slug: "airbuild",
+    name: "AirBuild",
+    category: "productivity",
+    icon: "tools/airbuild.png",
+    href: "https://air.build/",
+    tag: { zh: "ASC 管理", en: "App Store Connect" },
+    desc: {
+      zh: "最佳ASC管理工具",
+      en: "The best App Store Connect manager.",
+    },
+  },
+  {
+    slug: "notion",
+    name: "Notion",
+    category: "inspiration",
+    icon: "tools/notion.png",
+    href: "https://www.notion.so/",
+    tag: { zh: "知识库与建站", en: "Docs & Personal Site" },
+    desc: {
+      zh: "长期依赖的知识库工具，2020 年用它搭建个人网站并入选中文社区主页墙。",
+      en: "Long-time knowledge base — built my personal site on it in 2020, featured on the Notion CN Community Showcase.",
+    },
+  },
+  {
+    slug: "github",
+    name: "GitHub",
+    category: "coding",
+    icon: "tools/github.png",
+    href: "https://github.com/",
+    tag: { zh: "代码托管", en: "Code & Ship" },
+    desc: {
+      zh: "AI Coding必备",
+      en: "Essential for AI coding.",
+    },
+  },
+  {
+    slug: "cloudflare",
+    name: "Cloudflare",
+    category: "coding",
+    icon: "tools/cloudflare.png",
+    href: "https://www.cloudflare.com/",
+    tag: { zh: "边缘部署与域名", en: "Edge & Domains" },
+    desc: {
+      zh: "独立项目域名托管与边缘部署首选",
+      en: "Go-to DNS and edge deployment for indie projects.",
+    },
+  },
+];
+
+// Friend links shown on the homepage (/v2/ and /v2/en/).
+export const friends = [
+  { name: "Bunny", icon: "friends/bunny.png", href: "https://bunny.design/" },
+  { name: "Suithink", icon: "friends/suithink.png", href: "https://suithink.me/" },
+];
+
+// Cities & regions shown on /v2/map/ and /v2/en/map/ (WGS-84; Mainland China shifts to GCJ-02 on Google road tiles).
+export const footprints = [
+  { slug: "shenzhen", zh: "深圳", en: "Shenzhen", region: { zh: "广东", en: "Guangdong" }, lat: 22.5431, lng: 114.0579, home: true },
+  { slug: "foshan", zh: "佛山", en: "Foshan", region: { zh: "广东", en: "Guangdong" }, lat: 23.0215, lng: 113.1214, date: "2026-11-29" },
+  { slug: "dongguan", zh: "东莞", en: "Dongguan", region: { zh: "广东", en: "Guangdong" }, lat: 23.0207, lng: 113.7518, date: "2026-11-21" },
+  { slug: "hong-kong", zh: "香港", en: "Hong Kong", region: { zh: "香港特别行政区", en: "Hong Kong SAR" }, lat: 22.3193, lng: 114.1694, date: "2026-10-07", wgs84: true },
+  { slug: "chengdu", zh: "成都", en: "Chengdu", region: { zh: "四川", en: "Sichuan" }, lat: 30.5728, lng: 104.0668, date: "2026-10-03" },
+  { slug: "deyang", zh: "德阳", en: "Deyang", region: { zh: "四川", en: "Sichuan" }, lat: 31.1270, lng: 104.3979, date: "2026-10-03" },
+  { slug: "suining", zh: "遂宁", en: "Suining", region: { zh: "四川", en: "Sichuan" }, lat: 30.5328, lng: 105.5929, date: "2026-10-03" },
+  { slug: "chongqing", zh: "重庆", en: "Chongqing", region: { zh: "重庆", en: "Chongqing" }, lat: 29.5630, lng: 106.5516, date: "2026-10-03" },
+  { slug: "zunyi", zh: "遵义", en: "Zunyi", region: { zh: "贵州", en: "Guizhou" }, lat: 27.7257, lng: 106.9274, date: "2026-10-03" },
+  { slug: "guiyang", zh: "贵阳", en: "Guiyang", region: { zh: "贵州", en: "Guizhou" }, lat: 26.6470, lng: 106.6302, date: "2026-10-02" },
+  { slug: "qiannan", zh: "黔南", en: "Qiannan", region: { zh: "贵州 · 黔南布依族苗族自治州", en: "Guizhou" }, lat: 26.2545, lng: 107.5222, date: "2026-10-02" },
+  { slug: "liuzhou", zh: "柳州", en: "Liuzhou", region: { zh: "广西", en: "Guangxi" }, lat: 24.3255, lng: 109.4281, date: "2026-10-02" },
+  { slug: "guilin", zh: "桂林", en: "Guilin", region: { zh: "广西", en: "Guangxi" }, lat: 25.2736, lng: 110.2902, date: "2026-10-02" },
+  { slug: "hezhou", zh: "贺州", en: "Hezhou", region: { zh: "广西", en: "Guangxi" }, lat: 24.4036, lng: 111.5668, date: "2026-10-02" },
+  { slug: "zhaoqing", zh: "肇庆", en: "Zhaoqing", region: { zh: "广东", en: "Guangdong" }, lat: 23.0472, lng: 112.4651, date: "2026-10-02" },
+  { slug: "guangzhou", zh: "广州", en: "Guangzhou", region: { zh: "广东", en: "Guangdong" }, lat: 23.1291, lng: 113.2644, date: "2026-10-02" },
+  { slug: "ningbo", zh: "宁波", en: "Ningbo", region: { zh: "浙江", en: "Zhejiang" }, lat: 29.8683, lng: 121.5440, date: "2026-05-05" },
+  { slug: "shaoxing", zh: "绍兴", en: "Shaoxing", region: { zh: "浙江", en: "Zhejiang" }, lat: 30.0303, lng: 120.5802, date: "2026-05-05" },
+  { slug: "suzhou", zh: "苏州", en: "Suzhou", region: { zh: "江苏", en: "Jiangsu" }, lat: 31.2990, lng: 120.5853, date: "2026-05-04" },
+  { slug: "hangzhou", zh: "杭州", en: "Hangzhou", region: { zh: "浙江", en: "Zhejiang" }, lat: 30.2741, lng: 120.1551, date: "2026-05-04" },
+  { slug: "huzhou", zh: "湖州", en: "Huzhou", region: { zh: "浙江", en: "Zhejiang" }, lat: 30.8943, lng: 120.0868, date: "2026-05-04" },
+  { slug: "shanghai", zh: "上海", en: "Shanghai", region: { zh: "上海", en: "Shanghai" }, lat: 31.2304, lng: 121.4737, date: "2026-05-02" },
+  { slug: "qingyuan", zh: "清远", en: "Qingyuan", region: { zh: "广东", en: "Guangdong" }, lat: 23.6818, lng: 113.0560, date: "2026-01-04" },
+  { slug: "changsha", zh: "长沙", en: "Changsha", region: { zh: "湖南", en: "Hunan" }, lat: 28.2282, lng: 112.9388, date: "2026-01-02" },
+  { slug: "zhuzhou", zh: "株洲", en: "Zhuzhou", region: { zh: "湖南", en: "Hunan" }, lat: 27.8278, lng: 113.1338, date: "2026-01-02" },
+  { slug: "xiangtan", zh: "湘潭", en: "Xiangtan", region: { zh: "湖南", en: "Hunan" }, lat: 27.8297, lng: 112.9441, date: "2026-01-02" },
+  { slug: "chenzhou", zh: "郴州", en: "Chenzhou", region: { zh: "湖南", en: "Hunan" }, lat: 25.7705, lng: 113.0147, date: "2026-01-02" },
+  { slug: "shaoguan", zh: "韶关", en: "Shaoguan", region: { zh: "广东", en: "Guangdong" }, lat: 24.8104, lng: 113.5975, date: "2026-01-02" },
+];

@@ -1,41 +1,200 @@
-// Generates the v2 site: public/v2/index.html (zh), public/v2/en/index.html (en), one page per
-// migrated Notion page (content/pages.mjs + content/notion/*.json), and public/v2/sitemap.xml.
+// Generates the v2 site: public/v2/index.html (zh), public/v2/en/index.html (en), secondary index
+// pages (projects, writing, photography, tools, map), one page per migrated Notion page
+// (content/pages.mjs + content/notion/*.json), and public/v2/sitemap.xml.
+// Every page is the same app shell (sidebar, tab bar, one panel); site.js turns in-site links into
+// in-page tabs by fetching the target page and moving its panel in.
 // Everything this site serves lives under /v2/; all other paths belong to the Notion site.
 // Usage: node scripts/build.mjs
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pagePath, pages } from "../content/pages.mjs";
+import { toSvg } from "kubai-icons";
+import CameraIcon from "kubai-icons/duotone/icons/camera";
+import ChevronRightIcon from "kubai-icons/duotone/icons/circle-chevron-right";
+import XIcon from "kubai-icons/duotone/icons/circle-x";
+import ExternalLinkIcon from "kubai-icons/duotone/icons/external-link";
+import FileTextIcon from "kubai-icons/duotone/icons/file-text";
+import FolderIcon from "kubai-icons/duotone/icons/folder";
+import GlobeIcon from "kubai-icons/duotone/icons/globe";
+import HomeIcon from "kubai-icons/duotone/icons/home";
+import MapIcon from "kubai-icons/duotone/icons/map";
+import MenuIcon from "kubai-icons/duotone/icons/menu";
+import MonitorIcon from "kubai-icons/duotone/icons/monitor";
+import MoonIcon from "kubai-icons/duotone/icons/moon";
+import PencilIcon from "kubai-icons/duotone/icons/pencil";
+import SearchIcon from "kubai-icons/duotone/icons/search";
+import ShareIcon from "kubai-icons/duotone/icons/share";
+import SidebarIcon from "kubai-icons/duotone/icons/sidebar";
+import SunIcon from "kubai-icons/duotone/icons/sun";
+import ToolboxIcon from "kubai-icons/duotone/icons/toolbox";
+import UserIcon from "kubai-icons/duotone/icons/user";
+import { footprints, friends, independentSlugs, pagePath, pages, toolCategories, tools, ventures } from "../content/pages.mjs";
 import { esc, firstImage, renderBlocks, textOf } from "./render-notion.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://jefferyho.com";
 const BASE = "/v2/";
 const OUT = join(ROOT, "public", "v2");
+const require = createRequire(import.meta.url);
+
+const ICON_SPECS = {
+  home: [HomeIcon, "icon"],
+  search: [SearchIcon, "icon"],
+  folder: [FolderIcon, "icon"],
+  doc: [FileTextIcon, "icon"],
+  photo: [CameraIcon, "icon"],
+  tools: [ToolboxIcon, "icon"],
+  map: [MapIcon, "icon"],
+  user: [UserIcon, "icon"],
+  pen: [PencilIcon, "icon"],
+  share: [ShareIcon, "icon"],
+  globe: [GlobeIcon, "icon"],
+  ext: [ExternalLinkIcon, "icon ext"],
+  chevron: [ChevronRightIcon, "icon chevron"],
+  x: [XIcon, "icon"],
+  menu: [MenuIcon, "icon"],
+  sidebar: [SidebarIcon, "icon"],
+  system: [MonitorIcon, "icon icon-system"],
+  light: [SunIcon, "icon icon-light"],
+  dark: [MoonIcon, "icon icon-dark"],
+};
+
+function buildIconsRuntime() {
+  const kubaiPkg = require.resolve("kubai-icons/package.json");
+  const duoSrc = readFileSync(join(dirname(kubaiPkg), "dist", "duotone.js"), "utf8");
+  const m = /\b([A-Za-z0-9_$]+)\s+as\s+animateDuotone\b/.exec(duoSrc);
+  if (!m) throw new Error("Could not locate animateDuotone export in kubai-icons/dist/duotone.js");
+  const body = duoSrc.replace(/export\s*\{[^}]+\};?\s*$/, "");
+  const specMap = Object.fromEntries(
+    Object.values(ICON_SPECS)
+      .filter(([icon]) => icon.moves && Object.keys(icon.moves).length)
+      .map(([icon]) => [icon.name, { moves: icon.moves, ...(icon.ms ? { ms: icon.ms } : {}) }])
+  );
+  return `(function () {
+${body}
+var animateDuotone = ${m[1]};
+var SPECS = ${JSON.stringify(specMap)};
+var TRIGGERS = "a, button, summary, .side-search";
+var ctrls = new WeakMap();
+
+function getCtrl(svg) {
+  var c = ctrls.get(svg);
+  if (c) return c;
+  var match = /kubai-icon-([a-z0-9-]+)/.exec(svg.getAttribute("class") || "");
+  var spec = match && SPECS[match[1]];
+  if (!spec) return null;
+  c = animateDuotone(svg, spec);
+  ctrls.set(svg, c);
+  return c;
+}
+
+function setHover(el, on) {
+  if (!el) return;
+  var list = el.querySelectorAll("svg.kubai-duotone");
+  for (var i = 0; i < list.length; i++) {
+    var svg = list[i];
+    if (on && !svg.getClientRects().length) continue;
+    var c = getCtrl(svg);
+    if (c) c.hover(on);
+  }
+}
+
+var hovered = null;
+document.addEventListener("pointerover", function (e) {
+  if (e.pointerType && e.pointerType !== "mouse") return;
+  var next = e.target && e.target.closest ? e.target.closest(TRIGGERS) : null;
+  if (next === hovered) return;
+  if (hovered) setHover(hovered, false);
+  hovered = next;
+  if (hovered) setHover(hovered, true);
+}, { passive: true });
+
+document.addEventListener("pointerout", function (e) {
+  if (!hovered || (e.pointerType && e.pointerType !== "mouse")) return;
+  var rel = e.relatedTarget;
+  var next = rel && rel.closest ? rel.closest(TRIGGERS) : null;
+  if (next === hovered) return;
+  setHover(hovered, false);
+  hovered = next;
+  if (hovered) setHover(hovered, true);
+}, { passive: true });
+
+document.addEventListener("focusin", function (e) {
+  var el = e.target && e.target.closest ? e.target.closest(TRIGGERS) : null;
+  if (!el) return;
+  var visible = true;
+  try { visible = el.matches(":focus-visible"); } catch (err) {}
+  if (visible) setHover(el, true);
+});
+
+document.addEventListener("focusout", function (e) {
+  var el = e.target && e.target.closest ? e.target.closest(TRIGGERS) : null;
+  if (el && el !== hovered) setHover(el, false);
+});
+
+document.addEventListener("click", function (e) {
+  var btn = e.target && e.target.closest ? e.target.closest("[data-theme-toggle]") : null;
+  if (!btn) return;
+  requestAnimationFrame(function () {
+    var list = btn.querySelectorAll("svg.kubai-duotone");
+    for (var i = 0; i < list.length; i++) {
+      var svg = list[i];
+      if (!svg.getClientRects().length) continue;
+      var c = getCtrl(svg);
+      if (c) {
+        c.hover(true);
+        setTimeout(function () {
+          if (!hovered || !hovered.contains(svg)) c.hover(false);
+        }, 520);
+      }
+    }
+  });
+});
+})();
+`;
+}
+
+function copyLeafletAssets() {
+  const leafletDir = dirname(require.resolve("leaflet/package.json"));
+  const js = readFileSync(join(leafletDir, "dist", "leaflet.js"), "utf8").replace(/\/\/# sourceMappingURL=.*$/m, "");
+  const css = readFileSync(join(leafletDir, "dist", "leaflet.css"), "utf8").replace(/background-image:\s*url\(images\/[^)]+\);?/g, "");
+  writeFileSync(join(OUT, "assets", "leaflet.js"), js);
+  writeFileSync(join(OUT, "assets", "leaflet.css"), css);
+}
+
+mkdirSync(join(OUT, "assets"), { recursive: true });
+writeFileSync(join(OUT, "assets", "icons.js"), buildIconsRuntime());
+copyLeafletAssets();
 
 // Content hash per asset, appended as ?v= so the Worker can cache /v2/assets/* as immutable.
 const assetVersion = (name) =>
   createHash("sha256").update(readFileSync(join(OUT, "assets", name))).digest("hex").slice(0, 10);
+// Covers and icons get the same ?v= so a replaced image (same file name) is not served from a stale cache.
+const fileVersion = (rel) => createHash("sha256").update(readFileSync(join(OUT, rel))).digest("hex").slice(0, 8);
+const imgUrl = (rel) => `${BASE}${rel}?v=${fileVersion(rel)}`;
 const CSS_URL = `${BASE}assets/site.css?v=${assetVersion("site.css")}`;
+const ICONS_URL = `${BASE}assets/icons.js?v=${assetVersion("icons.js")}`;
 const JS_URL = `${BASE}assets/site.js?v=${assetVersion("site.js")}`;
-
-// Prerender in-site pages on hover (Chromium); site.js prefetches on hover elsewhere.
-const SPECULATION = JSON.stringify({
-  prerender: [{ where: { href_matches: `${BASE}*` }, eagerness: "moderate" }],
-});
+const LEAFLET_CSS_URL = `${BASE}assets/leaflet.css?v=${assetVersion("leaflet.css")}`;
+const LEAFLET_JS_URL = `${BASE}assets/leaflet.js?v=${assetVersion("leaflet.js")}`;
 
 // ---------- content ----------
 
 // Notion bodies; pages whose Notion body is empty fall back to an imported original (content/external/).
 const data = Object.fromEntries(
   pages.map((p) => {
-    const d = JSON.parse(readFileSync(join(ROOT, "content", "notion", `${p.id}.json`), "utf8"));
+    const notionFile = join(ROOT, "content", "notion", `${p.id}.json`);
+    const d = existsSync(notionFile)
+      ? JSON.parse(readFileSync(notionFile, "utf8"))
+      : { id: p.id, title: p.zh, created: "2026-10-08T11:39:50.000Z", edited: "2026-10-08T11:39:50.000Z", body: [] };
     const extFile = join(ROOT, "content", "external", `${p.id}.json`);
     if (!d.body.length && existsSync(extFile)) {
       const ext = JSON.parse(readFileSync(extFile, "utf8"));
       d.body = ext.body;
       d.published = ext.created;
+      if (ext.edited) d.edited = ext.edited;
       d.imported = true;
     }
     return [p.id, d];
@@ -52,19 +211,23 @@ const chapters = pages.filter((p) => p.parent === "rereading-hig");
 
 const byDateDesc = (a, b) => dateOf(b).localeCompare(dateOf(a));
 const home = {
-  thoughts: pages.filter((p) => p.group === "thoughts").sort(byDateDesc),
-  public: pages.filter((p) => p.group === "public").sort(byDateDesc),
+  writing: pages.filter((p) => p.section === "writing" && !p.alias).sort(byDateDesc),
   projects: pages.filter((p) => p.section === "projects" && !p.parent),
+  indie: independentSlugs.map((s) => bySlug[s]),
+  work: pages.filter((p) => p.section === "projects" && !p.parent && !independentSlugs.includes(p.slug)),
   photography: pages.filter((p) => p.section === "photography"),
   about: pages.filter((p) => p.section === "about"),
 };
 
 const follow = [
-  { zh: "Newsletter", en: "Newsletter", url: "https://quaily.com/jefferystudio" },
-  { zh: "小红书 @杰_弗里", en: "Xiaohongshu @杰_弗里", url: "https://xhslink.com/m/3wXO9kRBrLO" },
-  { zh: "小红书 @24PX", en: "Xiaohongshu @24PX", url: "https://xhslink.com/m/893LNqEQ8SC" },
-  { zh: "邮箱", en: "Email", url: "mailto:Hexianji@outlook.com" },
+  { zh: "Jeffery做产品", en: "Jeffery做产品", icon: "quaily.ico", url: "https://quaily.com/jefferystudio" },
+  { zh: "24PX Design", en: "24PX Design", icon: "xiaohongshu.ico", url: "https://xhslink.cn/o/2IYPmKsMZKq" },
+  { zh: "杰_弗里", en: "杰_弗里", icon: "xiaohongshu.ico", url: "https://xhslink.cn/o/7WcrFr18L9W" },
+  { zh: "Hexianji@outlook.com", en: "Hexianji@outlook.com", icon: "email.svg", url: "mailto:Hexianji@outlook.com" },
 ];
+
+const TOOLS_SEARCH_TERMS = ["工具", "tools", ...tools.map((t) => t.name.toLowerCase())].join(" ");
+const MAP_SEARCH_TERMS = ["地图", "map", "footprints", "足迹", ...footprints.flatMap((f) => [f.zh, f.en.toLowerCase()])].join(" ");
 
 const i18n = {
   zh: {
@@ -78,13 +241,49 @@ const i18n = {
     og: "og.png",
     ogAlt: "Jeffery Ho · 高级产品设计师 · 深圳",
     role: "高级产品设计师 · 深圳",
+    sections: { thoughts: "写作", public: "公开分享", projects: "项目", photography: "摄影", about: "关于", tools: "工具", map: "地图" },
+    groups: { indie: "独立项目", work: "工作项目", writing: "写作" },
+    curated: {
+      projects: "精选项目",
+      writing: "近期写作",
+      friends: "友情链接",
+      photography: "摄影",
+      allProjects: (n) => `全部 ${n} 个项目`,
+      allWriting: (n) => `全部 ${n} 篇`,
+      allPhotography: (n) => `全部 ${n} 组`,
+      projectsLead: "独立产品、个人研究，以及过往负责的智能硬件、B 端平台与社区设计案例。",
+      thoughtsLead: "围绕产品设计、工具体验与日常思考的记录与公开分享。",
+      photographyLead: "日常随手拍、产品静物与城市空间记录。",
+      toolsLead: "日常高频使用的设计、编码、灵感整理与效率工具。",
+      mapLead: (n) => `常住深圳，记录走过的 ${n} 座城市与地区。点击下方城市可在地图定位查看。`,
+      seriesOverview: "专题概览",
+    },
+    mapUi: {
+      baseGroup: "常住",
+      baseMeta: "常住地",
+      reset: "重置视野",
+      openGmaps: "在 Google Maps 查看",
+      label: "足迹地图",
+    },
+    slogan: "Senior Product Designer & AI Product Builder",
     bio: [
-      "你好，我是 Jeffery，现居深圳，喜欢电影、阅读和咖啡。",
-      "2017 年大学毕业，从平面设计起步，一路走到产品与产品设计。目前是一名高级产品设计师，负责过智能猫砂机、喂食器、扫地机器人、割草机的软件需求。",
-      "喜欢创造和整理。如果你有好的软件机会，欢迎找我喝杯咖啡。",
+      "Hi！我叫 Jeffery，是一名专注智能硬件体验与 AI 产品的高级产品设计师。目前在深圳，平时喜欢电影、阅读和咖啡。",
+      "2017 年大学毕业后，我的职业路径从平面设计一路转向了产品与交互体验，曾主导过智能猫砂机、喂食器、扫地机器人及割草机等硬件的软件端产品设计。",
+      "我平时喜欢创造和整理，现在的理想是结合 AI Coding，做出真正好用、且让用户愿意为之付费的产品或服务。很感激活在这个最好的创作时代，每个人都能将自己的创意付诸实践。如果你也曾遇到过特别喜欢的工具，或许也可以试着亲手把它变成自己作品的一部分。",
     ],
-    sections: { thoughts: "想法", public: "公开分享", projects: "项目", photography: "摄影", about: "关于" },
-    nav: "主导航",
+    promptLead: "白天上班，晚上打造 ",
+    promptTail: "",
+    home: "首页",
+    search: "搜索",
+    noResults: "没有匹配的页面",
+    contact: "联系我",
+    closeTab: "关闭标签",
+    collapseSide: "收起侧栏",
+    expandSide: "展开侧栏",
+    resizeSide: "调整侧栏宽度",
+    openSite: "打开网站",
+    chapters: "章节",
+    nav: "站内导航",
     menu: "菜单",
     toc: "本页目录",
     other: { href: `${BASE}en/`, label: "EN", lang: "en", aria: "Switch to English" },
@@ -93,6 +292,7 @@ const i18n = {
     jobTitle: "高级产品设计师",
     city: "深圳",
     date: (d) => d.replaceAll("-", "."),
+    shortDate: (d) => d.slice(5).replace("-", "."),
   },
   en: {
     lang: "en",
@@ -105,13 +305,49 @@ const i18n = {
     og: "og-en.png",
     ogAlt: "Jeffery Ho · Senior Product Designer · Shenzhen",
     role: "Senior Product Designer · Shenzhen",
+    sections: { thoughts: "Writing", public: "In public", projects: "Projects", photography: "Photography", about: "About", tools: "Tools", map: "Map" },
+    groups: { indie: "Independent projects", work: "Client work", writing: "Writing" },
+    curated: {
+      projects: "Selected work",
+      writing: "Recent writing",
+      friends: "Friends",
+      photography: "Photography",
+      allProjects: (n) => `All ${n} projects`,
+      allWriting: (n) => `All ${n} posts`,
+      allPhotography: (n) => `All ${n} series`,
+      projectsLead: "Independent products, personal research, and past work across smart hardware, B2B platforms, and community design.",
+      thoughtsLead: "Notes, essays, and public shares on product design, tool experiences, and everyday thinking.",
+      photographyLead: "Everyday frames, product still life, and architectural spaces.",
+      toolsLead: "The design, coding, visual reference, and workflow tools I reach for every day.",
+      mapLead: (n) => `Based in Shenzhen — ${n} cities and regions visited along the way. Select any city below to focus on the map.`,
+      seriesOverview: "Series overview",
+    },
+    mapUi: {
+      baseGroup: "Base",
+      baseMeta: "Home base",
+      reset: "Reset view",
+      openGmaps: "Open in Google Maps",
+      label: "Footprint map",
+    },
+    slogan: "Senior Product Designer & AI Product Builder",
     bio: [
-      "Hi, I’m Jeffery. I live in Shenzhen and I’m into films, books and coffee.",
-      "I graduated in 2017 and moved from graphic design to product, then to product design. Today I’m a senior product designer, and I’ve owned the software experience for smart litter boxes, pet feeders, robot vacuums and lawn mowers.",
-      "I love making and organizing things. If you have an interesting software opportunity, let’s grab a coffee.",
+      "Hi! I’m Jeffery, a senior product designer focused on smart hardware experiences and AI products. Currently based in Shenzhen — outside of work, I enjoy films, reading, and coffee.",
+      "After graduating in 2017, my career moved from graphic design into product and interaction design, leading the software product design for smart litter boxes, pet feeders, robot vacuums, and lawn mowers.",
+      "I love creating and organizing things. Right now, my goal is to combine AI coding with product craft to build products or services that are genuinely useful — ones people are glad to pay for. I’m grateful to live in the best era for making, where anyone can turn an idea into reality. If there’s a tool you’ve ever truly loved, maybe you can try building part of its spirit into your own work.",
     ],
-    sections: { thoughts: "Thoughts", public: "In public", projects: "Projects", photography: "Photography", about: "About" },
-    nav: "Main",
+    promptLead: "Working by day, building ",
+    promptTail: " by night.",
+    home: "Home",
+    search: "Search",
+    noResults: "No matching pages",
+    contact: "Get in touch",
+    closeTab: "Close tab",
+    collapseSide: "Collapse sidebar",
+    expandSide: "Expand sidebar",
+    resizeSide: "Resize sidebar",
+    openSite: "Open site",
+    chapters: "Chapters",
+    nav: "Site",
     menu: "Menu",
     toc: "On this page",
     other: { href: BASE, label: "中文", lang: "zh-CN", aria: "切换到中文" },
@@ -120,32 +356,52 @@ const i18n = {
     jobTitle: "Senior Product Designer",
     city: "Shenzhen",
     date: (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
+    shortDate: (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
   },
 };
 
 // ---------- shared chrome ----------
 
-const ICONS = `
-      <svg class="icon icon-system" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="8.5" rx="1.5"/><path d="M5.5 13.5h5"/></svg>
-      <svg class="icon icon-light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
-      <svg class="icon icon-dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>`;
+const renderIcon = (key) => {
+  const [icon, className] = ICON_SPECS[key];
+  return toSvg(icon, { size: 16, className });
+};
+
+const I = {};
+for (const key of Object.keys(ICON_SPECS)) {
+  Object.defineProperty(I, key, { enumerable: true, get: () => renderIcon(key) });
+}
+const SECTION_ICON = { projects: "folder", thoughts: "pen", public: "share", photography: "photo", about: "user" };
+// Site favicons (public/v2/icons/) for the independent projects, shown like browser tabs.
+const FAVICON = { polaris: "polaris.png", recap: "recap.png", "rereading-hig": "hig.png", "xiaobot-column": "xiaobot.png", "telegram-design-channel": "telegram.png" };
+const favicon = (file) => `<img class="icon favicon" src="${imgUrl(`icons/${file}`)}" width="16" height="16" alt="" decoding="async">`;
+const iconOf = (p) =>
+  !p.parent && FAVICON[p.slug]
+    ? favicon(FAVICON[p.slug])
+    : p.parent
+      ? I.doc
+      : p.href
+        ? I.globe
+        : renderIcon(SECTION_ICON[p.section === "writing" ? p.group : p.section]);
 
 const PERSON = { "@type": "Person", name: "Jeffery Ho", url: SITE + BASE };
 
-function head({ t, title, description, url, image, alternates, type, jsonld, extra = "" }) {
-  const alt = alternates
-    ? `
-  <link rel="alternate" hreflang="zh-CN" href="${SITE}${BASE}">
-  <link rel="alternate" hreflang="en" href="${SITE}${BASE}en/">
-  <link rel="alternate" hreflang="x-default" href="${SITE}${BASE}">`
-    : "";
+function head({ t, title, description, url, image, alternates, type, jsonld, extra = "", robots = "index, follow, max-image-preview:large" }) {
+  const suffix = alternates === true ? "" : alternates || null;
+  const alt =
+    suffix !== null
+      ? `
+  <link rel="alternate" hreflang="zh-CN" href="${SITE}${BASE}${suffix}">
+  <link rel="alternate" hreflang="en" href="${SITE}${BASE}en/${suffix}">
+  <link rel="alternate" hreflang="x-default" href="${SITE}${BASE}${suffix}">`
+      : "";
   return `<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="Jeffery Ho">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="${robots}">
   <link rel="canonical" href="${url}">${alt}
 
   <meta property="og:type" content="${type}">
@@ -169,92 +425,443 @@ function head({ t, title, description, url, image, alternates, type, jsonld, ext
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08090a">
   <link rel="icon" href="${BASE}favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="${BASE}apple-touch-icon.png">
-  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);var w=+localStorage.getItem("v2-side-w");if(w>=192&&w<=420)d.style.setProperty("--side-w",w+"px");if(localStorage.getItem("v2-side-collapsed")==="1")d.setAttribute("data-side-collapsed","");}catch(e){}})();</script>
   <link rel="stylesheet" href="${CSS_URL}">
-  <script type="speculationrules">${SPECULATION}</script>
   <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>
 </head>`;
 }
 
-const ORDER = ["thoughts", "public", "projects", "photography", "about"];
+// ---------- sidebar ----------
 
-function header(t, { langToggle, current }) {
-  const toggle = langToggle
-    ? `
-        <a class="tool" href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}" aria-label="${esc(t.other.aria)}">${t.other.label}</a>`
-    : "";
-  // On the homepage the links scroll to sections (site.js marks the visible one); elsewhere they mark the page's section.
-  const links = ORDER.map(
-    (k) => `          <a href="${t.path}#${k}" data-nav="${k}"${k === current ? ' aria-current="true"' : ""}>${esc(t.sections[k])}</a>`
-  ).join("\n");
-  return `  <header class="top" data-top>
-    <div class="wrap">
-      <a class="brand" href="${t.path}"><img class="brand-mark" src="${BASE}favicon.png" width="24" height="24" alt="">Jeffery Ho</a>
-      <nav class="nav" id="site-nav" aria-label="${esc(t.nav)}">
-${links}
-      </nav>
-      <div class="tools">${toggle}
-        <button class="tool" type="button" data-theme-toggle data-label-system="${esc(t.theme.system)}" data-label-light="${esc(t.theme.light)}" data-label-dark="${esc(t.theme.dark)}" aria-label="${esc(t.theme.system)}">${ICONS}
-        </button>
-        <button class="tool menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="${esc(t.menu)}">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M2.5 5.5h11"/><path class="l2" d="M2.5 10.5h11"/></svg>
-        </button>
+function sideLink(p, lang, active) {
+  const title = p[lang] ?? p.zh;
+  const parentTerms = p.parent ? ` ${bySlug[p.parent].zh} ${bySlug[p.parent].en}` : "";
+  const extraTerms = p.search ? ` ${p.search}` : "";
+  const terms = esc(`${p.zh} ${p.en}${parentTerms}${extraTerms}`.toLowerCase());
+  const url = urlOf(p);
+  return `        <a class="side-item" href="${url}" data-search="${terms}"${url === active ? ' aria-current="page"' : ""}>${iconOf(p)}<span class="side-label">${esc(title)}</span></a>`;
+}
+
+function sideEntry(href, sectionKey, label, icon, terms, active, inSection) {
+  const cur = href === active ? ' aria-current="page"' : inSection === sectionKey ? " data-in-section" : "";
+  return `        <a class="side-item side-primary" href="${href}" data-section-key="${sectionKey}" data-search="${esc(terms)}"${cur}>${icon}<span class="side-label">${esc(label)}</span></a>`;
+}
+
+// Pinned tiles at the top of the sidebar (like a browser's pinned tabs): home, Polaris, and Recap,
+// icon only, name in the tooltip.
+function pin(href, title, terms, icon, active, extra = "") {
+  const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
+  return `        <a class="side-item pin${extra}" href="${esc(href)}" title="${esc(title)}"${terms ? ` data-search="${esc(terms)}"` : ""}${ext}${href === active ? ' aria-current="page"' : ""}>${icon}<span class="side-label">${esc(title)}</span></a>`;
+}
+
+function sectionOfUrl(url) {
+  if (/\/projects\/(polaris|recap)\/$/.test(url)) return null;
+  if (/\/(writing|about)\/.+/.test(url)) return "writing";
+  if (/\/projects\/.+/.test(url)) return "projects";
+  if (/\/photography\/.+/.test(url)) return "photography";
+  return null;
+}
+
+function sidebar(t, lang, active) {
+  const inSection = sectionOfUrl(active);
+  const navEntries = [
+    [`${t.path}writing/`, "writing", t.sections.thoughts, I.pen, "写作 writing thoughts 想法 文章 博客"],
+    [`${t.path}projects/`, "projects", t.sections.projects, I.folder, "项目 projects 案例 作品"],
+    [`${t.path}photography/`, "photography", t.sections.photography, I.photo, "摄影 photography 相册 照片"],
+    [`${t.path}tools/`, "tools", t.sections.tools, I.tools, TOOLS_SEARCH_TERMS],
+    [`${t.path}map/`, "map", t.sections.map, I.map, MAP_SEARCH_TERMS],
+  ];
+  const searchablePages = [...home.indie, ...home.work, ...chapters, ...home.writing, ...home.photography, ...home.about];
+  return `  <aside class="side" id="side" data-side aria-label="${esc(t.nav)}">
+    <div class="side-top">
+      <div class="side-bar">
+        <a class="side-brand" href="${t.path}"><img src="${BASE}avatar.png" width="24" height="24" alt=""><span>Jeffery Ho</span></a>
+        <button class="tool side-toggle-btn" type="button" data-side-toggle aria-controls="side" aria-expanded="true" aria-label="${esc(t.collapseSide)}" title="${esc(t.collapseSide)}">${I.sidebar}</button>
       </div>
+      <label class="side-search">${I.search}<span class="sr-only">${esc(t.search)}</span><input type="search" placeholder="${esc(t.search)}" autocomplete="off" spellcheck="false" data-search-input><kbd>⌘K</kbd></label>
+    </div>
+    <nav class="side-scroll">
+      <div class="pins" aria-label="${esc(t.groups.indie)}">
+${pin(t.path, t.home, "", I.home, active, " side-home")}
+${ventures.map((p) => pin(urlOf(p), p[lang] ?? p.zh, `${p.zh} ${p.en}`.toLowerCase(), iconOf(p), active)).join("\n")}
+      </div>
+      <div class="side-pages" data-side-primary>
+${navEntries.map(([href, key, label, icon, terms]) => sideEntry(href, key, label, icon, terms, active, inSection)).join("\n")}
+      </div>
+      <div class="side-results" data-search-results hidden>
+${searchablePages.map((p) => sideLink(p, lang, active)).join("\n")}
+      </div>
+      <p class="side-empty" data-search-empty hidden>${esc(t.noResults)}</p>
+    </nav>
+    <div class="side-foot">
+${follow.map((f) => `      <a class="side-pill" href="${esc(f.url)}" title="${esc(f[lang])}"${f.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${favicon(f.icon)}<span>${esc(f[lang])}</span></a>`).join("\n")}
+    </div>
+    <div class="side-resizer" data-side-resize role="separator" aria-orientation="vertical" aria-controls="side" aria-label="${esc(t.resizeSide)}" aria-valuemin="192" aria-valuemax="420" aria-valuenow="256" tabindex="0"></div>
+  </aside>`;
+}
+
+// ---------- tab bar + shell ----------
+
+function tabbar(t, tab, otherHref = t.other.href) {
+  const current = tab
+    ? `
+      <div class="tab" role="presentation" data-tab="${tab.url}" aria-current="page"><a href="${tab.url}" class="tab-link">${tab.icon}<span>${esc(tab.title)}</span></a><button type="button" class="tab-close" aria-label="${esc(t.closeTab)}">${I.x}</button></div>`
+    : "";
+  return `  <header class="bar" data-bar>
+    <button class="tool menu-btn" type="button" data-menu aria-controls="side" aria-expanded="false" aria-label="${esc(t.menu)}">${I.menu}</button>
+    <button class="tool side-expand-btn" type="button" data-side-expand aria-controls="side" aria-expanded="true" aria-label="${esc(t.expandSide)}" title="${esc(t.expandSide)}">${I.sidebar}</button>
+    <nav class="tabs" data-tabs data-close-label="${esc(t.closeTab)}" aria-label="Tabs">
+      <div class="tab tab-home" role="presentation" data-tab="${t.path}"${tab ? "" : ' aria-current="page"'}><a href="${t.path}" class="tab-link" aria-label="${esc(t.home)}">${I.home}<span class="tab-home-label">Jeffery Ho</span></a></div>${current}
+    </nav>
+    <div class="tools">
+      <a class="tool" href="${otherHref}" data-lang-switch data-other-base="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}" aria-label="${esc(t.other.aria)}" data-no-tab>${t.other.label}</a>
+      <button class="tool" type="button" data-theme-toggle data-label-system="${esc(t.theme.system)}" data-label-light="${esc(t.theme.light)}" data-label-dark="${esc(t.theme.dark)}" aria-label="${esc(t.theme.system)}">${I.system}${I.light}${I.dark}</button>
     </div>
   </header>`;
 }
 
-function footer(lang) {
-  return `  <footer class="foot">
-    <div class="wrap">
-      <span>© 2026 Jeffery Ho</span>
-      <nav>
-${follow.map((f) => `        <a href="${esc(f.url)}">${esc(f[lang])}</a>`).join("\n")}
-      </nav>
+function shell({ t, lang, url, tab, panel, title, otherHref }) {
+  return `<body data-home="${t.path}">
+<div class="app">
+${sidebar(t, lang, url)}
+  <div class="side-scrim" data-scrim hidden></div>
+  <div class="work">
+${tabbar(t, tab, otherHref)}
+    <div class="panels" data-panels>
+      <main class="panel" data-panel="${url}" data-title="${esc(title)}">
+${panel}
+        <footer class="foot"><span>© 2026 Jeffery Ho</span></footer>
+      </main>
     </div>
-  </footer>
-  <script src="${JS_URL}" defer></script>`;
+  </div>
+</div>
+<template data-tpl="projects">${I.folder}</template>
+<template data-tpl="writing">${I.pen}</template>
+<template data-tpl="photography">${I.photo}</template>
+<template data-tpl="tools">${I.tools}</template>
+<template data-tpl="map">${I.map}</template>
+<template data-tpl="close">${I.x}</template>
+<script src="${ICONS_URL}" defer></script>
+<script src="${JS_URL}" defer></script>
+</body>`;
 }
 
 const siteImage = (t) => ({ url: `${SITE}${BASE}${t.og}`, w: 1200, h: 630, alt: t.ogAlt });
 
 // ---------- homepage ----------
 
-function list(items, t, lang) {
-  return `<ul class="list">
-${items
-  .map(
-    (p) =>
-      `          <li><a href="${urlOf(p)}"><span class="item-title">${esc(p[lang])}</span><span class="item-meta">${p.src ? esc(p.src[lang]) + " · " : ""}<time datetime="${dateOf(p)}">${esc(t.date(dateOf(p)))}</time></span></a></li>`
-  )
-  .join("\n")}
-        </ul>`;
+function featuredCard(p, lang) {
+  const title = p[lang] ?? p.zh;
+  const summary = typeof p.summary === "object" ? p.summary[lang] : p.summary;
+  const tag = p.d ? p.d[lang] : "";
+  return `            <a class="card card-featured" href="${urlOf(p)}">
+              <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="" width="1000" height="525" decoding="async"></span>
+              <span class="card-body">${iconOf(p)}<span class="card-text"><span class="card-top"><span class="card-title">${esc(title)}</span>${tag ? `<span class="card-meta">${esc(tag)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}</span></span>
+            </a>`;
 }
 
-function grid(items, lang) {
-  return `<div class="grid">
-${items
-  .map(
-    (p) => `          <a class="card" href="${urlOf(p)}">
-            <div class="card-visual"><img src="${BASE}covers/${p.cover}" alt="" width="1000" height="562" loading="lazy" decoding="async"></div>
-            <h3>${esc(p[lang])}</h3>
-            <p>${esc(p.d[lang])}</p>
-          </a>`
-  )
-  .join("\n")}
+function writingRow(p, t, lang, fmtDate = t.date, { src = true } = {}) {
+  const title = p[lang] ?? p.zh;
+  const d = dateOf(p);
+  const srcTag = src && p.src ? `<span class="row-src">${esc(p.src[lang])}</span>` : "";
+  return `            <li><a class="writing-row" href="${urlOf(p)}"><span class="item-title row-title">${esc(title)}</span>${srcTag}<time class="row-date" datetime="${d}">${esc(fmtDate(d))}</time></a></li>`;
+}
+
+const UBTECH_SVG = `<svg class="work-logo" viewBox="0 0 1093.62 272.27" fill="currentColor" aria-hidden="true"><path d="M431.18,105.42c0,9.23-7.48,16.75-16.76,16.75c-9.26,0-16.76-7.52-16.76-16.75c0-9.28,7.5-16.81,16.76-16.81C423.69,88.61,431.18,96.14,431.18,105.42"/><path d="M568.67,245.73c-9.64,7.39-39.19,26.54-88.08,26.54c-47.28,0-78.58-19.8-88.03-26.69l9.69-14.19c0.24,0.18,31.58,23.24,78.34,23.24c49.19,0,76.95-21.96,77.99-22.91L568.67,245.73z"/><path d="M570.37,2.46c-8.63,7.98-30.31,10.94-41.94,10.94c-0.63,0-1.2,0-1.79-0.05h-32.78l4.37,4.51c6.31,6.46,10.08,15.6,10.08,24.44v2.64l20.83,0.05c9.29,0,37.53,0,55.57-15.16l1.56-1.31L573.05,0L570.37,2.46z"/><path d="M456.58,10.01h-84.15v30.67h78.37c2.34,0,13.98,0.76,13.98,15.97v162.26h31.61V50.37C496.39,31.75,485.97,10.01,456.58,10.01"/><path d="M129.63,134.43c0,19.49-4.27,34.2-12.71,43.7c-8.37,9.4-20.59,14.18-36.33,14.18c-15.8,0-28.05-4.78-36.4-14.18c-8.43-9.5-12.71-24.21-12.71-43.7V8.5H0v125.59c0,29.61,7.35,51.91,21.8,66.26c14.45,14.34,34.23,21.6,58.8,21.6c24.5,0,44.28-7.27,58.73-21.6c14.47-14.34,21.78-36.64,21.78-66.26V8.5h-31.48V134.43z"/><path d="M340.56,121.15c-4-4.19-8.47-7.58-13.34-10.1c-2.46-1.27-4.96-2.37-7.47-3.23c1.31-0.73,2.63-1.54,3.91-2.39c3.73-2.46,7.15-5.49,10.46-9.34c3.21-3.71,5.89-8.07,8.01-12.96c2.15-4.93,3.26-10.62,3.26-16.89c0-8.26-1.45-16.03-4.3-23.05c-2.87-7.18-7.24-13.42-13.02-18.5c-5.73-5.1-12.89-9.11-21.26-11.92c-8.39-2.83-18.2-4.27-29.15-4.27h-75.89v210.41h76.15c12.63,0,23.81-1.55,33.24-4.53c9.49-3.04,17.53-7.37,23.88-12.85c6.4-5.51,11.21-12.21,14.27-19.87c3.07-7.57,4.61-15.99,4.61-25.04c0-7.65-1.24-14.5-3.69-20.37C347.74,130.39,344.48,125.31,340.56,121.15 M232.64,37.24h45.01c11.51,0,20.72,2.43,27.3,7.25c6.46,4.7,9.59,11.41,9.59,20.52c0,5.05-0.93,9.58-2.8,13.44c-1.9,3.99-4.4,7.17-7.63,9.75c-3.24,2.6-7.14,4.58-11.57,5.92c-4.51,1.34-9.43,2.01-14.64,2.01h-16.2v28.45h15.61c7.15,0,13.64,0.59,19.23,1.75c5.58,1.18,10.38,3.04,14.32,5.58c3.88,2.47,6.89,5.73,8.99,9.65c2.12,3.98,3.2,9.04,3.2,15.04c0,10.76-3.77,18.82-11.57,24.66c-7.92,5.9-19.31,8.91-33.84,8.91h-45.01V37.24z"/><path d="M900.06,183.74c-6.5,3.14-13.52,5.48-20.83,6.95c-7.45,1.48-15.03,2.23-22.46,2.23c-22.2,0-39.44-6.98-51.25-20.68c-11.87-13.86-17.91-33.57-17.91-58.55c0-25.39,6.19-45.17,18.36-58.79c12.1-13.52,29.09-20.39,50.48-20.39c16.78,0,30.85,2.58,41.79,7.66l2.76,1.28l8.28-27.05l-2.11-0.97c-7.26-3.34-14.91-5.84-22.76-7.48c-7.83-1.66-17.31-2.52-28.23-2.52c-15.9,0-30.29,2.69-42.72,7.98c-12.5,5.33-23.13,12.88-31.54,22.46c-8.43,9.59-14.89,21.12-19.25,34.4c-4.33,13.2-6.53,27.81-6.53,43.42c0,15.97,1.99,30.76,5.89,43.99c3.97,13.31,10.13,24.83,18.34,34.32c8.22,9.48,18.75,16.93,31.26,22.14c12.44,5.18,27.46,7.81,44.56,7.81c10.32,0,19.87-0.93,28.39-2.8c8.58-1.84,16.84-4.7,24.47-8.42l2.04-1l-8.19-27.35L900.06,183.74z"/><polygon points="1062.14,8.51 1062.14,95.55 970.48,95.55 970.48,8.51 939,8.51 939,218.92 970.48,218.92 970.48,125.17 1062.14,125.17 1062.14,218.92 1093.62,218.92 1093.62,8.51"/><rect x="650.18" y="97.06" width="73.21" height="31.72"/><path d="M660.01,6.51c-6.19,0-27.62,1.22-43.99,16.81c-11.85,11.32-17.85,26.96-17.85,46.47l0.09,85.46c-0.27,2.71-2.13,27.02,14.56,45.45c11.18,12.32,27.26,18.58,47.83,18.58h78.36v-31.64h-78.36c-11.21,0-19.39-2.69-24.31-8.03c-6.94-7.55-6.81-19.17-6.59-22.84v-87c0-10.48,2.67-18.39,7.95-23.5c8.06-7.75,20.59-8.14,23.03-8.14l78.28,0.02V6.56l-76.78,0.02C661.85,6.55,661.09,6.51,660.01,6.51"/></svg>`;
+
+const X_BRAND_SVG = `<svg class="icon icon-x-brand" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
+
+function promptStack(lang) {
+  const cards = ventures
+    .map((v) => {
+      const title = v[lang] ?? v.zh;
+      return `<a class="prompt-app" href="${urlOf(v)}" data-tab-title="${esc(title)}" title="${esc(title)}" aria-label="${esc(title)}"><img src="${imgUrl(`icons/${FAVICON[v.slug]}`)}" width="30" height="30" alt="" decoding="async"></a>`;
+    })
+    .join("");
+  return `<span class="prompt-apps">${cards}</span>`;
+}
+
+function homePanel(lang) {
+  const t = i18n[lang];
+  const recentWriting = home.writing.slice(0, 3);
+  return `        <div class="home-page">
+          <div class="home-banner">
+            <img src="${imgUrl("covers/home-cover.jpg")}" alt="Explore. Experience. Express." width="2172" height="724" fetchpriority="high" decoding="async">
+          </div>
+          <section class="home home-with-banner">
+            <header class="home-hero">
+              <img class="home-avatar" src="${imgUrl("avatar.png")}" width="84" height="84" alt="${esc(t.avatarAlt)}" decoding="async">
+              <h1 class="home-studio">Jeffery Ho</h1>
+              <p class="home-slogan">${esc(t.slogan)}</p>
+            </header>
+            <div class="home-intro">
+              <div class="home-bio">
+${t.bio.map((line) => `                <p>${esc(line)}</p>`).join("\n")}
+              </div>
+              <div class="home-work">
+                <span class="home-work-label">Work at</span>
+                <div class="home-work-list">
+                  <a class="home-work-item" href="https://www.ubtrobot.com/" target="_blank" rel="noopener">${UBTECH_SVG}<span class="sr-only">UBTECH</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="prompt">
+              <p class="prompt-text"><span class="typed" data-typed>${esc(t.promptLead)}${promptStack(lang)}${esc(t.promptTail)}</span></p>
+              <a class="prompt-btn" href="https://x.com/JefferyHo_" target="_blank" rel="noopener">${esc(t.contact)}${X_BRAND_SVG}</a>
+            </div>
+            <div class="featured-grid home-ventures">
+${ventures.map((p) => featuredCard(p, lang)).join("\n")}
+            </div>
+            <section class="home-sec" aria-labelledby="sec-writing">
+              <div class="sec-head">
+                <h2 id="sec-writing">${esc(t.curated.writing)}</h2>
+                <a class="sec-more" href="${t.path}writing/" data-tab-title="${esc(t.sections.thoughts)}"><span>${esc(t.curated.allWriting(home.writing.length))}</span>${I.chevron}</a>
+              </div>
+              <ul class="writing-list">
+${recentWriting.map((p) => writingRow(p, t, lang)).join("\n")}
+              </ul>
+            </section>
+            <section class="home-sec" aria-labelledby="sec-friends">
+              <div class="sec-head">
+                <h2 id="sec-friends">${esc(t.curated.friends)}</h2>
+              </div>
+              <div class="friends-list">
+${friends.map((f) => `                <a class="friend-link" href="${esc(f.href)}" target="_blank" rel="noopener"><img class="friend-icon" src="${imgUrl(`icons/${f.icon}`)}" width="20" height="20" alt="" decoding="async"><span>${esc(f.name)}</span></a>`).join("\n")}
+              </div>
+            </section>
+          </section>
         </div>`;
+}
+
+// ---------- secondary index pages (/v2/projects/, /v2/writing/, /v2/photography/, /v2/tools/, /v2/map/) ----------
+
+function indexDoc({ lang, rel, heading, iconKey, description, panel }) {
+  const t = i18n[lang];
+  const pageUrl = `${t.path}${rel}`;
+  const otherHref = `${t.other.href}${rel}`;
+  const title = `${heading} · Jeffery Ho`;
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description,
+    url: SITE + pageUrl,
+    inLanguage: t.lang,
+    author: PERSON,
+  };
+  const extra = `\n  <meta property="og:locale:alternate" content="${t.altLocale}">`;
+  return `<!doctype html>
+<html lang="${t.lang}">
+${head({ t, title, description, url: SITE + pageUrl, image: siteImage(t), alternates: rel, type: "website", jsonld, extra })}
+${shell({ t, lang, url: pageUrl, tab: { url: pageUrl, title: heading, icon: renderIcon(iconKey) }, panel, title, otherHref })}
+</html>
+`;
+}
+
+function projectDetailCard(p, lang) {
+  const title = p[lang] ?? p.zh;
+  const rawPeriod = p.meta?.周期 ?? p.meta?.日期 ?? "";
+  const period = lang === "en" ? rawPeriod.replace("至今", "Present") : rawPeriod;
+  const tagBits = [p.d?.[lang], period].filter(Boolean);
+  const summary = typeof p.summary === "object" ? p.summary[lang] : lang === "zh" ? p.summary : "";
+  return `            <a class="card card-project" href="${urlOf(p)}">
+              <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="" width="1000" height="562" loading="lazy" decoding="async"></span>
+              <span class="card-body">${iconOf(p)}<span class="card-text"><span class="card-top"><span class="card-title">${esc(title)}</span>${tagBits.length ? `<span class="card-meta">${esc(tagBits.join(" · "))}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}</span></span>
+            </a>`;
+}
+
+function projectsPage(lang) {
+  const t = i18n[lang];
+  const heading = t.sections.projects;
+  const description = t.curated.projectsLead;
+  const panel = `        <section class="home index-page">
+          <header class="index-head">
+            <h1>${esc(heading)}</h1>
+            <p class="index-lead">${esc(description)}</p>
+          </header>
+          <section class="home-sec" aria-labelledby="proj-indie">
+            <div class="sec-head">
+              <h2 id="proj-indie">${esc(t.groups.indie)}</h2>
+            </div>
+            <div class="featured-grid">
+${ventures.map((p) => featuredCard(p, lang)).join("\n")}
+            </div>
+            <div class="indie-grid">
+${home.indie.map((p) => projectDetailCard(p, lang)).join("\n")}
+            </div>
+          </section>
+          <section class="home-sec" aria-labelledby="proj-work">
+            <div class="sec-head">
+              <h2 id="proj-work">${esc(t.groups.work)}</h2>
+            </div>
+            <div class="projects-grid">
+${home.work.map((p) => projectDetailCard(p, lang)).join("\n")}
+            </div>
+          </section>
+        </section>`;
+  return indexDoc({ lang, rel: "projects/", heading, iconKey: "folder", description, panel });
+}
+
+function writingPage(lang) {
+  const t = i18n[lang];
+  const heading = t.sections.thoughts;
+  const description = t.curated.thoughtsLead;
+  const rowOpts = { src: false };
+  const higPage = bySlug["rereading-hig"];
+  const higHeading = higPage[lang] ?? higPage.zh;
+  const panel = `        <section class="home index-page index-writing">
+          <header class="index-head">
+            <h1>${esc(heading)}</h1>
+            <p class="index-lead">${esc(description)}</p>
+          </header>
+          <ul class="writing-list writing-feed">
+${home.writing.map((p) => writingRow(p, t, lang, t.date, rowOpts)).join("\n")}
+          </ul>
+          <section class="home-sec" aria-labelledby="sec-hig">
+            <div class="sec-head">
+              <h2 id="sec-hig">${esc(higHeading)}</h2>
+            </div>
+            <ol class="writing-list">
+${chapters.map((c) => writingRow(c, t, lang, t.date, rowOpts)).join("\n")}
+            </ol>
+          </section>
+          <section class="home-sec" id="sec-about-wrap" aria-labelledby="sec-about">
+            <div class="sec-head">
+              <h2 id="sec-about">${esc(t.sections.about)}</h2>
+            </div>
+            <ul class="writing-list">
+${home.about.map((p) => writingRow(p, t, lang, t.date, rowOpts)).join("\n")}
+            </ul>
+          </section>
+        </section>`;
+  return indexDoc({ lang, rel: "writing/", heading, iconKey: "pen", description, panel });
+}
+
+function photographyPage(lang) {
+  const t = i18n[lang];
+  const heading = t.sections.photography;
+  const description = t.curated.photographyLead;
+  const cards = home.photography
+    .map((p) => {
+      const title = p[lang] ?? p.zh;
+      const note = p.d ? p.d[lang] : "";
+      const summary = lang === "zh" ? p.summary : "";
+      return `            <a class="card card-featured" href="${urlOf(p)}">
+              <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="" width="1000" height="562" decoding="async"></span>
+              <span class="card-body"><span class="card-text"><span class="card-top"><span class="card-title">${esc(title)}</span>${note ? `<span class="card-meta">${esc(note)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}</span></span>
+            </a>`;
+    })
+    .join("\n");
+  const panel = `        <section class="home index-page">
+          <header class="index-head">
+            <h1>${esc(heading)}</h1>
+            <p class="index-lead">${esc(description)}</p>
+          </header>
+          <div class="featured-grid photo-index-grid">
+${cards}
+          </div>
+        </section>`;
+  return indexDoc({ lang, rel: "photography/", heading, iconKey: "photo", description, panel });
+}
+
+function toolCard(item, lang) {
+  return `            <a class="tool-card" data-cat="${esc(item.category)}" href="${esc(item.href)}" target="_blank" rel="noopener">
+              <span class="tool-head">
+                <img class="tool-icon" src="${imgUrl(`icons/${item.icon}`)}" width="44" height="44" alt="" decoding="async">
+                <span class="tool-heading">
+                  <span class="tool-name-row"><span class="tool-name">${esc(item.name)}</span>${I.ext}</span>
+                  <span class="tool-tag">${esc(item.tag[lang])}</span>
+                </span>
+              </span>
+              <span class="tool-desc">${esc(item.desc[lang])}</span>
+            </a>`;
+}
+
+function toolsPage(lang) {
+  const t = i18n[lang];
+  const heading = t.sections.tools;
+  const description = t.curated.toolsLead;
+  const filterLabel = lang === "en" ? "Filter by category" : "按分类筛选";
+  const filtersHtml = toolCategories
+    .map((cat) => {
+      const count = cat.key === "all" ? tools.length : tools.filter((item) => item.category === cat.key).length;
+      return `            <button type="button" class="tool-filter" data-tool-filter="${cat.key}" aria-pressed="${cat.key === "all" ? "true" : "false"}"><span>${esc(cat[lang])}</span><span class="tool-filter-count">${count}</span></button>`;
+    })
+    .join("\n");
+  const panel = `        <section class="home index-page">
+          <header class="index-head">
+            <h1>${esc(heading)}</h1>
+            <p class="index-lead">${esc(description)}</p>
+          </header>
+          <div class="tools-filters" role="group" aria-label="${filterLabel}">
+${filtersHtml}
+          </div>
+          <div class="tools-grid">
+${tools.map((item) => toolCard(item, lang)).join("\n")}
+          </div>
+        </section>`;
+  return indexDoc({ lang, rel: "tools/", heading, iconKey: "tools", description, panel });
+}
+
+function mapPage(lang) {
+  const t = i18n[lang];
+  const heading = t.sections.map;
+  const description = t.curated.mapLead(footprints.length);
+  const groups = [];
+  for (const place of footprints) {
+    const key = place.home ? t.mapUi.baseGroup : place.date.slice(0, 7).replace("-", ".");
+    if (!groups.length || groups[groups.length - 1][0] !== key) groups.push([key, []]);
+    groups[groups.length - 1][1].push(place);
+  }
+  const mapPayload = footprints.map((p) => ({
+    slug: p.slug,
+    name: p[lang],
+    region: p.region[lang],
+    lat: p.lat,
+    lng: p.lng,
+    home: !!p.home,
+    wgs84: !!p.wgs84,
+    meta: p.home ? t.mapUi.baseMeta : t.date(p.date),
+    gmaps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.zh} ${p.en}`)}`,
+  }));
+  const groupHtml = groups
+    .map(
+      ([label, list]) => `            <section class="year-group map-group" aria-label="${esc(label)}">
+              <h2 class="year-head">${esc(label)}</h2>
+              <div class="city-list">
+${list
+  .map((p) => {
+    const sub = p.home ? t.mapUi.baseMeta : t.shortDate(p.date);
+    return `                <button type="button" class="city-chip${p.home ? " city-home" : ""}" data-city="${p.slug}">
+                  <span class="city-name">${esc(p[lang])}</span>
+                  <span class="city-sub">${esc(sub)}</span>
+                </button>`;
+  })
+  .join("\n")}
+              </div>
+            </section>`
+    )
+    .join("\n");
+
+  const panel = `        <section class="home index-page index-map">
+          <header class="index-head">
+            <h1>${esc(heading)}</h1>
+            <p class="index-lead">${esc(description)}</p>
+          </header>
+          <div class="map-frame">
+            <div class="map-canvas" data-map data-map-hl="${lang === "en" ? "en" : "zh-CN"}" data-open-label="${esc(t.mapUi.openGmaps)}" data-leaflet-css="${LEAFLET_CSS_URL}" data-leaflet-js="${LEAFLET_JS_URL}" role="region" aria-label="${esc(t.mapUi.label)}"></div>
+            <button type="button" class="map-reset" data-map-reset>${esc(t.mapUi.reset)}</button>
+            <script type="application/json" data-map-places>${JSON.stringify(mapPayload).replace(/</g, "\\u003c")}</script>
+          </div>
+          <div class="year-stack map-stack">
+${groupHtml}
+          </div>
+        </section>`;
+  return indexDoc({ lang, rel: "map/", heading, iconKey: "map", description, panel });
 }
 
 function homePage(lang) {
   const t = i18n[lang];
-  const order = ORDER;
-  const body = {
-    thoughts: list(home.thoughts, t, lang),
-    public: list(home.public, t, lang),
-    projects: grid(home.projects, lang),
-    photography: grid(home.photography, lang),
-    about: list(home.about, t, lang),
-  };
   const jsonld = {
     "@context": "https://schema.org",
     ...PERSON,
@@ -263,7 +870,7 @@ function homePage(lang) {
     jobTitle: t.jobTitle,
     description: t.description,
     address: { "@type": "PostalAddress", addressLocality: t.city, addressCountry: "CN" },
-    sameAs: ["https://quaily.com/jefferystudio"],
+    sameAs: ["https://x.com/JefferyHo_", "https://quaily.com/jefferystudio", ...ventures.map((v) => v.href)],
   };
   const extra = `
   <meta property="og:locale:alternate" content="${t.altLocale}">
@@ -273,39 +880,7 @@ function homePage(lang) {
   return `<!doctype html>
 <html lang="${t.lang}">
 ${head({ t, title: t.title, description: t.description, url: SITE + t.path, image: siteImage(t), alternates: true, type: "profile", jsonld, extra })}
-<body>
-${header(t, { langToggle: true })}
-
-  <main class="wrap home">
-    <section class="hero">
-      <img class="avatar" src="${BASE}avatar.png" width="96" height="96" alt="${esc(t.avatarAlt)}">
-      <h1>Jeffery Ho</h1>
-      <p class="role">${esc(t.role)}</p>
-      <div class="bio">
-${t.bio.map((p) => `        <p>${esc(p)}</p>`).join("\n")}
-      </div>
-      <div class="links">
-${follow.map((f) => `        <a class="chip" href="${esc(f.url)}">${esc(f[lang])}</a>`).join("\n")}
-      </div>
-    </section>
-
-${order
-  .map(
-    (k) => `    <section class="section" id="${k}" data-section="${k}" aria-labelledby="h-${k}">
-      <div class="section-head">
-        <h2 id="h-${k}">${esc(t.sections[k])}</h2>
-        <span class="count">${home[k].length}</span>
-      </div>
-      <div class="section-body">
-        ${body[k]}
-      </div>
-    </section>`
-  )
-  .join("\n\n")}
-  </main>
-
-${footer(lang)}
-</body>
+${shell({ t, lang, url: t.path, tab: null, panel: homePanel(lang), title: t.title })}
 </html>
 `;
 }
@@ -347,20 +922,8 @@ function outline(html) {
 function tocRail(items, t) {
   if (items.length < 3) return "";
   return `<nav class="toc" aria-label="${esc(t.toc)}">
-        <p class="rail-title">${esc(t.toc)}</p>
         <ul>
 ${items.map((h) => `          <li class="toc-${h.tag}"><a href="#${h.id}" data-toc>${h.text}</a></li>`).join("\n")}
-        </ul>
-      </nav>`;
-}
-
-function chapterRail(p) {
-  const index = bySlug["rereading-hig"];
-  const link = (c, label) => `          <li><a href="${urlOf(c)}"${c === p ? ' aria-current="page"' : ""}>${esc(label)}</a></li>`;
-  return `<nav class="side-nav" aria-label="${esc(index.zh)}">
-        <p class="rail-title"><a href="${urlOf(index)}">${esc(index.zh)}</a></p>
-        <ul>
-${[link(index, "概览"), ...chapters.map((c) => link(c, c.zh))].join("\n")}
         </ul>
       </nav>`;
 }
@@ -368,7 +931,26 @@ ${[link(index, "概览"), ...chapters.map((c) => link(c, c.zh))].join("\n")}
 function crumbs(p) {
   const t = i18n.zh;
   const section = p.section === "writing" ? p.group : p.section;
-  const parts = [`<a href="${BASE}#${section}">${esc(t.sections[section])}</a>`];
+  const indexHref =
+    p.section === "projects"
+      ? `${BASE}projects/`
+      : p.section === "writing"
+        ? `${BASE}writing/`
+        : p.section === "photography"
+          ? `${BASE}photography/`
+          : p.section === "about"
+            ? `${BASE}writing/#sec-about-wrap`
+            : null;
+  const tabTitle =
+    p.section === "projects"
+      ? t.sections.projects
+      : p.section === "writing" || p.section === "about"
+        ? t.sections.thoughts
+        : p.section === "photography"
+          ? t.sections.photography
+          : "";
+  const label = esc(t.sections[section]);
+  const parts = [indexHref ? `<a href="${indexHref}" data-tab-title="${esc(tabTitle)}">${label}</a>` : `<span>${label}</span>`];
   if (p.parent) parts.push(`<a href="${urlOf(bySlug[p.parent])}">${esc(bySlug[p.parent].zh)}</a>`);
   return `<nav class="crumbs" aria-label="面包屑">${parts.join('<span aria-hidden="true">/</span>')}</nav>`;
 }
@@ -380,12 +962,13 @@ function articlePage(p) {
   const ctx = {
     media: `${BASE}media/`,
     resolveLink: resolver(p),
-    collection: (n) => (p.slug === "rereading-hig" ? chapterList() : null),
+    collection: () => (p.slug === "rereading-hig" ? chapterList() : null),
   };
   const { html: bodyHtml, items: headings } = outline(renderBlocks(d.body, ctx));
   const text = textOf(d.body);
-  const description = p.summary ?? (text ? text.slice(0, 110) + (text.length > 110 ? "…" : "") : `${p.zh} · Jeffery Ho`);
-  const img = firstImage(d.body);
+  const summaryZh = typeof p.summary === "object" ? p.summary.zh : p.summary;
+  const description = summaryZh ?? (text ? text.slice(0, 110) + (text.length > 110 ? "…" : "") : `${p.zh} · Jeffery Ho`);
+  const img = !p.ogCover ? firstImage(d.body) : null;
   const image = img
     ? { url: `${SITE}${BASE}media/${img.file}`, w: img.w, h: img.h, alt: p.zh }
     : p.cover
@@ -400,7 +983,7 @@ function articlePage(p) {
   const metaTable = p.meta
     ? `<dl class="facts">${Object.entries(p.meta).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`
     : "";
-  const lead = p.summary && p.section === "projects" ? `<p class="lead">${esc(p.summary)}</p>` : "";
+  const lead = summaryZh && p.section === "projects" ? `<p class="lead">${esc(summaryZh)}</p>` : "";
   const external = p.external
     ? `<a class="n-card n-card-source" href="${esc(p.external.href)}" rel="noopener" target="_blank"><span class="n-card-title">${p.external.verb ?? (d.imported ? "原文发布于" : bodyHtml ? "同步发布于" : "阅读原文")} · ${esc(p.external.label)}</span><span class="n-card-host">${esc(new URL(p.external.href).hostname.replace(/^www\./, ""))}</span></a>`
     : "";
@@ -431,45 +1014,81 @@ function articlePage(p) {
   <meta property="article:modified_time" content="${modified}">
   <meta property="article:author" content="Jeffery Ho">`;
 
-  return `<!doctype html>
-<html lang="zh-CN">
-${head({ t, title: `${p.zh} · Jeffery Ho`, description, url, image, alternates: false, type: "article", jsonld, extra })}
-<body>
-${header(t, { langToggle: false, current: p.section === "writing" ? p.group : p.section })}
-
-  <div class="wrap doc">
-    <aside class="rail rail-left">
-      ${p.parent === "rereading-hig" || p.slug === "rereading-hig" ? chapterRail(p) : ""}
-    </aside>
-  <main class="article">
-    ${crumbs(p)}
-    <header class="article-head">
-      <h1>${esc(p.zh)}</h1>
-      ${metaBits.length ? `<p class="article-meta">${metaBits.join('<span aria-hidden="true">·</span>')}</p>` : ""}
-    </header>
-    ${metaTable}
-    ${lead}
-    <div class="prose">
+  const panel = `        <div class="doc">
+          <article class="article">
+            ${crumbs(p)}
+            <header class="article-head">
+              <h1>${esc(p.zh)}</h1>
+              ${metaBits.length ? `<p class="article-meta">${metaBits.join('<span aria-hidden="true">·</span>')}</p>` : ""}
+            </header>
+            ${metaTable}
+            ${lead}
+            <div class="prose">
 ${emptyNote}
 ${bodyHtml}
-    </div>
-    ${external}
-    ${pager}
-  </main>
-    <aside class="rail rail-right">
-      ${tocRail(headings, t)}
-    </aside>
-  </div>
+            </div>
+            ${external}
+            ${pager}
+          </article>
+          <aside class="rail rail-right">
+            ${tocRail(headings, t)}
+          </aside>
+        </div>`;
 
-${footer("zh")}
-</body>
+  const title = `${p.zh} · Jeffery Ho`;
+  return `<!doctype html>
+<html lang="zh-CN">
+${head({ t, title, description, url, image, alternates: false, type: "article", jsonld, extra })}
+${shell({ t, lang: "zh", url: urlOf(p), tab: { url: urlOf(p), title: p.zh, icon: iconOf(p) }, panel, title })}
+</html>
+`;
+}
+
+// ---------- independent product pages ----------
+
+function venturePage(v) {
+  const t = i18n.zh;
+  const url = SITE + urlOf(v);
+  const host = new URL(v.href).hostname.replace(/^www\./, "");
+  const intro = (attrs = "") => `        <div class="doc"${attrs}>
+          <article class="article venture">
+            <nav class="crumbs" aria-label="面包屑"><a href="${BASE}projects/" data-tab-title="${esc(t.sections.projects)}">${esc(t.sections.projects)}</a><span aria-hidden="true">/</span><span>${esc(t.groups.indie)}</span></nav>
+            <header class="article-head">
+              <h1>${esc(v.zh)}</h1>
+              <p class="article-meta">${esc(v.d.zh)}</p>
+            </header>
+            <p class="lead">${esc(v.summary.zh)}</p>
+            <a class="venture-shot" href="${esc(v.href)}" target="_blank" rel="noopener"><img src="${imgUrl(`covers/${v.cover}`)}" alt="${esc(v.zh)} 官网截图" width="1000" height="525"></a>
+            <a class="prompt-btn venture-open" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(t.openSite)} · ${esc(host)}${I.ext}</a>
+          </article>
+        </div>`;
+  const body = v.embed
+    ? v.embedOrigins
+      ? `        <div class="embed" data-embed-origins="${esc(v.embedOrigins.join(" "))}">
+          <div class="embed-bar">${I.globe}<span class="embed-host">${esc(host)}</span><a class="tool" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(t.openSite)}${I.ext}</a></div>
+          <iframe class="embed-frame" data-embed-src="${esc(v.href)}" title="${esc(v.zh)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; fullscreen"></iframe>
+        </div>
+${intro(" data-embed-fallback hidden")}`
+      : `        <div class="embed">
+          <div class="embed-bar">${I.globe}<span class="embed-host">${esc(host)}</span><a class="tool" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(t.openSite)}${I.ext}</a></div>
+          <iframe class="embed-frame" src="${esc(v.href)}" title="${esc(v.zh)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; fullscreen"></iframe>
+        </div>`
+    : intro();
+  const title = `${v.zh} · Jeffery Ho`;
+  const jsonld = { "@context": "https://schema.org", "@type": "CreativeWork", name: v.zh, url: v.href, author: PERSON };
+  return `<!doctype html>
+<html lang="zh-CN">
+${head({ t, title, description: v.summary.zh, url, image: { url: `${SITE}${BASE}covers/${v.cover}`, w: 1000, h: 525, alt: v.zh }, alternates: false, type: "website", jsonld, robots: "noindex, follow" })}
+${shell({ t, lang: "zh", url: urlOf(v), tab: { url: urlOf(v), title: v.zh, icon: iconOf(v) }, panel: body, title })}
 </html>
 `;
 }
 
 // ---------- write ----------
 
-for (const dir of ["projects", "writing", "photography", "about"]) rmSync(join(OUT, dir), { recursive: true, force: true });
+for (const dir of ["en", "projects", "writing", "photography", "tools", "map", "about"]) {
+  rmSync(join(OUT, dir), { recursive: true, force: true });
+}
 
 const write = (rel, html) => {
   const file = join(OUT, rel, "index.html");
@@ -479,24 +1098,46 @@ const write = (rel, html) => {
 
 write("", homePage("zh"));
 write("en", homePage("en"));
+write("projects", projectsPage("zh"));
+write("en/projects", projectsPage("en"));
+write("writing", writingPage("zh"));
+write("en/writing", writingPage("en"));
+write("photography", photographyPage("zh"));
+write("en/photography", photographyPage("en"));
+write("tools", toolsPage("zh"));
+write("en/tools", toolsPage("en"));
+write("map", mapPage("zh"));
+write("en/map", mapPage("en"));
 for (const p of rendered) write(pagePath(p), articlePage(p));
-console.log(`wrote 2 home pages + ${rendered.length} article pages`);
+for (const v of ventures) write(pagePath(v), venturePage(v));
+console.log(`wrote 2 home pages + 10 index pages + ${rendered.length} article pages + ${ventures.length} product pages`);
 
 const today = new Date().toISOString().slice(0, 10);
-const homeEntry = (loc) => `  <url>
+const pairEntries = (suffix = "") =>
+  [`${SITE}${BASE}${suffix}`, `${SITE}${BASE}en/${suffix}`].map(
+    (loc) => `  <url>
     <loc>${loc}</loc>
     <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="${SITE}${BASE}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${BASE}en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${BASE}"/>
-  </url>`;
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="${SITE}${BASE}${suffix}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${BASE}en/${suffix}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${BASE}${suffix}"/>
+  </url>`
+  );
+const indexEntries = [
+  ...pairEntries(""),
+  ...pairEntries("projects/"),
+  ...pairEntries("writing/"),
+  ...pairEntries("photography/"),
+  ...pairEntries("tools/"),
+  ...pairEntries("map/"),
+];
 const articleEntries = rendered.map((p) => `  <url>\n    <loc>${SITE}${urlOf(p)}</loc>\n    <lastmod>${shDate(data[p.id].edited)}</lastmod>\n  </url>`);
 writeFileSync(
   join(OUT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[homeEntry(`${SITE}${BASE}`), homeEntry(`${SITE}${BASE}en/`), ...articleEntries].join("\n")}
+${[...indexEntries, ...articleEntries].join("\n")}
 </urlset>
 `
 );
-console.log(`wrote sitemap.xml (${2 + articleEntries.length} urls)`);
+console.log(`wrote sitemap.xml (${indexEntries.length + articleEntries.length} urls)`);
