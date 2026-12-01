@@ -17,16 +17,30 @@ function cachePolicy(url: URL): string | null {
   return null;
 }
 
+function canonicalLocation(url: URL): string | null {
+  const next = new URL(url);
+  let changed = false;
+
+  if (next.hostname === `www.${CANONICAL_HOST}`) {
+    next.hostname = CANONICAL_HOST;
+    changed = true;
+  }
+  // Directory URLs (no file extension) get a trailing slash as a 301, not Assets' default 307.
+  // HTTP→HTTPS is left to the zone's Always Use HTTPS: wrangler rewrites Host to
+  // jefferyho.com while keeping http://, so a Worker upgrade would 301-loop locally.
+  const last = next.pathname.split("/").pop() ?? "";
+  if (next.pathname !== "/" && !next.pathname.endsWith("/") && !last.includes(".")) {
+    next.pathname += "/";
+    changed = true;
+  }
+  return changed ? next.toString() : null;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-
-    // Canonical domain: www -> apex, same path and query.
-    if (url.hostname === `www.${CANONICAL_HOST}`) {
-      url.hostname = CANONICAL_HOST;
-      url.protocol = "https:";
-      return Response.redirect(url.toString(), 301);
-    }
+    const location = canonicalLocation(url);
+    if (location) return Response.redirect(location, 301);
 
     const response = await env.ASSETS.fetch(request);
     const cacheControl = cachePolicy(url);

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 · SEO / AEO：统一人设与产品描述、补全 JSON-LD，并将 `/v2` 无斜杠改为 301
+
+- 站内可改部分：`src/index.ts` 在 Worker 内将 `www`→apex、以及无扩展名目录路径补尾斜杠合并为一次 **301**（覆盖先前 Assets 对 `/v2` → `/v2/` 的 307）。HTTP→HTTPS 仍由 zone 的 Always Use HTTPS 处理（线上已是 301；Worker 再写一层会让 `wrangler dev` 因 Host 被改写成 `jefferyho.com` 而自循环）。根路径 `/`、`/robots.txt`、`/sitemap.xml`、`/download` 仍由 `notion2` Worker 提供，本仓库不接管这些路由。
+- 人设与 meta：中英文首页 title / description / og / twitter / 首段介绍改为「产品设计师与独立开发者」，白天智能硬件软件体验、业余独立开发 Polaris: AI Chat Navigator 与 Recap；全站补 `twitter:creator @JefferyHo_`。
+- Person JSON-LD：保留 name / url / image / address，补 description、worksFor（UBTECH）、sameAs（X、Quaily、产品站；不含 xhslink 短链），并以 `makes` / `author` 挂上 `SoftwareApplication`（Polaris: AI Chat Navigator，BrowserApplication，https://polaris-ai.work/）与 `MobileApplication`（Recap，iOS，https://www.recapmoments.app/）。
+- 产品卡片：始终使用全名 **Polaris: AI Chat Navigator**，副标题与简介只写已上线能力（侧边栏 TOC、当前对话标题/段落搜索、Outline 分段阅读、Long Conversation Mode、Markdown/HTML 导出）；Recap 副标题改为「照片回忆 · iOS App」，去掉未确认的「清理相似照片」，改为按周/城市/智能分类与一次成像风格分享卡片。首页、侧栏置顶与打字区图标链到产品官网（不再只链 noindex 的 iframe 页），Polaris 另给出 Chrome Web Store 链接；封面与图标补有意义的 alt。
+- 验证：`npm run build`，本地 `wrangler dev` 对 `/v2` 与 `/v2/en` 做 `curl -I` 确认 301，并检查首页 view-source 的 canonical、JSON-LD 与产品外链。根域名 301、robots.txt Sitemap 行、`/download` noindex 需在 Cloudflare / `notion2` 上手动处理。
+
 ## 2026-11-30 · 新增「智能猫砂机系列的软件设计」项目案例并统一全站子页面宽度与位置
 
 - 新增核心工作项目案例：在 `content/pages.mjs` 与 `content/external/ubpet-smart-litter-box.json` 接入优必选智能猫砂机系列软件设计主案例（`/v2/projects/smart-litter-box/`，中英文项目页置于「工作项目」首位，周期标注为 `2022.10 — 至今` / `2022.10 — Present` 并补充检索词，`sitemap.xml` 增至 45 个 URL）。正文采用面向读者的第一人称叙述，按「项目背景、产品背景、个人贡献、突出成就、延伸经历」展开：交代 2022 年 10 月至今的软件规划与交互设计职责、C10 至 C40 四代机型演进、「AIR宠物」约 4 年 7 个月公开上架记录、台湾嘖嘖 C20 单次预购成绩（1,314 人赞助、新台币 13,254,550 元）、系列整体盈利，以及智能客服（月均 1,000+ 会话、300+ 咨询用户）与 C40 双十一推广（半个月 3,000+ 点击）等独立售后与运营数据；除 5 张 1600px 界面设计稿外，直接拉取 Apple App Store 公开评论原文与真实应用图标生成 4 张评价展示卡片图（`UPET-NA`、`AIR宠物`、`Robotail`、`FurryTail`），呈现星级、标题、用户名、日期、版本号与关键句高亮，讲清 C20 按如厕次数提醒闭环与「提前换袋无法主动重置」的流程边界，其他硬件品类（V10 扫地机、M20 割草机、喂食器）仅在文末简述。

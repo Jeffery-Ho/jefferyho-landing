@@ -164,21 +164,31 @@ export const pagePath = (p) => (p.parent ? `${p.section}/${p.parent}/${p.slug}/`
 // in-site tab: `embed` sites load in an iframe; the others (their site forbids framing) show an intro page.
 export const ventures = [
   {
-    section: "projects", slug: "polaris", zh: "Polaris", en: "Polaris", cover: "polaris.jpg", href: "https://polaris-ai.work",
+    section: "projects", slug: "polaris", pin: "Polaris",
+    zh: "Polaris: AI Chat Navigator", en: "Polaris: AI Chat Navigator",
+    cover: "polaris.jpg", href: "https://polaris-ai.work/",
     embed: true, embedOrigins: ["https://jefferyho.com"],
-    d: { zh: "AI 长回答导航 · Chrome 扩展", en: "Navigate long AI chats · Chrome extension" },
+    schemaType: "SoftwareApplication", applicationCategory: "BrowserApplication",
+    store: {
+      href: "https://chromewebstore.google.com/detail/lkdbbnpcfkjdfnopecpbdaeegncdmajb",
+      zh: "Chrome 应用商店", en: "Chrome Web Store",
+    },
+    d: { zh: "AI Chat Navigator · 浏览器扩展", en: "AI Chat Navigator · Browser extension" },
     summary: {
-      zh: "为 ChatGPT、Claude、Gemini、Grok、DeepSeek 等 AI 的长回答加上标题标记和一键跳转，全部在本地处理。",
-      en: "Adds heading markers and one-click jumps to long answers on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more. Everything runs locally.",
+      zh: "给 ChatGPT、Claude、Gemini、Grok、DeepSeek 等长对话加上侧边栏目录（TOC），可按当前对话的标题和段落搜索（不是全文、也不跨对话），用 Outline 分段阅读，另有 Long Conversation Mode（Pro）和 Markdown / HTML 导出。",
+      en: "Sidebar table of contents for long chats on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more; search the current chat’s headings and sections (not full-text, not cross-chat); Outline for reading by section; Long Conversation Mode (Pro); Markdown/HTML export.",
     },
   },
   {
-    section: "projects", slug: "recap", zh: "Recap", en: "Recap", cover: "recap.jpg", href: "https://www.recapmoments.app",
+    section: "projects", slug: "recap", pin: "Recap",
+    zh: "Recap", en: "Recap",
+    cover: "recap.jpg", href: "https://www.recapmoments.app/",
     embed: true,
-    d: { zh: "每周照片回顾 · iOS App", en: "Your weekly photos · iOS app" },
+    schemaType: "MobileApplication", operatingSystem: "iOS",
+    d: { zh: "照片回忆 · iOS App", en: "Photo memories · iOS app" },
     summary: {
-      zh: "自动按周整理照片的 iOS App：按周、地点和内容归档，清理相似照片，挑出最好的分享。",
-      en: "The photo organizer that sorts on its own: organize every week, explore your photo memories, share the best of them.",
+      zh: "把相册按周、城市和智能分类整理的 iOS 照片回忆应用，能回看往年同一周、随机翻看，也能做成一次成像风格的分享卡片。",
+      en: "An iOS photo memories app that organizes the library by week, city, and smart categories, with same-week-in-past-years, random browsing, and instant-film-style share cards.",
     },
   },
 ];
