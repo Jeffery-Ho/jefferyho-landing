@@ -357,14 +357,21 @@ button { font: inherit; color: inherit; }
 .card-featured .card-body { padding: 16px 18px 18px; gap: 12px; }
 .card-featured .card-body > .favicon { width: 22px; height: 22px; border-radius: 5.5px; margin-top: 1px; }
 .card-featured .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
-.card-featured .card-title { font-size: 15.5px; font-weight: 620; letter-spacing: -0.01em; }
+.card-featured .card-title { font-size: 15.5px; font-weight: 620; letter-spacing: -0.01em; white-space: normal; overflow: visible; color: inherit; }
+.card-featured a.thumb { display: block; color: inherit; }
 .card-featured .card-meta {
   padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 11.5px;
 }
 .card-featured .card-desc {
   margin-top: 6px; font-size: 13.5px; line-height: 1.58; color: var(--muted);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
 }
+.card-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
+.card-link {
+  font-size: 12.5px; font-weight: 500; color: var(--accent);
+  text-underline-offset: 2px;
+}
+.card-link:is(:hover, :focus-visible) { text-decoration: underline; }
 
 .writing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .writing-row {

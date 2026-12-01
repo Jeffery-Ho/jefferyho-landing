@@ -29,7 +29,7 @@ Never add the catch-all routes here, and list the zone's routes after each deplo
 | `scripts/og.swift` | Renders `public/v2/og.png`, `og-en.png`, `apple-touch-icon.png`, `favicon.png` from `avatar.png` (macOS) |
 | `public/v2/` | Static files served by the Worker (`covers/`, `media/`, `assets/`, pages) |
 | `archive/notion-media/` | Original Notion images, kept for reference; not deployed |
-| `src/index.ts` | Worker: www redirect, then static assets; long cache for images and `?v=`-hashed `assets/` |
+| `src/index.ts` | Worker: www→apex 301 and directory trailing-slash 301, then static assets; long cache for images and `?v=`-hashed `assets/` |
 | `wrangler.jsonc` | Worker config and `/v2*` routes |
 
 Page URLs: `/v2/projects/<slug>/`, `/v2/projects/rereading-hig/<chapter>/`, `/v2/writing/<slug>/`,
@@ -49,10 +49,11 @@ npm run deploy  # needs `npx wrangler login` with the account that owns the jeff
 
 To add a page: add an entry to `content/pages.mjs`, then `npm run sync -- <slug>` and `npm run build`.
 
-After deploying, check `https://jefferyho.com/v2/`, `/v2/en/`, `https://www.jefferyho.com/v2/` (301),
-and that `https://jefferyho.com/` still lands on the Notion homepage.
+After deploying, check `https://jefferyho.com/v2/` and `/v2/en/`, `https://jefferyho.com/v2` (301 to `/v2/`),
+and `https://www.jefferyho.com/v2/` (301 to apex). Root `/`, `/robots.txt`, `/sitemap.xml`, and
+`/download` are served by `notion2` (not this repo); see the latest PR for the dashboard steps
+needed so `/` 301s to `/v2/` and robots.txt points at `https://jefferyho.com/v2/sitemap.xml`.
 
-Submit `https://jefferyho.com/v2/sitemap.xml` in Google Search Console / Bing Webmaster Tools
-(the root `/sitemap.xml` belongs to `notion2`).
+Submit `https://jefferyho.com/v2/sitemap.xml` in Google Search Console / Bing Webmaster Tools.
 
 Rollback: delete the two `/v2*` routes (or `npx wrangler delete`); the Notion site is unaffected.

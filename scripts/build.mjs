@@ -235,12 +235,12 @@ const i18n = {
     path: BASE,
     locale: "zh_CN",
     altLocale: "en_US",
-    title: "Jeffery Ho · 产品设计师",
+    title: "Jeffery Ho · 产品设计师与独立开发者",
     description:
-      "Jeffery Ho，深圳的高级产品设计师，做智能猫砂机、喂食器、扫地机器人、割草机等智能硬件的软件体验。这里记录设计、科技与阅读。",
+      "Jeffery Ho 是在深圳的产品设计师和独立开发者，做 SwiftUI 应用与 Chrome 扩展；白天做智能硬件的软件体验，业余独立开发 Polaris: AI Chat Navigator 和 Recap。",
     og: "og.png",
-    ogAlt: "Jeffery Ho · 高级产品设计师 · 深圳",
-    role: "高级产品设计师 · 深圳",
+    ogAlt: "Jeffery Ho · 产品设计师与独立开发者 · 深圳",
+    role: "产品设计师与独立开发者 · 深圳",
     sections: { thoughts: "写作", public: "公开分享", projects: "项目", photography: "摄影", about: "关于", tools: "工具", map: "地图" },
     groups: { indie: "独立项目", work: "工作项目", writing: "写作" },
     curated: {
@@ -265,9 +265,9 @@ const i18n = {
       openGmaps: "在 Google Maps 查看",
       label: "足迹地图",
     },
-    slogan: "Senior Product Designer & AI Product Builder",
+    slogan: "Product Designer & Indie Developer",
     bio: [
-      "Hi！我叫 Jeffery，是一名专注智能硬件体验与 AI 产品的高级产品设计师。目前在深圳，平时喜欢电影、阅读和咖啡。",
+      "Hi！我叫 Jeffery，是在深圳的产品设计师和独立开发者，做 SwiftUI 应用与 Chrome 扩展。白天做智能硬件的软件体验，业余独立开发 Polaris: AI Chat Navigator 和 Recap。平时喜欢电影、阅读和咖啡。",
       "2017 年大学毕业后，我的职业路径从平面设计一路转向了产品与交互体验，曾主导过智能猫砂机、喂食器、扫地机器人及割草机等硬件的软件端产品设计。",
       "我平时喜欢创造和整理，现在的理想是结合 AI Coding，做出真正好用、且让用户愿意为之付费的产品或服务。很感激活在这个最好的创作时代，每个人都能将自己的创意付诸实践。如果你也曾遇到过特别喜欢的工具，或许也可以试着亲手把它变成自己作品的一部分。",
     ],
@@ -289,7 +289,7 @@ const i18n = {
     other: { href: `${BASE}en/`, label: "EN", lang: "en", aria: "Switch to English" },
     theme: { system: "主题：跟随系统", light: "主题：浅色", dark: "主题：深色" },
     avatarAlt: "Jeffery 的插画头像",
-    jobTitle: "高级产品设计师",
+    jobTitle: "产品设计师与独立开发者",
     city: "深圳",
     date: (d) => d.replaceAll("-", "."),
     shortDate: (d) => d.slice(5).replace("-", "."),
@@ -299,12 +299,12 @@ const i18n = {
     path: `${BASE}en/`,
     locale: "en_US",
     altLocale: "zh_CN",
-    title: "Jeffery Ho · Product Designer",
+    title: "Jeffery Ho · Product Designer & Indie Developer",
     description:
-      "Jeffery Ho is a senior product designer in Shenzhen, shaping software for smart devices — litter boxes, feeders, robot vacuums and mowers. Notes on design, technology and reading.",
+      "Jeffery Ho is a product designer and indie developer in Shenzhen, making SwiftUI apps and Chrome extensions. By day he works on software experiences for smart hardware; after hours he independently builds Polaris: AI Chat Navigator and Recap.",
     og: "og-en.png",
-    ogAlt: "Jeffery Ho · Senior Product Designer · Shenzhen",
-    role: "Senior Product Designer · Shenzhen",
+    ogAlt: "Jeffery Ho · Product Designer & Indie Developer · Shenzhen",
+    role: "Product Designer & Indie Developer · Shenzhen",
     sections: { thoughts: "Writing", public: "In public", projects: "Projects", photography: "Photography", about: "About", tools: "Tools", map: "Map" },
     groups: { indie: "Independent projects", work: "Client work", writing: "Writing" },
     curated: {
@@ -329,9 +329,9 @@ const i18n = {
       openGmaps: "Open in Google Maps",
       label: "Footprint map",
     },
-    slogan: "Senior Product Designer & AI Product Builder",
+    slogan: "Product Designer & Indie Developer",
     bio: [
-      "Hi! I’m Jeffery, a senior product designer focused on smart hardware experiences and AI products. Currently based in Shenzhen — outside of work, I enjoy films, reading, and coffee.",
+      "Hi! I’m Jeffery, a product designer and indie developer in Shenzhen. I make SwiftUI apps and Chrome extensions — by day I work on software experiences for smart hardware, and after hours I independently build Polaris: AI Chat Navigator and Recap. Outside of work, I enjoy films, reading, and coffee.",
       "After graduating in 2017, my career moved from graphic design into product and interaction design, leading the software product design for smart litter boxes, pet feeders, robot vacuums, and lawn mowers.",
       "I love creating and organizing things. Right now, my goal is to combine AI coding with product craft to build products or services that are genuinely useful — ones people are glad to pay for. I’m grateful to live in the best era for making, where anyone can turn an idea into reality. If there’s a tool you’ve ever truly loved, maybe you can try building part of its spirit into your own work.",
     ],
@@ -353,7 +353,7 @@ const i18n = {
     other: { href: BASE, label: "中文", lang: "zh-CN", aria: "切换到中文" },
     theme: { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" },
     avatarAlt: "Illustrated portrait of Jeffery",
-    jobTitle: "Senior Product Designer",
+    jobTitle: "Product Designer & Indie Developer",
     city: "Shenzhen",
     date: (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
     shortDate: (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
@@ -374,17 +374,28 @@ for (const key of Object.keys(ICON_SPECS)) {
 const SECTION_ICON = { projects: "folder", thoughts: "pen", public: "share", photography: "photo", about: "user" };
 // Site favicons (public/v2/icons/) for the independent projects, shown like browser tabs.
 const FAVICON = { polaris: "polaris.png", recap: "recap.png", "rereading-hig": "hig.png", "xiaobot-column": "xiaobot.png", "telegram-design-channel": "telegram.png" };
-const favicon = (file) => `<img class="icon favicon" src="${imgUrl(`icons/${file}`)}" width="16" height="16" alt="" decoding="async">`;
-const iconOf = (p) =>
+const favicon = (file, alt = "") =>
+  `<img class="icon favicon" src="${imgUrl(`icons/${file}`)}" width="16" height="16" alt="${esc(alt)}" decoding="async">`;
+const iconOf = (p, alt = "") =>
   !p.parent && FAVICON[p.slug]
-    ? favicon(FAVICON[p.slug])
+    ? favicon(FAVICON[p.slug], alt)
     : p.parent
       ? I.doc
       : p.href
         ? I.globe
         : renderIcon(SECTION_ICON[p.section === "writing" ? p.group : p.section]);
 
-const PERSON = { "@type": "Person", name: "Jeffery Ho", url: SITE + BASE };
+const PERSON_ID = `${SITE}${BASE}#jeffery`;
+const PERSON = { "@type": "Person", "@id": PERSON_ID, name: "Jeffery Ho", url: SITE + BASE };
+const SAME_AS = [
+  "https://x.com/JefferyHo_",
+  "https://quaily.com/jefferystudio",
+  "https://polaris-ai.work/",
+  "https://www.recapmoments.app/",
+];
+const WORKS_FOR = { "@type": "Organization", name: "UBTECH", url: "https://www.ubtrobot.com/" };
+const coverAltOf = (title, lang) => (lang === "en" ? `${title} cover` : `${title} 封面`);
+const iconAltOf = (title, lang) => (lang === "en" ? `${title} icon` : `${title} 图标`);
 
 function head({ t, title, description, url, image, alternates, type, jsonld, extra = "", robots = "index, follow, max-image-preview:large" }) {
   const suffix = alternates === true ? "" : alternates || null;
@@ -416,6 +427,7 @@ function head({ t, title, description, url, image, alternates, type, jsonld, ext
   <meta property="og:locale" content="${t.locale}">${extra}
 
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@JefferyHo_">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${image.url}">
@@ -439,7 +451,7 @@ function sideLink(p, lang, active) {
   const extraTerms = p.search ? ` ${p.search}` : "";
   const terms = esc(`${p.zh} ${p.en}${parentTerms}${extraTerms}`.toLowerCase());
   const url = urlOf(p);
-  return `        <a class="side-item" href="${url}" data-search="${terms}"${url === active ? ' aria-current="page"' : ""}>${iconOf(p)}<span class="side-label">${esc(title)}</span></a>`;
+  return `        <a class="side-item" href="${url}" data-search="${terms}"${url === active ? ' aria-current="page"' : ""}>${iconOf(p, title)}<span class="side-label">${esc(title)}</span></a>`;
 }
 
 function sideEntry(href, sectionKey, label, icon, terms, active, inSection) {
@@ -450,7 +462,7 @@ function sideEntry(href, sectionKey, label, icon, terms, active, inSection) {
 // Pinned tiles at the top of the sidebar (like a browser's pinned tabs): home, Polaris, and Recap,
 // icon only, name in the tooltip.
 function pin(href, title, terms, icon, active, extra = "") {
-  const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
+  const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener" data-no-tab' : "";
   return `        <a class="side-item pin${extra}" href="${esc(href)}" title="${esc(title)}"${terms ? ` data-search="${esc(terms)}"` : ""}${ext}${href === active ? ' aria-current="page"' : ""}>${icon}<span class="side-label">${esc(title)}</span></a>`;
 }
 
@@ -475,7 +487,7 @@ function sidebar(t, lang, active) {
   return `  <aside class="side" id="side" data-side aria-label="${esc(t.nav)}">
     <div class="side-top">
       <div class="side-bar">
-        <a class="side-brand" href="${t.path}"><img src="${BASE}avatar.png" width="24" height="24" alt=""><span>Jeffery Ho</span></a>
+        <a class="side-brand" href="${t.path}"><img src="${BASE}avatar.png" width="24" height="24" alt="${esc(t.avatarAlt)}"><span>Jeffery Ho</span></a>
         <button class="tool side-toggle-btn" type="button" data-side-toggle aria-controls="side" aria-expanded="true" aria-label="${esc(t.collapseSide)}" title="${esc(t.collapseSide)}">${I.sidebar}</button>
       </div>
       <label class="side-search">${I.search}<span class="sr-only">${esc(t.search)}</span><input type="search" placeholder="${esc(t.search)}" autocomplete="off" spellcheck="false" data-search-input><kbd>⌘K</kbd></label>
@@ -483,7 +495,7 @@ function sidebar(t, lang, active) {
     <nav class="side-scroll">
       <div class="pins" aria-label="${esc(t.groups.indie)}">
 ${pin(t.path, t.home, "", I.home, active, " side-home")}
-${ventures.map((p) => pin(urlOf(p), p[lang] ?? p.zh, `${p.zh} ${p.en}`.toLowerCase(), iconOf(p), active)).join("\n")}
+${ventures.map((p) => pin(p.href, p.pin ?? p[lang] ?? p.zh, `${p.zh} ${p.en}`.toLowerCase(), iconOf(p, iconAltOf(p.pin ?? p.zh, lang)), active)).join("\n")}
       </div>
       <div class="side-pages" data-side-primary>
 ${navEntries.map(([href, key, label, icon, terms]) => sideEntry(href, key, label, icon, terms, active, inSection)).join("\n")}
@@ -494,7 +506,7 @@ ${searchablePages.map((p) => sideLink(p, lang, active)).join("\n")}
       <p class="side-empty" data-search-empty hidden>${esc(t.noResults)}</p>
     </nav>
     <div class="side-foot">
-${follow.map((f) => `      <a class="side-pill" href="${esc(f.url)}" title="${esc(f[lang])}"${f.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${favicon(f.icon)}<span>${esc(f[lang])}</span></a>`).join("\n")}
+${follow.map((f) => `      <a class="side-pill" href="${esc(f.url)}" title="${esc(f[lang])}"${f.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${favicon(f.icon, f[lang])}<span>${esc(f[lang])}</span></a>`).join("\n")}
     </div>
     <div class="side-resizer" data-side-resize role="separator" aria-orientation="vertical" aria-controls="side" aria-label="${esc(t.resizeSide)}" aria-valuemin="192" aria-valuemax="420" aria-valuenow="256" tabindex="0"></div>
   </aside>`;
@@ -554,10 +566,15 @@ function featuredCard(p, lang) {
   const title = p[lang] ?? p.zh;
   const summary = typeof p.summary === "object" ? p.summary[lang] : p.summary;
   const tag = p.d ? p.d[lang] : "";
-  return `            <a class="card card-featured" href="${urlOf(p)}">
-              <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="" width="1000" height="525" decoding="async"></span>
-              <span class="card-body">${iconOf(p)}<span class="card-text"><span class="card-top"><span class="card-title">${esc(title)}</span>${tag ? `<span class="card-meta">${esc(tag)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}</span></span>
-            </a>`;
+  const href = p.href;
+  const host = new URL(href).hostname.replace(/^www\./, "");
+  const store = p.store
+    ? `<a class="card-link" href="${esc(p.store.href)}" target="_blank" rel="noopener" data-no-tab>${esc(p.store[lang])}</a>`
+    : "";
+  return `            <article class="card card-featured">
+              <a class="thumb" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="1000" height="525" decoding="async"></a>
+              <span class="card-body">${iconOf(p, iconAltOf(p.pin ?? title, lang))}<span class="card-text"><span class="card-top"><a class="card-title" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab>${esc(title)}</a>${tag ? `<span class="card-meta">${esc(tag)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}<span class="card-links"><a class="card-link" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab>${esc(host)}</a>${store}</span></span></span>
+            </article>`;
 }
 
 function writingRow(p, t, lang, fmtDate = t.date, { src = true } = {}) {
@@ -575,7 +592,7 @@ function promptStack(lang) {
   const cards = ventures
     .map((v) => {
       const title = v[lang] ?? v.zh;
-      return `<a class="prompt-app" href="${urlOf(v)}" data-tab-title="${esc(title)}" title="${esc(title)}" aria-label="${esc(title)}"><img src="${imgUrl(`icons/${FAVICON[v.slug]}`)}" width="30" height="30" alt="" decoding="async"></a>`;
+      return `<a class="prompt-app" href="${esc(v.href)}" target="_blank" rel="noopener" data-no-tab title="${esc(title)}" aria-label="${esc(title)}"><img src="${imgUrl(`icons/${FAVICON[v.slug]}`)}" width="30" height="30" alt="${esc(iconAltOf(v.pin ?? title, lang))}" decoding="async"></a>`;
     })
     .join("");
   return `<span class="prompt-apps">${cards}</span>`;
@@ -626,7 +643,7 @@ ${recentWriting.map((p) => writingRow(p, t, lang)).join("\n")}
                 <h2 id="sec-friends">${esc(t.curated.friends)}</h2>
               </div>
               <div class="friends-list">
-${friends.map((f) => `                <a class="friend-link" href="${esc(f.href)}" target="_blank" rel="noopener"><img class="friend-icon" src="${imgUrl(`icons/${f.icon}`)}" width="20" height="20" alt="" decoding="async"><span>${esc(f.name)}</span></a>`).join("\n")}
+${friends.map((f) => `                <a class="friend-link" href="${esc(f.href)}" target="_blank" rel="noopener"><img class="friend-icon" src="${imgUrl(`icons/${f.icon}`)}" width="20" height="20" alt="${esc(f.name)}" decoding="async"><span>${esc(f.name)}</span></a>`).join("\n")}
               </div>
             </section>
           </section>
@@ -665,8 +682,8 @@ function projectDetailCard(p, lang) {
   const tagBits = [p.d?.[lang], period].filter(Boolean);
   const summary = typeof p.summary === "object" ? p.summary[lang] : lang === "zh" ? p.summary : "";
   return `            <a class="card card-project" href="${urlOf(p)}">
-              <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="" width="1000" height="562" loading="lazy" decoding="async"></span>
-              <span class="card-body">${iconOf(p)}<span class="card-text"><span class="card-top"><span class="card-title">${esc(title)}</span>${tagBits.length ? `<span class="card-meta">${esc(tagBits.join(" · "))}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}</span></span>
+              <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="1000" height="562" loading="lazy" decoding="async"></span>
+              <span class="card-body">${iconOf(p, title)}<span class="card-text"><span class="card-top"><span class="card-title">${esc(title)}</span>${tagBits.length ? `<span class="card-meta">${esc(tagBits.join(" · "))}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}</span></span>
             </a>`;
 }
 
@@ -747,7 +764,7 @@ function photographyPage(lang) {
       const note = p.d ? p.d[lang] : "";
       const summary = lang === "zh" ? p.summary : "";
       return `            <a class="card card-featured" href="${urlOf(p)}">
-              <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="" width="1000" height="562" decoding="async"></span>
+              <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="1000" height="562" decoding="async"></span>
               <span class="card-body"><span class="card-text"><span class="card-top"><span class="card-title">${esc(title)}</span>${note ? `<span class="card-meta">${esc(note)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}</span></span>
             </a>`;
     })
@@ -767,7 +784,7 @@ ${cards}
 function toolCard(item, lang) {
   return `            <a class="tool-card" data-cat="${esc(item.category)}" href="${esc(item.href)}" target="_blank" rel="noopener">
               <span class="tool-head">
-                <img class="tool-icon" src="${imgUrl(`icons/${item.icon}`)}" width="44" height="44" alt="" decoding="async">
+                <img class="tool-icon" src="${imgUrl(`icons/${item.icon}`)}" width="44" height="44" alt="${esc(item.name)}" decoding="async">
                 <span class="tool-heading">
                   <span class="tool-name-row"><span class="tool-name">${esc(item.name)}</span>${I.ext}</span>
                   <span class="tool-tag">${esc(item.tag[lang])}</span>
@@ -860,17 +877,37 @@ ${groupHtml}
   return indexDoc({ lang, rel: "map/", heading, iconKey: "map", description, panel });
 }
 
+function softwareNode(v) {
+  const node = {
+    "@type": v.schemaType,
+    "@id": `${v.href}#app`,
+    name: v.schemaName ?? v.zh,
+    url: v.href,
+    author: { "@id": PERSON_ID },
+  };
+  if (v.applicationCategory) node.applicationCategory = v.applicationCategory;
+  if (v.operatingSystem) node.operatingSystem = v.operatingSystem;
+  return node;
+}
+
 function homePage(lang) {
   const t = i18n[lang];
   const jsonld = {
     "@context": "https://schema.org",
-    ...PERSON,
-    alternateName: "Jeffery",
-    image: `${SITE}${BASE}avatar.png`,
-    jobTitle: t.jobTitle,
-    description: t.description,
-    address: { "@type": "PostalAddress", addressLocality: t.city, addressCountry: "CN" },
-    sameAs: ["https://x.com/JefferyHo_", "https://quaily.com/jefferystudio", ...ventures.map((v) => v.href)],
+    "@graph": [
+      {
+        ...PERSON,
+        alternateName: "Jeffery",
+        image: `${SITE}${BASE}avatar.png`,
+        jobTitle: t.jobTitle,
+        description: t.description,
+        address: { "@type": "PostalAddress", addressLocality: t.city, addressCountry: "CN" },
+        worksFor: WORKS_FOR,
+        sameAs: SAME_AS,
+        makes: ventures.map((v) => ({ "@id": `${v.href}#app` })),
+      },
+      ...ventures.map(softwareNode),
+    ],
   };
   const extra = `
   <meta property="og:locale:alternate" content="${t.altLocale}">
@@ -1039,7 +1076,7 @@ ${bodyHtml}
   return `<!doctype html>
 <html lang="zh-CN">
 ${head({ t, title, description, url, image, alternates: false, type: "article", jsonld, extra })}
-${shell({ t, lang: "zh", url: urlOf(p), tab: { url: urlOf(p), title: p.zh, icon: iconOf(p) }, panel, title })}
+${shell({ t, lang: "zh", url: urlOf(p), tab: { url: urlOf(p), title: p.zh, icon: iconOf(p, p.zh) }, panel, title })}
 </html>
 `;
 }
@@ -1075,11 +1112,19 @@ ${intro(" data-embed-fallback hidden")}`
         </div>`
     : intro();
   const title = `${v.zh} · Jeffery Ho`;
-  const jsonld = { "@context": "https://schema.org", "@type": "CreativeWork", name: v.zh, url: v.href, author: PERSON };
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@type": v.schemaType ?? "CreativeWork",
+    name: v.schemaName ?? v.zh,
+    url: v.href,
+    author: PERSON,
+    ...(v.applicationCategory ? { applicationCategory: v.applicationCategory } : {}),
+    ...(v.operatingSystem ? { operatingSystem: v.operatingSystem } : {}),
+  };
   return `<!doctype html>
 <html lang="zh-CN">
 ${head({ t, title, description: v.summary.zh, url, image: { url: `${SITE}${BASE}covers/${v.cover}`, w: 1000, h: 525, alt: v.zh }, alternates: false, type: "website", jsonld, robots: "noindex, follow" })}
-${shell({ t, lang: "zh", url: urlOf(v), tab: { url: urlOf(v), title: v.zh, icon: iconOf(v) }, panel: body, title })}
+${shell({ t, lang: "zh", url: urlOf(v), tab: { url: urlOf(v), title: v.zh, icon: iconOf(v, v.pin ?? v.zh) }, panel: body, title })}
 </html>
 `;
 }
