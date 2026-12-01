@@ -237,7 +237,7 @@ const i18n = {
     altLocale: "en_US",
     title: "Jeffery Ho · 产品设计师与独立开发者",
     description:
-      "Jeffery Ho，优必选高级产品设计师与 AI 产品构建者，现居深圳，专注智能硬件体验。Polaris 和 Recap 的作者。",
+      "Jeffery Ho，现居深圳，是 UBTECH（优必选）的高级产品设计师，专注于智能硬件软件体验与 AI 产品创作。独立项目包括 Polaris 和 Recap，同时分享产品设计、人生经历与摄影作品。",
     og: "og.png",
     ogAlt: "Jeffery Ho · 产品设计师与独立开发者 · 深圳",
     role: "产品设计师与独立开发者 · 深圳",

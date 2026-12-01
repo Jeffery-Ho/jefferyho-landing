@@ -2,7 +2,7 @@
 
 ## 2026-12-01 · 更新中英文首页 meta description
 
-- 仅替换首页 `meta description` / `og:description` / `twitter:description` 与 Person JSON-LD `description`（中文 `/v2/`、英文 `/v2/en/`）。标题、可见正文首段、产品文案、跳转与 robots 未改。
+- 仅替换首页 `meta description` / `og:description` / `twitter:description` 与 Person JSON-LD `description`（中文 `/v2/`、英文 `/v2/en/`）。标题、可见正文首段、产品文案、跳转与 robots 未改。中文描述按 Jeffery 最新原文：现居深圳、UBTECH（优必选）高级产品设计师，专注智能硬件软件体验与 AI 产品创作，独立项目 Polaris 与 Recap。
 
 ## 2026-12-01 · SEO / AEO：统一人设与产品描述、补全 JSON-LD，并将 `/v2` 无斜杠改为 301
 
