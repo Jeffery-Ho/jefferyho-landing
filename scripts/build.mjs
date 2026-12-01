@@ -1,11 +1,11 @@
 // Generates the site: public/index.html (zh), public/en/index.html (en), secondary index
 // pages (projects, writing, photography, tools, map), one page per migrated Notion page
-// (content/pages.mjs + content/notion/*.json), public/sitemap.xml, and public/robots.txt.
+// (content/pages.mjs + content/notion/*.json), public/sitemap.xml, public/robots.txt, and public/llms.txt.
 // Every page is the same app shell (sidebar, tab bar, one panel); site.js turns in-site links into
 // in-page tabs by fetching the target page and moving its panel in.
 // Usage: node scripts/build.mjs
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1318,10 +1318,55 @@ ${[...indexEntries, ...articleEntries].join("\n")}
 console.log(`wrote sitemap.xml (${indexEntries.length + articleEntries.length} urls)`);
 writeFileSync(
   join(OUT, "robots.txt"),
-  `User-agent: *
+  `# Search and citation are allowed. AI training is not.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
 Allow: /
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: Baiduspider
+User-agent: PetalBot
+Allow: /
+
+# Answer and citation crawlers
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+User-agent: ClaudeSearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Training and dataset crawlers
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: cohere-ai
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: Diffbot
+User-agent: omgili
+User-agent: MistralAI-Training
+User-agent: Google-CloudVertexBot
+User-agent: KimiBot
+Disallow: /
 
 Sitemap: ${SITE}/sitemap.xml
 `
 );
 console.log("wrote robots.txt");
+copyFileSync(join(ROOT, "content", "llms.txt"), join(OUT, "llms.txt"));
+console.log("wrote llms.txt");
