@@ -176,8 +176,8 @@ export const ventures = [
     },
     d: { zh: "AI Chat Navigator · 浏览器扩展", en: "AI Chat Navigator · Browser extension" },
     summary: {
-      zh: "给 ChatGPT、Claude、Gemini、Grok、DeepSeek 等长对话加上侧边栏目录（TOC），可按当前对话的标题和段落搜索（不是全文、也不跨对话），用 Outline 分段阅读，另有 Long Conversation Mode（Pro）和 Markdown / HTML 导出。",
-      en: "Sidebar table of contents for long chats on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more; search the current chat’s headings and sections (not full-text, not cross-chat); Outline for reading by section; Long Conversation Mode (Pro); Markdown/HTML export.",
+      zh: "ChatGPT 对话导航插件，为长对话生成目录（TOC），可搜索当前对话的标题和段落，并导出 Markdown 或 HTML。",
+      en: "ChatGPT navigator with a table of contents (TOC) for long chats: search the current chat's headings and export to Markdown or HTML.",
     },
     schema: {
       operatingSystem: "Chrome, Microsoft Edge, Firefox",
@@ -200,8 +200,8 @@ export const ventures = [
     schemaType: "SoftwareApplication", operatingSystem: "iOS", applicationCategory: "MultimediaApplication",
     d: { zh: "照片回忆 · iOS App", en: "Photo memories · iOS app" },
     summary: {
-      zh: "把相册按周、城市和智能分类整理的 iOS 照片回忆应用，能回看往年同一周、随机翻看，也能做成一次成像风格的分享卡片。",
-      en: "An iOS photo memories app that organizes the library by week, city, and smart categories, with same-week-in-past-years, random browsing, and instant-film-style share cards.",
+      zh: "Recap，让照片整理更轻松。自动整理相册、每周照片回顾、随机浏览旧照片，还能添加拍立得相框，让日常照片管理与回忆发现更简单。",
+      en: "Recap makes photo organizing easy: auto-organize your library, get weekly photo recaps, shuffle through old photos, and add instant-film-style frames.",
     },
     schema: {
       sameAs: ["https://apps.apple.com/app/id6806902034"],
