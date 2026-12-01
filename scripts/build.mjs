@@ -408,6 +408,9 @@ const KNOWS_ABOUT = [
   "AI Product Design",
   "AI Coding",
   "Independent Product Development",
+  "SwiftUI",
+  "iOS App Development",
+  "Browser Extension Development",
 ];
 const personRef = () => ({ "@id": PERSON_ID });
 const personNode = (t) => ({
@@ -447,7 +450,6 @@ function productNode(v, lang) {
   if (v.slug === "polaris") {
     node.alternateName = "Polaris";
     node.applicationCategory = "ProductivityApplication";
-    node.operatingSystem = schema.operatingSystem ?? "Chrome, Microsoft Edge, Firefox";
   }
   if (v.slug === "recap") {
     node.applicationCategory = "MultimediaApplication";
@@ -670,7 +672,7 @@ function featuredCard(p, lang) {
     : "";
   return `            <article class="card card-featured">
               <a class="thumb" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="1000" height="525" decoding="async"></a>
-              <span class="card-body">${iconOf(p, iconAltOf(p.pin ?? title, lang))}<span class="card-text"><span class="card-top"><a class="card-title" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab>${esc(title)}</a>${tag ? `<span class="card-meta">${esc(tag)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}<span class="card-links"><a class="card-link" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab>${esc(host)}</a>${store}</span></span></span>
+              <span class="card-body">${iconOf(p, iconAltOf(p.pin ?? title, lang))}<span class="card-text"><span class="card-top"><h2 class="card-title"><a href="${esc(href)}" target="_blank" rel="noopener" data-no-tab>${esc(title)}</a></h2>${tag ? `<span class="card-meta">${esc(tag)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}<span class="card-links"><a class="card-link" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab>${esc(host)}</a>${store}</span></span></span>
             </article>`;
 }
 
@@ -1010,7 +1012,6 @@ function homePage(lang) {
       inLanguage: t.lang,
       mainEntity: personRef(),
       mentions: ventures.map(productRef),
-      breadcrumb: breadcrumbList([{ name: t.home, url: pageAbs }]),
     },
     personNode(t),
     ...ventures.map((v) => productNode(v, lang)),

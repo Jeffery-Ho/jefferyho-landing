@@ -352,7 +352,7 @@ button { font: inherit; color: inherit; }
 .card-body { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px 14px; }
 .card-body > .icon { margin-top: 2px; color: var(--faint); }
 .card-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.card-title { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-title { margin: 0; font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-meta { font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-featured .card-body { padding: 16px 18px 18px; gap: 12px; }
 .card-featured .card-body > .favicon { width: 22px; height: 22px; border-radius: 5.5px; margin-top: 1px; }

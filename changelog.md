@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 · 首页 SEO/AEO 细节：knowsAbout、Polaris OS 字段、单节点面包屑、产品卡标题层级
+
+- Person.knowsAbout 在原有 9 项后追加 `SwiftUI`、`iOS App Development`、`Browser Extension Development`（中英首页同一数组）。
+- Polaris `SoftwareApplication` 去掉 `operatingSystem`（Chrome / Edge / Firefox 不是操作系统，也不另编 OS 列表）；Recap 仍为 `iOS`。产品 name / alternateName / applicationCategory / url / @id / description / sameAs / creator 未改。
+- 中英首页 JSON-LD 去掉仅含一个节点的 BreadcrumbList；项目、写作、摄影、工具、地图及文章/产品子页仍保留面包屑。
+- 首页与项目索引上的 Polaris / Recap 精选卡标题改为 `h2.card-title`（页内已有人物/页面 `h1`）；`.card-title` 补 `margin: 0`，可见字号、字重、间距与布局保持原样，标题/标签/简介文案未改。
+
 ## 2026-12-01 · 下线个人域名上的 Notion `/download` 系统页
 
 - Worker 对 `/download`、`/download/`、`/en-US/download`、`/en-US/download/`（含大小写）直接返回 **410 Gone**，带 `X-Robots-Tag: noindex` 与 HTML `robots` noindex。不 301/302 到首页或其他地址，也不再 `fetch(request)` 放行到 Notion / notion2。
