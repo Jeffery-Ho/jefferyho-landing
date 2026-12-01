@@ -388,7 +388,11 @@ const iconOf = (p, alt = "") =>
 const PERSON_ID = `${SITE}/#person`;
 const PERSON_URL = `${SITE}${BASE}`;
 const PERSON_IMAGE = `${SITE}${BASE}avatar.png`;
-const SAME_AS = ["https://x.com/JefferyHo_", "https://quaily.com/jefferystudio"];
+const SAME_AS = [
+  "https://x.com/JefferyHo_",
+  "https://quaily.com/jefferystudio",
+  "https://www.linkedin.com/in/jefferyho-build/",
+];
 const WORKS_FOR = {
   "@type": "Organization",
   name: "UBTECH",
