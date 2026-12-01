@@ -180,7 +180,6 @@ export const ventures = [
       en: "ChatGPT navigator with a table of contents (TOC) for long chats: search the current chat's headings and export to Markdown or HTML.",
     },
     schema: {
-      operatingSystem: "Chrome, Microsoft Edge, Firefox",
       sameAs: [
         "https://chromewebstore.google.com/detail/lkdbbnpcfkjdfnopecpbdaeegncdmajb",
         "https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi",
