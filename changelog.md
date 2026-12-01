@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 · 更新中英文首页 meta description
+
+- 仅替换首页 `meta description` / `og:description` / `twitter:description` 与 Person JSON-LD `description`（中文 `/v2/`、英文 `/v2/en/`）。标题、可见正文首段、产品文案、跳转与 robots 未改。
+
 ## 2026-12-01 · SEO / AEO：统一人设与产品描述、补全 JSON-LD，并将 `/v2` 无斜杠改为 301
 
 - 站内可改部分：`src/index.ts` 在 Worker 内将 `www`→apex、以及无扩展名目录路径补尾斜杠合并为一次 **301**（覆盖先前 Assets 对 `/v2` → `/v2/` 的 307）。HTTP→HTTPS 仍由 zone 的 Always Use HTTPS 处理（线上已是 301；Worker 再写一层会让 `wrangler dev` 因 Host 被改写成 `jefferyho.com` 而自循环）。根路径 `/`、`/robots.txt`、`/sitemap.xml`、`/download` 仍由 `notion2` Worker 提供，本仓库不接管这些路由。
