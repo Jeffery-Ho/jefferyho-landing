@@ -1,9 +1,8 @@
-// Generates the v2 site: public/v2/index.html (zh), public/v2/en/index.html (en), secondary index
+// Generates the site: public/index.html (zh), public/en/index.html (en), secondary index
 // pages (projects, writing, photography, tools, map), one page per migrated Notion page
-// (content/pages.mjs + content/notion/*.json), and public/v2/sitemap.xml.
+// (content/pages.mjs + content/notion/*.json), public/sitemap.xml, and public/robots.txt.
 // Every page is the same app shell (sidebar, tab bar, one panel); site.js turns in-site links into
 // in-page tabs by fetching the target page and moving its panel in.
-// Everything this site serves lives under /v2/; all other paths belong to the Notion site.
 // Usage: node scripts/build.mjs
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -35,8 +34,8 @@ import { esc, firstImage, renderBlocks, textOf } from "./render-notion.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://jefferyho.com";
-const BASE = "/v2/";
-const OUT = join(ROOT, "public", "v2");
+const BASE = "/";
+const OUT = join(ROOT, "public");
 const require = createRequire(import.meta.url);
 
 const ICON_SPECS = {
@@ -168,7 +167,7 @@ mkdirSync(join(OUT, "assets"), { recursive: true });
 writeFileSync(join(OUT, "assets", "icons.js"), buildIconsRuntime());
 copyLeafletAssets();
 
-// Content hash per asset, appended as ?v= so the Worker can cache /v2/assets/* as immutable.
+// Content hash per asset, appended as ?v= so the Worker can cache /assets/* as immutable.
 const assetVersion = (name) =>
   createHash("sha256").update(readFileSync(join(OUT, "assets", name))).digest("hex").slice(0, 10);
 // Covers and icons get the same ?v= so a replaced image (same file name) is not served from a stale cache.
@@ -237,7 +236,7 @@ const i18n = {
     altLocale: "en_US",
     title: "Jeffery Ho · 产品设计师与独立开发者",
     description:
-      "Jeffery Ho 是在深圳的产品设计师和独立开发者，做 SwiftUI 应用与 Chrome 扩展；白天做智能硬件的软件体验，业余独立开发 Polaris: AI Chat Navigator 和 Recap。",
+      "Jeffery Ho，现居深圳，是 UBTECH（优必选）的高级产品设计师，专注于智能硬件软件体验与 AI 产品创作。独立项目包括 Polaris 和 Recap，同时分享产品设计、人生经历与摄影作品。",
     og: "og.png",
     ogAlt: "Jeffery Ho · 产品设计师与独立开发者 · 深圳",
     role: "产品设计师与独立开发者 · 深圳",
@@ -301,7 +300,7 @@ const i18n = {
     altLocale: "zh_CN",
     title: "Jeffery Ho · Product Designer & Indie Developer",
     description:
-      "Jeffery Ho is a product designer and indie developer in Shenzhen, making SwiftUI apps and Chrome extensions. By day he works on software experiences for smart hardware; after hours he independently builds Polaris: AI Chat Navigator and Recap.",
+      "Jeffery Ho, Senior Product Designer at UBTECH and AI Product Builder. Based in Shenzhen, focused on smart hardware UX. Creator of Polaris and Recap.",
     og: "og-en.png",
     ogAlt: "Jeffery Ho · Product Designer & Indie Developer · Shenzhen",
     role: "Product Designer & Indie Developer · Shenzhen",
@@ -372,7 +371,7 @@ for (const key of Object.keys(ICON_SPECS)) {
   Object.defineProperty(I, key, { enumerable: true, get: () => renderIcon(key) });
 }
 const SECTION_ICON = { projects: "folder", thoughts: "pen", public: "share", photography: "photo", about: "user" };
-// Site favicons (public/v2/icons/) for the independent projects, shown like browser tabs.
+// Site favicons (public/icons/) for the independent projects, shown like browser tabs.
 const FAVICON = { polaris: "polaris.png", recap: "recap.png", "rereading-hig": "hig.png", "xiaobot-column": "xiaobot.png", "telegram-design-channel": "telegram.png" };
 const favicon = (file, alt = "") =>
   `<img class="icon favicon" src="${imgUrl(`icons/${file}`)}" width="16" height="16" alt="${esc(alt)}" decoding="async">`;
@@ -385,15 +384,113 @@ const iconOf = (p, alt = "") =>
         ? I.globe
         : renderIcon(SECTION_ICON[p.section === "writing" ? p.group : p.section]);
 
-const PERSON_ID = `${SITE}${BASE}#jeffery`;
-const PERSON = { "@type": "Person", "@id": PERSON_ID, name: "Jeffery Ho", url: SITE + BASE };
+const PERSON_ID = `${SITE}/#person`;
+const PERSON_URL = `${SITE}${BASE}`;
+const PERSON_IMAGE = `${SITE}${BASE}avatar.png`;
 const SAME_AS = [
   "https://x.com/JefferyHo_",
   "https://quaily.com/jefferystudio",
-  "https://polaris-ai.work/",
-  "https://www.recapmoments.app/",
+  "https://www.linkedin.com/in/jefferyho-build/",
 ];
-const WORKS_FOR = { "@type": "Organization", name: "UBTECH", url: "https://www.ubtrobot.com/" };
+const WORKS_FOR = {
+  "@type": "Organization",
+  name: "UBTECH",
+  alternateName: "优必选",
+  url: "https://www.ubtrobot.com/",
+};
+const KNOWS_ABOUT = [
+  "Product Design",
+  "Smart Hardware UX",
+  "User Experience Design",
+  "Interaction Design",
+  "IoT Product Design",
+  "Consumer Robotics",
+  "AI Product Design",
+  "AI Coding",
+  "Independent Product Development",
+];
+const personRef = () => ({ "@id": PERSON_ID });
+const personNode = (t) => ({
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: "Jeffery Ho",
+  alternateName: "Jeffery",
+  jobTitle: "Senior Product Designer",
+  url: PERSON_URL,
+  image: PERSON_IMAGE,
+  description: t.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Shenzhen",
+    addressRegion: "Guangdong",
+    addressCountry: "CN",
+  },
+  worksFor: WORKS_FOR,
+  knowsAbout: KNOWS_ABOUT,
+  sameAs: SAME_AS,
+});
+const productOrigin = (v) => v.href.replace(/\/$/, "");
+const productId = (v) => `${productOrigin(v)}/#software`;
+const productRef = (v) => ({ "@id": productId(v) });
+function productNode(v, lang) {
+  const schema = v.schema ?? {};
+  const fallback = typeof v.summary === "object" ? v.summary[lang] ?? v.summary.zh : v.summary;
+  const description = schema.description?.[lang] ?? fallback;
+  const node = {
+    "@type": "SoftwareApplication",
+    "@id": productId(v),
+    name: v.zh,
+    url: v.href,
+    description,
+    creator: personRef(),
+  };
+  if (v.slug === "polaris") {
+    node.alternateName = "Polaris";
+    node.applicationCategory = "ProductivityApplication";
+    node.operatingSystem = schema.operatingSystem ?? "Chrome, Microsoft Edge, Firefox";
+  }
+  if (v.slug === "recap") {
+    node.applicationCategory = "MultimediaApplication";
+    node.operatingSystem = schema.operatingSystem ?? v.operatingSystem ?? "iOS";
+  }
+  if (schema.slogan?.[lang]) node.slogan = schema.slogan[lang];
+  if (schema.featureList?.[lang]?.length) node.featureList = schema.featureList[lang];
+  const sameAs = schema.sameAs ?? (v.store?.href ? [v.store.href] : undefined);
+  if (sameAs?.length) node.sameAs = sameAs;
+  return node;
+}
+const jsonLdGraph = (...nodes) => ({ "@context": "https://schema.org", "@graph": nodes.flat().filter(Boolean) });
+function breadcrumbList(items) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: it.url,
+    })),
+  };
+}
+function itemListNode(id, name, items) {
+  return {
+    "@type": "ItemList",
+    "@id": id,
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      url: it.url,
+    })),
+  };
+}
+function isTeamWork(p) {
+  if (p.parent || independentSlugs.includes(p.slug)) return false;
+  const kind = p.meta?.类型 ?? "";
+  if (kind.includes("个人")) return false;
+  return Boolean(p.meta?.公司 || p.meta?.团队);
+}
 const coverAltOf = (title, lang) => (lang === "en" ? `${title} cover` : `${title} 封面`);
 const iconAltOf = (title, lang) => (lang === "en" ? `${title} icon` : `${title} 图标`);
 
@@ -650,26 +747,38 @@ ${friends.map((f) => `                <a class="friend-link" href="${esc(f.href)
         </div>`;
 }
 
-// ---------- secondary index pages (/v2/projects/, /v2/writing/, /v2/photography/, /v2/tools/, /v2/map/) ----------
+// ---------- secondary index pages (/projects/, /writing/, /photography/, /tools/, /map/) ----------
 
-function indexDoc({ lang, rel, heading, iconKey, description, panel }) {
+function indexDoc({ lang, rel, heading, iconKey, description, panel, listItems }) {
   const t = i18n[lang];
   const pageUrl = `${t.path}${rel}`;
+  const pageAbs = SITE + pageUrl;
   const otherHref = `${t.other.href}${rel}`;
   const title = `${heading} · Jeffery Ho`;
-  const jsonld = {
-    "@context": "https://schema.org",
+  const collection = {
     "@type": "CollectionPage",
+    "@id": `${pageAbs}#webpage`,
     name: title,
     description,
-    url: SITE + pageUrl,
+    url: pageAbs,
     inLanguage: t.lang,
-    author: PERSON,
+    author: personRef(),
+    breadcrumb: breadcrumbList([
+      { name: t.home, url: SITE + t.path },
+      { name: heading, url: pageAbs },
+    ]),
   };
+  const nodes = [collection];
+  if (listItems?.length) {
+    const list = itemListNode(`${pageAbs}#list`, heading, listItems);
+    collection.mainEntity = { "@id": list["@id"] };
+    nodes.push(list);
+  }
+  const jsonld = jsonLdGraph(nodes);
   const extra = `\n  <meta property="og:locale:alternate" content="${t.altLocale}">`;
   return `<!doctype html>
 <html lang="${t.lang}">
-${head({ t, title, description, url: SITE + pageUrl, image: siteImage(t), alternates: rel, type: "website", jsonld, extra })}
+${head({ t, title, description, url: pageAbs, image: siteImage(t), alternates: rel, type: "website", jsonld, extra })}
 ${shell({ t, lang, url: pageUrl, tab: { url: pageUrl, title: heading, icon: renderIcon(iconKey) }, panel, title, otherHref })}
 </html>
 `;
@@ -716,7 +825,12 @@ ${home.work.map((p) => projectDetailCard(p, lang)).join("\n")}
             </div>
           </section>
         </section>`;
-  return indexDoc({ lang, rel: "projects/", heading, iconKey: "folder", description, panel });
+  const listItems = [
+    ...ventures.map((p) => ({ name: p[lang] ?? p.zh, url: p.href })),
+    ...home.indie.map((p) => ({ name: p[lang] ?? p.zh, url: SITE + urlOf(p) })),
+    ...home.work.map((p) => ({ name: p[lang] ?? p.zh, url: SITE + urlOf(p) })),
+  ];
+  return indexDoc({ lang, rel: "projects/", heading, iconKey: "folder", description, panel, listItems });
 }
 
 function writingPage(lang) {
@@ -751,7 +865,11 @@ ${home.about.map((p) => writingRow(p, t, lang, t.date, rowOpts)).join("\n")}
             </ul>
           </section>
         </section>`;
-  return indexDoc({ lang, rel: "writing/", heading, iconKey: "pen", description, panel });
+  const listItems = [...home.writing, ...chapters, ...home.about].map((p) => ({
+    name: p[lang] ?? p.zh,
+    url: SITE + urlOf(p),
+  }));
+  return indexDoc({ lang, rel: "writing/", heading, iconKey: "pen", description, panel, listItems });
 }
 
 function photographyPage(lang) {
@@ -778,7 +896,8 @@ function photographyPage(lang) {
 ${cards}
           </div>
         </section>`;
-  return indexDoc({ lang, rel: "photography/", heading, iconKey: "photo", description, panel });
+  const listItems = home.photography.map((p) => ({ name: p[lang] ?? p.zh, url: SITE + urlOf(p) }));
+  return indexDoc({ lang, rel: "photography/", heading, iconKey: "photo", description, panel, listItems });
 }
 
 function toolCard(item, lang) {
@@ -817,7 +936,8 @@ ${filtersHtml}
 ${tools.map((item) => toolCard(item, lang)).join("\n")}
           </div>
         </section>`;
-  return indexDoc({ lang, rel: "tools/", heading, iconKey: "tools", description, panel });
+  const listItems = tools.map((item) => ({ name: item.name, url: item.href }));
+  return indexDoc({ lang, rel: "tools/", heading, iconKey: "tools", description, panel, listItems });
 }
 
 function mapPage(lang) {
@@ -877,38 +997,24 @@ ${groupHtml}
   return indexDoc({ lang, rel: "map/", heading, iconKey: "map", description, panel });
 }
 
-function softwareNode(v) {
-  const node = {
-    "@type": v.schemaType,
-    "@id": `${v.href}#app`,
-    name: v.schemaName ?? v.zh,
-    url: v.href,
-    author: { "@id": PERSON_ID },
-  };
-  if (v.applicationCategory) node.applicationCategory = v.applicationCategory;
-  if (v.operatingSystem) node.operatingSystem = v.operatingSystem;
-  return node;
-}
-
 function homePage(lang) {
   const t = i18n[lang];
-  const jsonld = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        ...PERSON,
-        alternateName: "Jeffery",
-        image: `${SITE}${BASE}avatar.png`,
-        jobTitle: t.jobTitle,
-        description: t.description,
-        address: { "@type": "PostalAddress", addressLocality: t.city, addressCountry: "CN" },
-        worksFor: WORKS_FOR,
-        sameAs: SAME_AS,
-        makes: ventures.map((v) => ({ "@id": `${v.href}#app` })),
-      },
-      ...ventures.map(softwareNode),
-    ],
-  };
+  const pageAbs = SITE + t.path;
+  const jsonld = jsonLdGraph(
+    {
+      "@type": "ProfilePage",
+      "@id": `${pageAbs}#webpage`,
+      url: pageAbs,
+      name: t.title,
+      description: t.description,
+      inLanguage: t.lang,
+      mainEntity: personRef(),
+      mentions: ventures.map(productRef),
+      breadcrumb: breadcrumbList([{ name: t.home, url: pageAbs }]),
+    },
+    personNode(t),
+    ...ventures.map((v) => productNode(v, lang)),
+  );
   const extra = `
   <meta property="og:locale:alternate" content="${t.altLocale}">
   <meta property="profile:first_name" content="Jeffery">
@@ -1034,18 +1140,33 @@ function articlePage(p) {
     pager = `<nav class="pager" aria-label="章节导航">${prev ? `<a class="pager-prev" href="${urlOf(prev)}"><span>上一章</span>${esc(prev.zh)}</a>` : "<span></span>"}${next ? `<a class="pager-next" href="${urlOf(next)}"><span>下一章</span>${esc(next.zh)}</a>` : "<span></span>"}</nav>`;
   }
 
-  const jsonld = {
-    "@context": "https://schema.org",
-    "@type": p.section === "writing" || p.parent ? "BlogPosting" : "CreativeWork",
+  const pageType =
+    p.section === "photography"
+      ? "Photograph"
+      : p.section === "writing" || p.section === "about" || p.parent
+        ? "BlogPosting"
+        : "CreativeWork";
+  const credit = isTeamWork(p) ? { contributor: personRef() } : pageType === "BlogPosting" ? { author: personRef() } : { creator: personRef() };
+  const crumbItems = [{ name: t.home, url: SITE + BASE }];
+  if (p.section === "projects") crumbItems.push({ name: t.sections.projects, url: `${SITE}${BASE}projects/` });
+  else if (p.section === "writing" || p.section === "about") crumbItems.push({ name: t.sections.thoughts, url: `${SITE}${BASE}writing/` });
+  else if (p.section === "photography") crumbItems.push({ name: t.sections.photography, url: `${SITE}${BASE}photography/` });
+  if (p.parent) crumbItems.push({ name: bySlug[p.parent].zh, url: SITE + urlOf(bySlug[p.parent]) });
+  crumbItems.push({ name: p.zh, url });
+  const jsonld = jsonLdGraph({
+    "@type": pageType,
+    "@id": `${url}#content`,
     headline: p.zh,
+    name: p.zh,
     description,
     url,
     image: image.url,
     inLanguage: "zh-CN",
     datePublished: published,
     dateModified: modified,
-    author: PERSON,
-  };
+    ...credit,
+    breadcrumb: breadcrumbList(crumbItems),
+  });
   const extra = `
   <meta property="article:published_time" content="${published}">
   <meta property="article:modified_time" content="${modified}">
@@ -1112,15 +1233,23 @@ ${intro(" data-embed-fallback hidden")}`
         </div>`
     : intro();
   const title = `${v.zh} · Jeffery Ho`;
-  const jsonld = {
-    "@context": "https://schema.org",
-    "@type": v.schemaType ?? "CreativeWork",
-    name: v.schemaName ?? v.zh,
-    url: v.href,
-    author: PERSON,
-    ...(v.applicationCategory ? { applicationCategory: v.applicationCategory } : {}),
-    ...(v.operatingSystem ? { operatingSystem: v.operatingSystem } : {}),
-  };
+  const jsonld = jsonLdGraph(
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: title,
+      description: v.summary.zh,
+      inLanguage: "zh-CN",
+      mainEntity: productRef(v),
+      breadcrumb: breadcrumbList([
+        { name: t.home, url: SITE + BASE },
+        { name: t.sections.projects, url: `${SITE}${BASE}projects/` },
+        { name: v.zh, url },
+      ]),
+    },
+    productNode(v, "zh")
+  );
   return `<!doctype html>
 <html lang="zh-CN">
 ${head({ t, title, description: v.summary.zh, url, image: { url: `${SITE}${BASE}covers/${v.cover}`, w: 1000, h: 525, alt: v.zh }, alternates: false, type: "website", jsonld, robots: "noindex, follow" })}
@@ -1186,3 +1315,12 @@ ${[...indexEntries, ...articleEntries].join("\n")}
 `
 );
 console.log(`wrote sitemap.xml (${indexEntries.length + articleEntries.length} urls)`);
+writeFileSync(
+  join(OUT, "robots.txt"),
+  `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`
+);
+console.log("wrote robots.txt");

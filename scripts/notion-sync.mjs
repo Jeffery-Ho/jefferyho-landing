@@ -1,6 +1,6 @@
 // Pulls every page in content/pages.mjs from the public Notion site and stores:
 //   content/notion/<id>.json   simplified block tree + page facts
-//   public/v2/media/<slug>/NN.(jpg|gif)   images, resized to at most 1600px (GIFs kept as-is)
+//   public/media/<slug>/NN.(jpg|gif)   images, resized to at most 1600px (GIFs kept as-is)
 // Usage: NODE_USE_ENV_PROXY=1 node scripts/notion-sync.mjs [slug ...]
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { pages } from "../content/pages.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const NOTION = "https://jefferyho.notion.site";
 const OUT = join(ROOT, "content", "notion");
-const MEDIA = join(ROOT, "public", "v2", "media");
+const MEDIA = join(ROOT, "public", "media");
 const TMP = join(ROOT, ".cache", "notion-images");
 
 const only = process.argv.slice(2);

@@ -1,14 +1,47 @@
-// Serves only https://jefferyho.com/v2* — every other path stays on the Notion site (notion2 Worker).
+// Serves https://jefferyho.com/* (and www). /download and /en-US/download stay on notion2
+// via more-specific Cloudflare routes; if a request still reaches this Worker, pass it through.
+import { hexFromNotionPath, notionHexToPath } from "./legacy-redirects";
+
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
 
 const CANONICAL_HOST = "jefferyho.com";
 
+function isDownloadPath(pathname: string): boolean {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  return p === "/download" || p === "/en-US/download";
+}
+
+function localize(dest: string, en: boolean): string {
+  if (!en) return dest;
+  return dest === "/" ? "/en/" : `/en${dest}`;
+}
+
+function notionLocation(pathname: string): string | null {
+  let en = false;
+  let path = pathname;
+  if (path.toLowerCase().startsWith("/en-us/")) {
+    en = true;
+    path = path.slice(6) || "/";
+  }
+  const hex = hexFromNotionPath(path);
+  if (!hex) return null;
+  const dest = notionHexToPath[hex];
+  if (!dest) return null;
+  return localize(dest, en);
+}
+
+function stripV2(pathname: string): string {
+  if (pathname === "/v2" || pathname === "/v2/") return "/";
+  if (pathname.startsWith("/v2/")) return pathname.slice(3) || "/";
+  return pathname;
+}
+
 // HTML keeps the default (always revalidate) so edits show up immediately.
 function cachePolicy(url: URL): string | null {
   // site.css / site.js are referenced with a content-hash ?v= by the build.
-  if (url.pathname.startsWith("/v2/assets/") && url.searchParams.has("v")) {
+  if (url.pathname.startsWith("/assets/") && url.searchParams.has("v")) {
     return "public, max-age=31536000, immutable";
   }
   if (/\.(jpe?g|png|gif|webp|svg)$/i.test(url.pathname)) {
@@ -25,6 +58,23 @@ function canonicalLocation(url: URL): string | null {
     next.hostname = CANONICAL_HOST;
     changed = true;
   }
+
+  if (isDownloadPath(next.pathname)) {
+    return changed ? next.toString() : null;
+  }
+
+  const stripped = stripV2(next.pathname);
+  if (stripped !== next.pathname) {
+    next.pathname = stripped;
+    changed = true;
+  }
+
+  const notion = notionLocation(next.pathname);
+  if (notion && notion !== next.pathname) {
+    next.pathname = notion;
+    changed = true;
+  }
+
   // Directory URLs (no file extension) get a trailing slash as a 301, not Assets' default 307.
   // HTTP→HTTPS is left to the zone's Always Use HTTPS: wrangler rewrites Host to
   // jefferyho.com while keeping http://, so a Worker upgrade would 301-loop locally.
@@ -41,6 +91,10 @@ export default {
     const url = new URL(request.url);
     const location = canonicalLocation(url);
     if (location) return Response.redirect(location, 301);
+
+    if (isDownloadPath(url.pathname)) {
+      return fetch(request);
+    }
 
     const response = await env.ASSETS.fetch(request);
     const cacheControl = cachePolicy(url);

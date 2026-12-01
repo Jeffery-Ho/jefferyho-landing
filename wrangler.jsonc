@@ -9,9 +9,10 @@
     // The Worker runs first so it can redirect www before serving assets.
     "run_worker_first": true
   },
-  // Only /v2 belongs to this Worker; the catch-all routes stay on the notion2 Worker.
+  // Catch-all for the personal site. Jeffery must add more-specific Cloudflare routes
+  // for /download and /en-US/download on the notion2 Worker before (or with) this deploy.
   "routes": [
-    { "pattern": "jefferyho.com/v2*", "zone_name": "jefferyho.com" },
-    { "pattern": "www.jefferyho.com/v2*", "zone_name": "jefferyho.com" }
+    { "pattern": "jefferyho.com/*", "zone_name": "jefferyho.com" },
+    { "pattern": "www.jefferyho.com/*", "zone_name": "jefferyho.com" }
   ]
 }

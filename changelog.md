@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-01 · Schema 产品节点定稿，并将站点从 `/v2` 迁到根路径
+
+- JSON-LD（无可见 UI / 正文改动）：中英首页 `@graph` 增加 Polaris / Recap 的 SoftwareApplication 节点（`@id` 仍为 `https://polaris-ai.work/#software` 与 `https://www.recapmoments.app/#software`，`creator` 指向 Person）。项目页 `/projects/polaris/`、`/projects/recap/` 仍 `noindex,follow`，产品字段与首页同一套文案。Polaris：`name` Polaris: AI Chat Navigator，`alternateName` 仅为 Polaris，`operatingSystem` Chrome, Microsoft Edge, Firefox，`url` https://polaris-ai.work/，`sameAs` 为 Chrome / Edge / Firefox 商店；描述用核准原文，不写 Marker。Recap：`name` Recap，`operatingSystem` iOS，`url` https://www.recapmoments.app/，`sameAs` App Store，含 slogan 与 featureList；英文不写 Polaroid，不声称清理/删除照片。Person.sameAs 仍为 X、Quaily、LinkedIn。
+- 根路径：`BASE` 改为 `/`，静态文件从 `public/v2/` 挪到 `public/`。canonical、og:url、hreflang、面包屑、JSON-LD、sitemap 均为 `https://jefferyho.com/`、`/en/`、`/projects/…`。Person `@id` 仍为 `https://jefferyho.com/#person`。本 Worker 提供 `/sitemap.xml` 与 `/robots.txt`（Allow: /；Sitemap: https://jefferyho.com/sitemap.xml）。`/v2` 与 `/v2/*` 301 去前缀（保留 query）；`www`→apex 与资源缓存保留。`/download`、`/en-US/download` 若落到本 Worker 则 `fetch(request)` 放行。`wrangler.jsonc` 路由改为 `jefferyho.com/*` 与 `www.jefferyho.com/*`。能从 `pages.mjs` 对上的旧 Notion UUID 路径 301 到新地址。
+
+## 2026-12-01 · 加强 JSON-LD 人设与页面类型
+
+- 仅改结构化数据生成：首页改为 ProfilePage + Person（`@id` 固定为 `https://jefferyho.com/#person`），产品完整节点放到 Polaris / Recap 详情页，列表页 CollectionPage（工具页带 ItemList），文章/案例/摄影按类型引用同一 Person `@id`。可见文案、URL、robots、sitemap 未改。
+
+## 2026-12-01 · 更新中英文首页 meta description
+
+- 仅替换首页 `meta description` / `og:description` / `twitter:description` 与 Person JSON-LD `description`（中文 `/v2/`、英文 `/v2/en/`）。标题、可见正文首段、产品文案、跳转与 robots 未改。中文描述按 Jeffery 最新原文：现居深圳、UBTECH（优必选）高级产品设计师，专注智能硬件软件体验与 AI 产品创作，独立项目 Polaris 与 Recap。
+
 ## 2026-12-01 · SEO / AEO：统一人设与产品描述、补全 JSON-LD，并将 `/v2` 无斜杠改为 301
 
 - 站内可改部分：`src/index.ts` 在 Worker 内将 `www`→apex、以及无扩展名目录路径补尾斜杠合并为一次 **301**（覆盖先前 Assets 对 `/v2` → `/v2/` 的 307）。HTTP→HTTPS 仍由 zone 的 Always Use HTTPS 处理（线上已是 301；Worker 再写一层会让 `wrangler dev` 因 Host 被改写成 `jefferyho.com` 而自循环）。根路径 `/`、`/robots.txt`、`/sitemap.xml`、`/download` 仍由 `notion2` Worker 提供，本仓库不接管这些路由。

@@ -160,15 +160,16 @@ export const pages = [
 
 export const pagePath = (p) => (p.parent ? `${p.section}/${p.parent}/${p.slug}/` : `${p.section}/${p.slug}/`);
 
-// Independent products that live on their own sites. Each gets /v2/projects/<slug>/, which opens in an
+// Independent products that live on their own sites. Each gets /projects/<slug>/, which opens in an
 // in-site tab: `embed` sites load in an iframe; the others (their site forbids framing) show an intro page.
+// `schema` is JSON-LD only (home + project pages); visible card/lead copy stays in `summary`.
 export const ventures = [
   {
     section: "projects", slug: "polaris", pin: "Polaris",
     zh: "Polaris: AI Chat Navigator", en: "Polaris: AI Chat Navigator",
     cover: "polaris.jpg", href: "https://polaris-ai.work/",
     embed: true, embedOrigins: ["https://jefferyho.com"],
-    schemaType: "SoftwareApplication", applicationCategory: "BrowserApplication",
+    schemaType: "SoftwareApplication", applicationCategory: "ProductivityApplication",
     store: {
       href: "https://chromewebstore.google.com/detail/lkdbbnpcfkjdfnopecpbdaeegncdmajb",
       zh: "Chrome 应用商店", en: "Chrome Web Store",
@@ -178,17 +179,44 @@ export const ventures = [
       zh: "给 ChatGPT、Claude、Gemini、Grok、DeepSeek 等长对话加上侧边栏目录（TOC），可按当前对话的标题和段落搜索（不是全文、也不跨对话），用 Outline 分段阅读，另有 Long Conversation Mode（Pro）和 Markdown / HTML 导出。",
       en: "Sidebar table of contents for long chats on ChatGPT, Claude, Gemini, Grok, DeepSeek, and more; search the current chat’s headings and sections (not full-text, not cross-chat); Outline for reading by section; Long Conversation Mode (Pro); Markdown/HTML export.",
     },
+    schema: {
+      operatingSystem: "Chrome, Microsoft Edge, Firefox",
+      sameAs: [
+        "https://chromewebstore.google.com/detail/lkdbbnpcfkjdfnopecpbdaeegncdmajb",
+        "https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi",
+        "https://addons.mozilla.org/en-US/firefox/addon/polaris-ai-chat-navigator/",
+      ],
+      description: {
+        zh: "ChatGPT 对话导航插件，为长对话生成目录（TOC），可搜索当前对话的标题和段落，并导出 Markdown 或 HTML。",
+        en: "ChatGPT navigator with a table of contents (TOC) for long chats: search the current chat's headings and export to Markdown or HTML.",
+      },
+    },
   },
   {
     section: "projects", slug: "recap", pin: "Recap",
     zh: "Recap", en: "Recap",
     cover: "recap.jpg", href: "https://www.recapmoments.app/",
     embed: true,
-    schemaType: "MobileApplication", operatingSystem: "iOS",
+    schemaType: "SoftwareApplication", operatingSystem: "iOS", applicationCategory: "MultimediaApplication",
     d: { zh: "照片回忆 · iOS App", en: "Photo memories · iOS app" },
     summary: {
       zh: "把相册按周、城市和智能分类整理的 iOS 照片回忆应用，能回看往年同一周、随机翻看，也能做成一次成像风格的分享卡片。",
       en: "An iOS photo memories app that organizes the library by week, city, and smart categories, with same-week-in-past-years, random browsing, and instant-film-style share cards.",
+    },
+    schema: {
+      sameAs: ["https://apps.apple.com/app/id6806902034"],
+      description: {
+        zh: "Recap，让照片整理更轻松。自动整理相册、每周照片回顾、随机浏览旧照片，还能添加拍立得相框，让日常照片管理与回忆发现更简单。",
+        en: "Recap makes photo organizing easy: auto-organize your library, get weekly photo recaps, shuffle through old photos, and add instant-film-style frames.",
+      },
+      slogan: {
+        zh: "让相册，更值得打开。",
+        en: "Make your photo library worth opening.",
+      },
+      featureList: {
+        zh: ["每周照片回顾", "智能相册整理", "随机照片浏览", "拍立得相纸", "照片统计", "隐私优先"],
+        en: ["Weekly photo recap", "Smart album organization", "Random photo browsing", "Instant-film-style frames", "Photo stats", "Privacy first"],
+      },
     },
   },
 ];
@@ -196,7 +224,7 @@ export const ventures = [
 // Projects done on my own (the rest of section "projects" is client and employer work).
 export const independentSlugs = ["rereading-hig", "xiaobot-column", "telegram-design-channel"];
 
-// Daily design & engineering stack shown on /v2/tools/ and /v2/en/tools/.
+// Daily design & engineering stack shown on /tools/ and /en/tools/.
 export const toolCategories = [
   { key: "all", zh: "全部", en: "All" },
   { key: "design", zh: "设计", en: "Design" },
@@ -388,13 +416,13 @@ export const tools = [
   },
 ];
 
-// Friend links shown on the homepage (/v2/ and /v2/en/).
+// Friend links shown on the homepage (/ and /en/).
 export const friends = [
   { name: "Bunny", icon: "friends/bunny.png", href: "https://bunny.design/" },
   { name: "Suithink", icon: "friends/suithink.png", href: "https://suithink.me/" },
 ];
 
-// Cities & regions shown on /v2/map/ and /v2/en/map/ (WGS-84; Mainland China shifts to GCJ-02 on Google road tiles).
+// Cities & regions shown on /map/ and /en/map/ (WGS-84; Mainland China shifts to GCJ-02 on Google road tiles).
 export const footprints = [
   { slug: "shenzhen", zh: "深圳", en: "Shenzhen", region: { zh: "广东", en: "Guangdong" }, lat: 22.5431, lng: 114.0579, home: true },
   { slug: "foshan", zh: "佛山", en: "Foshan", region: { zh: "广东", en: "Guangdong" }, lat: 23.0215, lng: 113.1214, date: "2026-11-29" },
