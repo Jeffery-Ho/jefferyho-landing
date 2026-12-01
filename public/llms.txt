@@ -1,0 +1,52 @@
+# Jeffery Ho
+
+> Jeffery Ho, Senior Product Designer at UBTECH and AI Product Builder. Based in Shenzhen, focused on smart hardware UX. Creator of Polaris and Recap.
+
+Jeffery Ho，现居深圳，是 UBTECH（优必选）的高级产品设计师，专注于智能硬件软件体验与 AI 产品创作。独立项目包括 Polaris 和 Recap，同时分享产品设计、人生经历与摄影作品。
+
+## Polaris: AI Chat Navigator
+
+ChatGPT 对话导航插件，为长对话生成目录（TOC），可搜索当前对话的标题和段落，并导出 Markdown 或 HTML。
+
+ChatGPT navigator with a table of contents (TOC) for long chats: search the current chat's headings and export to Markdown or HTML.
+
+- https://polaris-ai.work/
+- Chrome: https://chromewebstore.google.com/detail/lkdbbnpcfkjdfnopecpbdaeegncdmajb
+- Edge: https://microsoftedge.microsoft.com/addons/detail/fiaclpfiiiphgijkinloimjidelcfhgi
+- Firefox: https://addons.mozilla.org/en-US/firefox/addon/polaris-ai-chat-navigator/
+
+## Recap
+
+让相册，更值得打开。
+
+Make your photo library worth opening.
+
+Recap，让照片整理更轻松。自动整理相册、每周照片回顾、随机浏览旧照片，还能添加拍立得相框，让日常照片管理与回忆发现更简单。
+
+Recap makes photo organizing easy: auto-organize your library, get weekly photo recaps, shuffle through old photos, and add instant-film-style frames.
+
+- https://www.recapmoments.app/
+- App Store: https://apps.apple.com/app/id6806902034
+
+## Profiles
+
+- https://jefferyho.com/
+- https://jefferyho.com/en/
+- https://x.com/JefferyHo_
+- https://www.linkedin.com/in/jefferyho-build/
+- https://quaily.com/jefferystudio
+
+## Site
+
+- https://jefferyho.com/writing/
+- https://jefferyho.com/en/writing/
+- https://jefferyho.com/projects/
+- https://jefferyho.com/en/projects/
+- https://jefferyho.com/photography/
+- https://jefferyho.com/en/photography/
+- https://jefferyho.com/tools/
+- https://jefferyho.com/en/tools/
+- https://jefferyho.com/map/
+- https://jefferyho.com/en/map/
+
+Sitemap: https://jefferyho.com/sitemap.xml

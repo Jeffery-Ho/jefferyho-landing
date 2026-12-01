@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 · 允许搜索与引用、禁止训练的 robots.txt，并新增 llms.txt
+
+- `public/robots.txt` 由构建脚本写出完整政策：默认允许抓取，Content-Signal 为 search=yes, ai-input=yes, ai-train=no, use=reference；显式允许 Googlebot、Bingbot、DuckDuckBot、Applebot、Baiduspider、PetalBot 以及 OAI-SearchBot、ChatGPT-User、Claude-User、ClaudeSearchBot、PerplexityBot；仅对 GPTBot、Google-Extended、Applebot-Extended、CCBot、ClaudeBot、anthropic-ai、Claude-Web、cohere-ai、Bytespider、Amazonbot、meta-externalagent、Diffbot、omgili、MistralAI-Training、Google-CloudVertexBot、KimiBot 设 `Disallow: /`。Sitemap 仍为 `https://jefferyho.com/sitemap.xml`。Cloudflare 托管 robots 前置需在本文件上线后再关闭。
+- 新增站点根路径 `/llms.txt`（源文件 `content/llms.txt`，构建时复制到 `public/llms.txt`；不列入 sitemap），用已核准的中英人设与 Polaris / Recap 文案及链接，供模型引用。
+
 ## 2026-12-01 · 首页 SEO/AEO 细节：knowsAbout、Polaris OS 字段、单节点面包屑、产品卡标题层级
 
 - Person.knowsAbout 在原有 9 项后追加 `SwiftUI`、`iOS App Development`、`Browser Extension Development`（中英首页同一数组）。
