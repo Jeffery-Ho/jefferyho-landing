@@ -1,5 +1,5 @@
-// Serves https://jefferyho.com/* (and www). /download and /en-US/download stay on notion2
-// via more-specific Cloudflare routes; if a request still reaches this Worker, pass it through.
+// Serves https://jefferyho.com/* (and www). Notion system download pages are not Jeffery's:
+// this Worker returns 410 Gone and never fetch(request)s them (that can loop if routes change).
 import { hexFromNotionPath, notionHexToPath } from "./legacy-redirects";
 
 interface Env {
@@ -8,9 +8,27 @@ interface Env {
 
 const CANONICAL_HOST = "jefferyho.com";
 
+const GONE_BODY = `<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Gone</title>
+Gone
+`;
+
+// /download, /download/, /en-US/download, /en-US/download/, plus case variants.
 function isDownloadPath(pathname: string): boolean {
-  const p = pathname.replace(/\/+$/, "") || "/";
-  return p === "/download" || p === "/en-US/download";
+  const p = (pathname.replace(/\/+$/, "") || "/").toLowerCase();
+  return p === "/download" || p === "/en-us/download";
+}
+
+function gone(): Response {
+  return new Response(GONE_BODY, {
+    status: 410,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Robots-Tag": "noindex",
+    },
+  });
 }
 
 function localize(dest: string, en: boolean): string {
@@ -59,10 +77,6 @@ function canonicalLocation(url: URL): string | null {
     changed = true;
   }
 
-  if (isDownloadPath(next.pathname)) {
-    return changed ? next.toString() : null;
-  }
-
   const stripped = stripV2(next.pathname);
   if (stripped !== next.pathname) {
     next.pathname = stripped;
@@ -89,12 +103,14 @@ function canonicalLocation(url: URL): string | null {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    // Do not 301/302 these URLs anywhere — including www→apex or a trailing slash.
+    if (isDownloadPath(url.pathname)) {
+      return gone();
+    }
+
     const location = canonicalLocation(url);
     if (location) return Response.redirect(location, 301);
-
-    if (isDownloadPath(url.pathname)) {
-      return fetch(request);
-    }
 
     const response = await env.ASSETS.fetch(request);
     const cacheControl = cachePolicy(url);

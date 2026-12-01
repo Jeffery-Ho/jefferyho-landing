@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 · 下线个人域名上的 Notion `/download` 系统页
+
+- Worker 对 `/download`、`/download/`、`/en-US/download`、`/en-US/download/`（含大小写）直接返回 **410 Gone**，带 `X-Robots-Tag: noindex` 与 HTML `robots` noindex。不 301/302 到首页或其他地址，也不再 `fetch(request)` 放行到 Notion / notion2。
+
 ## 2026-12-01 · Schema 产品节点定稿，并将站点从 `/v2` 迁到根路径
 
 - JSON-LD（无可见 UI / 正文改动）：中英首页 `@graph` 增加 Polaris / Recap 的 SoftwareApplication 节点（`@id` 仍为 `https://polaris-ai.work/#software` 与 `https://www.recapmoments.app/#software`，`creator` 指向 Person）。项目页 `/projects/polaris/`、`/projects/recap/` 仍 `noindex,follow`，产品字段与首页同一套文案。Polaris：`name` Polaris: AI Chat Navigator，`alternateName` 仅为 Polaris，`operatingSystem` Chrome, Microsoft Edge, Firefox，`url` https://polaris-ai.work/，`sameAs` 为 Chrome / Edge / Firefox 商店；描述用核准原文，不写 Marker。Recap：`name` Recap，`operatingSystem` iOS，`url` https://www.recapmoments.app/，`sameAs` App Store，含 slogan 与 featureList；英文不写 Polaroid，不声称清理/删除照片。Person.sameAs 仍为 X、Quaily、LinkedIn。
