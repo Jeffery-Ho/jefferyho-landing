@@ -1,9 +1,8 @@
-// Generates the v2 site: public/v2/index.html (zh), public/v2/en/index.html (en), secondary index
+// Generates the site: public/index.html (zh), public/en/index.html (en), secondary index
 // pages (projects, writing, photography, tools, map), one page per migrated Notion page
-// (content/pages.mjs + content/notion/*.json), and public/v2/sitemap.xml.
+// (content/pages.mjs + content/notion/*.json), public/sitemap.xml, and public/robots.txt.
 // Every page is the same app shell (sidebar, tab bar, one panel); site.js turns in-site links into
 // in-page tabs by fetching the target page and moving its panel in.
-// Everything this site serves lives under /v2/; all other paths belong to the Notion site.
 // Usage: node scripts/build.mjs
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -35,8 +34,8 @@ import { esc, firstImage, renderBlocks, textOf } from "./render-notion.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://jefferyho.com";
-const BASE = "/v2/";
-const OUT = join(ROOT, "public", "v2");
+const BASE = "/";
+const OUT = join(ROOT, "public");
 const require = createRequire(import.meta.url);
 
 const ICON_SPECS = {
@@ -168,7 +167,7 @@ mkdirSync(join(OUT, "assets"), { recursive: true });
 writeFileSync(join(OUT, "assets", "icons.js"), buildIconsRuntime());
 copyLeafletAssets();
 
-// Content hash per asset, appended as ?v= so the Worker can cache /v2/assets/* as immutable.
+// Content hash per asset, appended as ?v= so the Worker can cache /assets/* as immutable.
 const assetVersion = (name) =>
   createHash("sha256").update(readFileSync(join(OUT, "assets", name))).digest("hex").slice(0, 10);
 // Covers and icons get the same ?v= so a replaced image (same file name) is not served from a stale cache.
@@ -372,7 +371,7 @@ for (const key of Object.keys(ICON_SPECS)) {
   Object.defineProperty(I, key, { enumerable: true, get: () => renderIcon(key) });
 }
 const SECTION_ICON = { projects: "folder", thoughts: "pen", public: "share", photography: "photo", about: "user" };
-// Site favicons (public/v2/icons/) for the independent projects, shown like browser tabs.
+// Site favicons (public/icons/) for the independent projects, shown like browser tabs.
 const FAVICON = { polaris: "polaris.png", recap: "recap.png", "rereading-hig": "hig.png", "xiaobot-column": "xiaobot.png", "telegram-design-channel": "telegram.png" };
 const favicon = (file, alt = "") =>
   `<img class="icon favicon" src="${imgUrl(`icons/${file}`)}" width="16" height="16" alt="${esc(alt)}" decoding="async">`;
@@ -434,25 +433,30 @@ const productOrigin = (v) => v.href.replace(/\/$/, "");
 const productId = (v) => `${productOrigin(v)}/#software`;
 const productRef = (v) => ({ "@id": productId(v) });
 function productNode(v, lang) {
-  const origin = productOrigin(v);
-  const summary = typeof v.summary === "object" ? v.summary[lang] ?? v.summary.zh : v.summary;
+  const schema = v.schema ?? {};
+  const fallback = typeof v.summary === "object" ? v.summary[lang] ?? v.summary.zh : v.summary;
+  const description = schema.description?.[lang] ?? fallback;
   const node = {
     "@type": "SoftwareApplication",
     "@id": productId(v),
     name: v.zh,
-    url: origin,
-    description: summary,
+    url: v.href,
+    description,
     creator: personRef(),
   };
   if (v.slug === "polaris") {
     node.alternateName = "Polaris";
     node.applicationCategory = "ProductivityApplication";
-    node.operatingSystem = "Chrome";
+    node.operatingSystem = schema.operatingSystem ?? "Chrome, Microsoft Edge, Firefox";
   }
   if (v.slug === "recap") {
     node.applicationCategory = "MultimediaApplication";
-    node.operatingSystem = "iOS";
+    node.operatingSystem = schema.operatingSystem ?? v.operatingSystem ?? "iOS";
   }
+  if (schema.slogan?.[lang]) node.slogan = schema.slogan[lang];
+  if (schema.featureList?.[lang]?.length) node.featureList = schema.featureList[lang];
+  const sameAs = schema.sameAs ?? (v.store?.href ? [v.store.href] : undefined);
+  if (sameAs?.length) node.sameAs = sameAs;
   return node;
 }
 const jsonLdGraph = (...nodes) => ({ "@context": "https://schema.org", "@graph": nodes.flat().filter(Boolean) });
@@ -743,7 +747,7 @@ ${friends.map((f) => `                <a class="friend-link" href="${esc(f.href)
         </div>`;
 }
 
-// ---------- secondary index pages (/v2/projects/, /v2/writing/, /v2/photography/, /v2/tools/, /v2/map/) ----------
+// ---------- secondary index pages (/projects/, /writing/, /photography/, /tools/, /map/) ----------
 
 function indexDoc({ lang, rel, heading, iconKey, description, panel, listItems }) {
   const t = i18n[lang];
@@ -1008,7 +1012,8 @@ function homePage(lang) {
       mentions: ventures.map(productRef),
       breadcrumb: breadcrumbList([{ name: t.home, url: pageAbs }]),
     },
-    personNode(t)
+    personNode(t),
+    ...ventures.map((v) => productNode(v, lang)),
   );
   const extra = `
   <meta property="og:locale:alternate" content="${t.altLocale}">
@@ -1310,3 +1315,12 @@ ${[...indexEntries, ...articleEntries].join("\n")}
 `
 );
 console.log(`wrote sitemap.xml (${indexEntries.length + articleEntries.length} urls)`);
+writeFileSync(
+  join(OUT, "robots.txt"),
+  `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`
+);
+console.log("wrote robots.txt");

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 · Schema 产品节点定稿，并将站点从 `/v2` 迁到根路径
+
+- JSON-LD（无可见 UI / 正文改动）：中英首页 `@graph` 增加 Polaris / Recap 的 SoftwareApplication 节点（`@id` 仍为 `https://polaris-ai.work/#software` 与 `https://www.recapmoments.app/#software`，`creator` 指向 Person）。项目页 `/projects/polaris/`、`/projects/recap/` 仍 `noindex,follow`，产品字段与首页同一套文案。Polaris：`name` Polaris: AI Chat Navigator，`alternateName` 仅为 Polaris，`operatingSystem` Chrome, Microsoft Edge, Firefox，`url` https://polaris-ai.work/，`sameAs` 为 Chrome / Edge / Firefox 商店；描述用核准原文，不写 Marker。Recap：`name` Recap，`operatingSystem` iOS，`url` https://www.recapmoments.app/，`sameAs` App Store，含 slogan 与 featureList；英文不写 Polaroid，不声称清理/删除照片。Person.sameAs 仍为 X、Quaily、LinkedIn。
+- 根路径：`BASE` 改为 `/`，静态文件从 `public/v2/` 挪到 `public/`。canonical、og:url、hreflang、面包屑、JSON-LD、sitemap 均为 `https://jefferyho.com/`、`/en/`、`/projects/…`。Person `@id` 仍为 `https://jefferyho.com/#person`。本 Worker 提供 `/sitemap.xml` 与 `/robots.txt`（Allow: /；Sitemap: https://jefferyho.com/sitemap.xml）。`/v2` 与 `/v2/*` 301 去前缀（保留 query）；`www`→apex 与资源缓存保留。`/download`、`/en-US/download` 若落到本 Worker 则 `fetch(request)` 放行。`wrangler.jsonc` 路由改为 `jefferyho.com/*` 与 `www.jefferyho.com/*`。能从 `pages.mjs` 对上的旧 Notion UUID 路径 301 到新地址。
+
 ## 2026-12-01 · 加强 JSON-LD 人设与页面类型
 
 - 仅改结构化数据生成：首页改为 ProfilePage + Person（`@id` 固定为 `https://jefferyho.com/#person`），产品完整节点放到 Polaris / Recap 详情页，列表页 CollectionPage（工具页带 ItemList），文章/案例/摄影按类型引用同一 Person `@id`。可见文案、URL、robots、sitemap 未改。
