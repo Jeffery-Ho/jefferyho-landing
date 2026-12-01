@@ -237,7 +237,7 @@ const i18n = {
     altLocale: "en_US",
     title: "Jeffery Ho · 产品设计师与独立开发者",
     description:
-      "Jeffery Ho 是在深圳的产品设计师和独立开发者，做 SwiftUI 应用与 Chrome 扩展；白天做智能硬件的软件体验，业余独立开发 Polaris: AI Chat Navigator 和 Recap。",
+      "Jeffery Ho，现居深圳，是 UBTECH（优必选）的高级产品设计师，专注于智能硬件软件体验与 AI 产品创作。独立项目包括 Polaris 和 Recap，同时分享产品设计、人生经历与摄影作品。",
     og: "og.png",
     ogAlt: "Jeffery Ho · 产品设计师与独立开发者 · 深圳",
     role: "产品设计师与独立开发者 · 深圳",
@@ -301,7 +301,7 @@ const i18n = {
     altLocale: "zh_CN",
     title: "Jeffery Ho · Product Designer & Indie Developer",
     description:
-      "Jeffery Ho is a product designer and indie developer in Shenzhen, making SwiftUI apps and Chrome extensions. By day he works on software experiences for smart hardware; after hours he independently builds Polaris: AI Chat Navigator and Recap.",
+      "Jeffery Ho, Senior Product Designer at UBTECH and AI Product Builder. Based in Shenzhen, focused on smart hardware UX. Creator of Polaris and Recap.",
     og: "og-en.png",
     ogAlt: "Jeffery Ho · Product Designer & Indie Developer · Shenzhen",
     role: "Product Designer & Indie Developer · Shenzhen",
