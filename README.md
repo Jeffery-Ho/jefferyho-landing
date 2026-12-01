@@ -7,10 +7,10 @@ Jeffery Ho’s personal site, served at https://jefferyho.com/ (English: `/en/`)
 | Route | Worker | Serves |
 | --- | --- | --- |
 | `jefferyho.com/*`, `www.jefferyho.com/*` | `jefferyho-landing` (this repo) | The site: pages, assets, `/sitemap.xml`, `/robots.txt`; `www` 301s to apex; `/v2` and `/v2/*` 301 to the same path without `/v2` |
-| `jefferyho.com/download*`, `jefferyho.com/en-US/download*` (add these as **more specific** Cloudflare routes) | `notion2` (not in this repo) | Legacy Notion download pages. If a request still reaches this Worker, it `fetch(request)`s instead of 404ing |
+| `/download`, `/download/`, `/en-US/download`, `/en-US/download/` (and case variants) | `jefferyho-landing` | **410 Gone** with `X-Robots-Tag: noindex`. Not redirected, not proxied to Notion/notion2. |
 
 `wrangler deploy` removes routes that point to this Worker but are not in `wrangler.jsonc`.
-Before deploying this catch-all, add the more-specific `/download*` and `/en-US/download*` routes on `notion2`.
+If notion2 still has more-specific `/download*` routes, remove them so this Worker’s 410 applies.
 
 ## Layout
 
@@ -26,7 +26,7 @@ Before deploying this catch-all, add the more-specific `/download*` and `/en-US/
 | `scripts/og.swift` | Renders `public/og.png`, `og-en.png`, `apple-touch-icon.png`, `favicon.png` from `avatar.png` (macOS) |
 | `public/` | Static files served by the Worker (`covers/`, `media/`, `assets/`, pages) |
 | `archive/notion-media/` | Original Notion images, kept for reference; not deployed |
-| `src/index.ts` | Worker: www→apex, `/v2` strip, Notion UUID 301s, directory trailing-slash 301, `/download` passthrough, then static assets; long cache for images and `?v=`-hashed `assets/` |
+| `src/index.ts` | Worker: 410 for Notion `/download` URLs, www→apex, `/v2` strip, Notion UUID 301s, directory trailing-slash 301, then static assets; long cache for images and `?v=`-hashed `assets/` |
 | `src/legacy-redirects.ts` | Notion page UUID → new path |
 | `wrangler.jsonc` | Worker config and `jefferyho.com/*` / `www.jefferyho.com/*` routes |
 
@@ -48,7 +48,8 @@ npm run deploy  # needs `npx wrangler login` with the account that owns the jeff
 To add a page: add an entry to `content/pages.mjs`, then `npm run sync -- <slug>` and `npm run build`.
 
 After deploying, check `https://jefferyho.com/` and `/en/`, `https://jefferyho.com/v2` (301 to `/`),
-`https://www.jefferyho.com/` (301 to apex), `/sitemap.xml`, `/robots.txt`, and `/download` (still notion2).
+`https://www.jefferyho.com/` (301 to apex), `/sitemap.xml`, `/robots.txt`, and `/download`
+(410 Gone, `X-Robots-Tag: noindex`; same for `/en-US/download` and trailing-slash variants).
 
 Submit `https://jefferyho.com/sitemap.xml` in Google Search Console / Bing Webmaster Tools.
 
