@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 · 加强 JSON-LD 人设与页面类型
+
+- 仅改结构化数据生成：首页改为 ProfilePage + Person（`@id` 固定为 `https://jefferyho.com/#person`），产品完整节点放到 Polaris / Recap 详情页，列表页 CollectionPage（工具页带 ItemList），文章/案例/摄影按类型引用同一 Person `@id`。可见文案、URL、robots、sitemap 未改。
+
 ## 2026-12-01 · 更新中英文首页 meta description
 
 - 仅替换首页 `meta description` / `og:description` / `twitter:description` 与 Person JSON-LD `description`（中文 `/v2/`、英文 `/v2/en/`）。标题、可见正文首段、产品文案、跳转与 robots 未改。中文描述按 Jeffery 最新原文：现居深圳、UBTECH（优必选）高级产品设计师，专注智能硬件软件体验与 AI 产品创作，独立项目 Polaris 与 Recap。
