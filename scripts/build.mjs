@@ -594,7 +594,7 @@ function sidebar(t, lang, active) {
     <nav class="side-scroll">
       <div class="pins" aria-label="${esc(t.groups.indie)}">
 ${pin(t.path, t.home, "", I.home, active, " side-home")}
-${ventures.map((p) => pin(p.href, p.pin ?? p[lang] ?? p.zh, `${p.zh} ${p.en}`.toLowerCase(), iconOf(p, iconAltOf(p.pin ?? p.zh, lang)), active)).join("\n")}
+${ventures.map((p) => pin(urlOf(p), p.pin ?? p[lang] ?? p.zh, `${p.zh} ${p.en}`.toLowerCase(), iconOf(p, iconAltOf(p.pin ?? p.zh, lang)), active)).join("\n")}
       </div>
       <div class="side-pages" data-side-primary>
 ${navEntries.map(([href, key, label, icon, terms]) => sideEntry(href, key, label, icon, terms, active, inSection)).join("\n")}
@@ -665,14 +665,15 @@ function featuredCard(p, lang) {
   const title = p[lang] ?? p.zh;
   const summary = typeof p.summary === "object" ? p.summary[lang] : p.summary;
   const tag = p.d ? p.d[lang] : "";
-  const href = p.href;
-  const host = new URL(href).hostname.replace(/^www\./, "");
+  const tabHref = urlOf(p);
+  const siteHref = p.href;
+  const host = new URL(siteHref).hostname.replace(/^www\./, "");
   const store = p.store
     ? `<a class="card-link" href="${esc(p.store.href)}" target="_blank" rel="noopener" data-no-tab>${esc(p.store[lang])}</a>`
     : "";
   return `            <article class="card card-featured">
-              <a class="thumb" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="1000" height="525" decoding="async"></a>
-              <span class="card-body">${iconOf(p, iconAltOf(p.pin ?? title, lang))}<span class="card-text"><span class="card-top"><h2 class="card-title"><a href="${esc(href)}" target="_blank" rel="noopener" data-no-tab>${esc(title)}</a></h2>${tag ? `<span class="card-meta">${esc(tag)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}<span class="card-links"><a class="card-link" href="${esc(href)}" target="_blank" rel="noopener" data-no-tab>${esc(host)}</a>${store}</span></span></span>
+              <a class="thumb" href="${tabHref}"><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="1000" height="525" decoding="async"></a>
+              <span class="card-body">${iconOf(p, iconAltOf(p.pin ?? title, lang))}<span class="card-text"><span class="card-top"><h2 class="card-title"><a href="${tabHref}">${esc(title)}</a></h2>${tag ? `<span class="card-meta">${esc(tag)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}<span class="card-links"><a class="card-link" href="${esc(siteHref)}" target="_blank" rel="noopener" data-no-tab>${esc(host)}</a>${store}</span></span></span>
             </article>`;
 }
 
@@ -691,7 +692,7 @@ function promptStack(lang) {
   const cards = ventures
     .map((v) => {
       const title = v[lang] ?? v.zh;
-      return `<a class="prompt-app" href="${esc(v.href)}" target="_blank" rel="noopener" data-no-tab title="${esc(title)}" aria-label="${esc(title)}"><img src="${imgUrl(`icons/${FAVICON[v.slug]}`)}" width="30" height="30" alt="${esc(iconAltOf(v.pin ?? title, lang))}" decoding="async"></a>`;
+      return `<a class="prompt-app" href="${urlOf(v)}" data-tab-title="${esc(title)}" title="${esc(title)}" aria-label="${esc(title)}"><img src="${imgUrl(`icons/${FAVICON[v.slug]}`)}" width="30" height="30" alt="${esc(iconAltOf(v.pin ?? title, lang))}" decoding="async"></a>`;
     })
     .join("");
   return `<span class="prompt-apps">${cards}</span>`;
