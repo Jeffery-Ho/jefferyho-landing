@@ -225,7 +225,12 @@ const follow = [
   { zh: "Hexianji@outlook.com", en: "Hexianji@outlook.com", icon: "email.svg", url: "mailto:Hexianji@outlook.com" },
 ];
 
-const TOOLS_SEARCH_TERMS = ["工具", "tools", ...tools.map((t) => t.name.toLowerCase())].join(" ");
+const TOOLS_SEARCH_TERMS = [
+  "工具",
+  "tools",
+  ...toolCategories.flatMap((c) => [c.zh, c.en.toLowerCase()]),
+  ...tools.map((t) => t.name.toLowerCase()),
+].join(" ");
 const MAP_SEARCH_TERMS = ["地图", "map", "footprints", "足迹", ...footprints.flatMap((f) => [f.zh, f.en.toLowerCase()])].join(" ");
 
 const i18n = {
@@ -253,7 +258,7 @@ const i18n = {
       projectsLead: "独立产品、个人研究，以及过往负责的智能硬件、B 端平台与社区设计案例。",
       thoughtsLead: "围绕产品设计、工具体验与日常思考的记录与公开分享。",
       photographyLead: "日常随手拍、产品静物与城市空间记录。",
-      toolsLead: "日常高频使用的设计、编码、灵感整理与效率工具。",
+      toolsLead: "日常高频使用的设计、开发、灵感整理与效率工具。",
       mapLead: (n) => `常住深圳，记录走过的 ${n} 座城市与地区。点击下方城市可在地图定位查看。`,
       seriesOverview: "专题概览",
     },
@@ -317,7 +322,7 @@ const i18n = {
       projectsLead: "Independent products, personal research, and past work across smart hardware, B2B platforms, and community design.",
       thoughtsLead: "Notes, essays, and public shares on product design, tool experiences, and everyday thinking.",
       photographyLead: "Everyday frames, product still life, and architectural spaces.",
-      toolsLead: "The design, coding, visual reference, and workflow tools I reach for every day.",
+      toolsLead: "The design, development, visual reference, and workflow tools I reach for every day.",
       mapLead: (n) => `Based in Shenzhen — ${n} cities and regions visited along the way. Select any city below to focus on the map.`,
       seriesOverview: "Series overview",
     },

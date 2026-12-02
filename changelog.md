@@ -43,6 +43,16 @@
 - 产品卡片：始终使用全名 **Polaris: AI Chat Navigator**，副标题与简介只写已上线能力（侧边栏 TOC、当前对话标题/段落搜索、Outline 分段阅读、Long Conversation Mode、Markdown/HTML 导出）；Recap 副标题改为「照片回忆 · iOS App」，去掉未确认的「清理相似照片」，改为按周/城市/智能分类与一次成像风格分享卡片。首页、侧栏置顶与打字区图标链到产品官网（不再只链 noindex 的 iframe 页），Polaris 另给出 Chrome Web Store 链接；封面与图标补有意义的 alt。
 - 验证：`npm run build`，本地 `wrangler dev` 对 `/v2` 与 `/v2/en` 做 `curl -I` 确认 301，并检查首页 view-source 的 canonical、JSON-LD 与产品外链。根域名 301、robots.txt Sitemap 行、`/download` noindex 需在 Cloudflare / `notion2` 上手动处理。
 
+## 2026-12-01 · 全站一级标题居中点阵排版与 Polaris / Recap 字体规范统一
+
+- 自托管字体与边缘缓存接入：在 `public/assets/` 接入 `inter-latin.woff2`（`Inter` 可变正文字体）、`newsreader.woff2`（`Newsreader` 英文衬线标题字体）、`noto-serif-sc-500.woff2`（覆盖全站 47 个 HTML 页面全部 `<h1>` 与 `<h2>` 汉字及标点的 `Noto Serif SC` 500 字重精确子集，约 50.5KB，与英文 `Newsreader` 笔画粗细均衡匹配）及开源协议 `OFL.txt`；在 `src/index.ts` 对 `/assets/*.woff2` 启用一年 `public, max-age=31536000, immutable` 强缓存。
+- 一级标题（`<h1>`）参考 Polaris 居中衬线与羽化点阵背景：
+  - 五个一级导航二级页（`.index-head`：写作、项目、摄影、工具、地图）：改为居中排布，`.index-head h1` 切换为 `--font-serif`（`clamp(38px, 5.4vw, 56px)`，`font-weight: 400`，`letter-spacing: -0.025em`），`h1::before` 绘制居中椭圆羽化 `10px×10px` 点阵光晕（`min(640px, 100%) × 148px`，`ellipse 50% 58% at 50% 50%`，深浅色 `--title-dot` 自适应），副标题 `.index-lead` 与 `.tools-filters` 同步居中对齐。
+  - 全部文章与项目详情页（`.article-head`）：面包屑 `.crumbs`、`.article-head h1`（`clamp(32px, 4.8vw, 48px)`，`--font-serif`）及 `.article-meta` 居中排布，`h1::before`（`inset: -38px 0`）随单行或多行标题高度自适应铺设椭圆羽化点阵光晕。
+  - 主页主标题（`.home-studio` `Jeffery Ho`）：保持在头像下方左对齐，切换为 `--font-serif`（`clamp(32px, 4vw, 40px)`）。
+- 全站排版规范对齐 Polaris 与 Recap：在 `public/assets/site.css` 统一 `--font`、`--font-serif`、`--font-mono` 三套字体栈并开启 `font-synthesis: none`、`font-optical-sizing: auto` 与 `text-rendering: optimizeLegibility`；区块标题 `.sec-head h2`（`clamp(22px, 2.5vw, 26px)`）与文章正文 `.prose h2`（桌面 `26px` / 窄屏 `23px`，`margin: 2.2em 0 .75em`）统一采用 `--font-serif` 衬线层级；文章正文 `.prose` 升级为 `17px`（窄屏 `16px`）、`line-height: 1.85` 与柔和正文色阶，行内及块级代码绑定 `--font-mono`。
+- 验证与部署：`npm run build`、`xmllint --noout public/sitemap.xml` 与 `impeccable detect`（`site.css`、中英文首页、中英文工具页、写作页、`smart-litter-box` 与 `polaris-story` 零告警）通过；内置浏览器实测桌面端与移动端三个自托管 `.woff2` 字体、点阵标题、衬线层级与窄屏自适应正常。
+
 ## 2026-11-30 · 新增「智能猫砂机系列的软件设计」项目案例并统一全站子页面宽度与位置
 
 - 新增核心工作项目案例：在 `content/pages.mjs` 与 `content/external/ubpet-smart-litter-box.json` 接入优必选智能猫砂机系列软件设计主案例（`/v2/projects/smart-litter-box/`，中英文项目页置于「工作项目」首位，周期标注为 `2022.10 — 至今` / `2022.10 — Present` 并补充检索词，`sitemap.xml` 增至 45 个 URL）。正文采用面向读者的第一人称叙述，按「项目背景、产品背景、个人贡献、突出成就、延伸经历」展开：交代 2022 年 10 月至今的软件规划与交互设计职责、C10 至 C40 四代机型演进、「AIR宠物」约 4 年 7 个月公开上架记录、台湾嘖嘖 C20 单次预购成绩（1,314 人赞助、新台币 13,254,550 元）、系列整体盈利，以及智能客服（月均 1,000+ 会话、300+ 咨询用户）与 C40 双十一推广（半个月 3,000+ 点击）等独立售后与运营数据；除 5 张 1600px 界面设计稿外，直接拉取 Apple App Store 公开评论原文与真实应用图标生成 4 张评价展示卡片图（`UPET-NA`、`AIR宠物`、`Robotail`、`FurryTail`），呈现星级、标题、用户名、日期、版本号与关键句高亮，讲清 C20 按如厕次数提醒闭环与「提前换袋无法主动重置」的流程边界，其他硬件品类（V10 扫地机、M20 割草机、喂食器）仅在文末简述。
@@ -57,8 +67,8 @@
 - 摄影页与主页近期写作去图标：移除中英文「摄影」页（`/v2/photography/`、`/v2/en/photography/`）专辑卡片 `.card-body` 左侧相机小图标，以及中英文主页「近期写作」列表项前的小图标，使标题与区块左边界完全齐平，点击进入内页时顶部标签栏仍保留对应图标展示。
 - 主页高清封面图替换：基于原始高清 PNG 导出 `2172×724` 的新版 `Explore. Experience. Express.` 横幅图至 `public/v2/covers/home-cover.jpg`，同步调整 `.home-banner` 宽高比（`3 / 1`）与 `alt` / 尺寸属性并刷新内容哈希。
 - 文章右侧目录精简：保留详情页右侧目录锚点列表、左侧细竖线、无障碍 `aria-label` 与滚动高亮交互，移除顶部冗余的「本页目录」可见标题文字（`.rail-title`）。
-- 工具页新增 Grok Bot、Dia 与分类标签筛选：从本地客户端提取 `128×128` 图标（`public/v2/icons/tools/grok-bot.png`、`public/v2/icons/tools/dia.png`），在 `Antigravity` 之后依次新增 `Grok Bot`（`https://x.ai/bot/`，「代码之外的事&个人健康管理」）与 `Dia`（`https://www.diabrowser.com/`，「桌面主力浏览器」），工具总数增至 15 款并纳入 `⌘K` 检索；同时将全部工具归入「设计、编码、灵感整理、效率工具」四大类，在中英文工具页顶部加入带计数的胶囊标签切换筛选栏（`全部 / 设计 / 编码 / 灵感整理 / 效率工具`）。
-- 验证：`npm run og`、`npm run build`、`xmllint --noout public/v2/sitemap.xml` 与 `impeccable detect` 扫描通过（零告警）；内置浏览器在 `http://localhost:8788` 实测宽屏（`1440×900`）文章右侧目录无顶部标题文字且滚动高亮正常、桌面端（`1280×900`）与移动端（`375×812`）中英文「工具」页 15 款工具图标加载与 5 个分类胶囊切换过滤、中英文主页 `2172×724` 高清封面显示与「近期写作」无图标左对齐、「写作」页左右边界与「工具」「项目」页逐像素一致（`296.95px` 至 `1239.05px`），无横向溢出，控制台零报错。未在 Safari / Firefox 实测，未部署上线。
+- 工具页新增 Grok Bot、Dia 与分类标签筛选及文案统一：从本地客户端提取 `128×128` 图标（`public/v2/icons/tools/grok-bot.png`、`public/v2/icons/tools/dia.png`），在 `Antigravity` 之后依次新增 `Grok Bot`（`https://x.ai/bot/`，「代码之外的事&个人健康管理」）与 `Dia`（`https://www.diabrowser.com/`，「桌面主力浏览器」），同步更新 `Codex`（「生图工具」）、`Claude`（「顶级开发工具」）、`Antigravity`（「主力开发工具」）、`Figma`（「主力设计工具」）、`Linear`（「开发项目管理」）与 `Cloudflare`（「项目域名托管和Worker部署，以及Email-Sending」）共 6 款工具的中英文描述，并将页面简介、分类名与卡片副标题中的「编码 / 编程」统一为「开发」（`Development` / `AI Development`），工具总数增至 15 款并纳入 `⌘K` 检索；在中英文工具页顶部加入带计数的胶囊标签切换筛选栏（`全部 / 设计 / 开发 / 灵感整理 / 效率工具`）。
+- 验证与部署：`npm run og`、`npm run build`、`xmllint --noout public/v2/sitemap.xml`、全站 47 个 HTML 文件 `[id]` 唯一性检查与 `impeccable detect` 扫描通过（零告警）；内置浏览器在 `http://localhost:8788` 实测宽屏（`1440×900`）文章右侧目录无顶部标题文字且滚动高亮正常、桌面端（`1280×900`）与移动端（`375×812`）中英文「工具」页 15 款工具图标加载与 5 个分类胶囊切换过滤、中英文主页 `2172×724` 高清封面显示与「近期写作」无图标左对齐、「写作」页左右边界与「工具」「项目」页逐像素一致（`296.95px` 至 `1239.05px`），无横向溢出，控制台零报错。已通过 `npm run deploy` 部署上线（版本 `2abd96e7`）：`jefferyho-landing` 仅绑定 `jefferyho.com/v2*` 与 `www.jefferyho.com/v2*` 路由；线上实测 `/v2/`、`/v2/en/`、`/v2/tools/`、`/v2/en/tools/`、`/v2/writing/`、`/v2/photography/`、`/v2/map/`、`/v2/projects/smart-litter-box/`、`/v2/sitemap.xml` 均返回 `200` 且「开发 / Development」统一文案已在线上生效，`www.jefferyho.com/v2/` 返回 `301` 跳转主域，`https://jefferyho.com/` 仍保持 `302` 跳转 Notion 首页。
 
 ## 2026-11-30 · 精简侧边栏为五项一级导航并新增摄影 / 工具 / 足迹地图页
 

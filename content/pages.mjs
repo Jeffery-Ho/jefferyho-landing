@@ -227,7 +227,7 @@ export const independentSlugs = ["rereading-hig", "xiaobot-column", "telegram-de
 export const toolCategories = [
   { key: "all", zh: "全部", en: "All" },
   { key: "design", zh: "设计", en: "Design" },
-  { key: "coding", zh: "编码", en: "Coding" },
+  { key: "dev", zh: "开发", en: "Development" },
   { key: "inspiration", zh: "灵感整理", en: "Inspiration" },
   { key: "productivity", zh: "效率工具", en: "Productivity" },
 ];
@@ -236,37 +236,37 @@ export const tools = [
   {
     slug: "codex",
     name: "Codex",
-    category: "coding",
+    category: "dev",
     icon: "tools/codex.png",
     href: "https://openai.com/codex/",
-    tag: { zh: "AI 编程", en: "AI Coding" },
+    tag: { zh: "AI 开发", en: "AI Development" },
     desc: {
-      zh: "生图好用",
-      en: "Surprisingly great at generating images.",
+      zh: "生图工具",
+      en: "Image generation tool.",
     },
   },
   {
     slug: "claude",
     name: "Claude",
-    category: "coding",
+    category: "dev",
     icon: "tools/claude.png",
     href: "https://claude.ai/",
-    tag: { zh: "AI 编程", en: "AI Coding" },
+    tag: { zh: "AI 开发", en: "AI Development" },
     desc: {
-      zh: "夯中夯👍",
-      en: "Absolute GOAT 👍",
+      zh: "顶级开发工具",
+      en: "Top-tier development tool.",
     },
   },
   {
     slug: "antigravity",
     name: "Antigravity",
-    category: "coding",
+    category: "dev",
     icon: "tools/antigravity.png",
     href: "https://antigravity.google/",
-    tag: { zh: "AI 编程", en: "AI Coding" },
+    tag: { zh: "AI 开发", en: "AI Development" },
     desc: {
-      zh: "人上人",
-      en: "Top tier.",
+      zh: "主力开发工具",
+      en: "Primary development tool.",
     },
   },
   {
@@ -296,7 +296,7 @@ export const tools = [
   {
     slug: "xcode",
     name: "Xcode",
-    category: "coding",
+    category: "dev",
     icon: "tools/xcode.png",
     href: "https://developer.apple.com/xcode/",
     tag: { zh: "原生开发", en: "Apple IDE" },
@@ -313,8 +313,8 @@ export const tools = [
     href: "https://www.figma.com/",
     tag: { zh: "界面设计", en: "Interface Design" },
     desc: {
-      zh: "我很怀念它",
-      en: "I miss it fondly.",
+      zh: "主力设计工具",
+      en: "Primary design tool.",
     },
   },
   {
@@ -325,8 +325,8 @@ export const tools = [
     href: "https://linear.app/",
     tag: { zh: "项目管理", en: "Issue Tracking" },
     desc: {
-      zh: "项目管理",
-      en: "Project management.",
+      zh: "开发项目管理",
+      en: "Dev project management.",
     },
   },
   {
@@ -392,25 +392,25 @@ export const tools = [
   {
     slug: "github",
     name: "GitHub",
-    category: "coding",
+    category: "dev",
     icon: "tools/github.png",
     href: "https://github.com/",
     tag: { zh: "代码托管", en: "Code & Ship" },
     desc: {
       zh: "AI Coding必备",
-      en: "Essential for AI coding.",
+      en: "Essential for AI development.",
     },
   },
   {
     slug: "cloudflare",
     name: "Cloudflare",
-    category: "coding",
+    category: "dev",
     icon: "tools/cloudflare.png",
     href: "https://www.cloudflare.com/",
     tag: { zh: "边缘部署与域名", en: "Edge & Domains" },
     desc: {
-      zh: "独立项目域名托管与边缘部署首选",
-      en: "Go-to DNS and edge deployment for indie projects.",
+      zh: "项目域名托管和Worker部署，以及Email-Sending",
+      en: "Domain hosting, Worker deployment, and Email Sending for projects.",
     },
   },
 ];

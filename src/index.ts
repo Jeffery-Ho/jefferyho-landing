@@ -59,7 +59,7 @@ function stripV2(pathname: string): string {
 // HTML keeps the default (always revalidate) so edits show up immediately.
 function cachePolicy(url: URL): string | null {
   // site.css / site.js are referenced with a content-hash ?v= by the build.
-  if (url.pathname.startsWith("/assets/") && url.searchParams.has("v")) {
+  if (url.pathname.startsWith("/assets/") && (url.searchParams.has("v") || url.pathname.endsWith(".woff2"))) {
     return "public, max-age=31536000, immutable";
   }
   if (/\.(jpe?g|png|gif|webp|svg)$/i.test(url.pathname)) {
