@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02 · 恢复 Polaris / Recap 站内标签页入口，卡片上保留官网外链
+
+- 首页（中英）、项目索引（中英）、侧栏置顶磁贴与打字区产品图标再次指向 `/projects/polaris/`、`/projects/recap/`，由 `site.js` 以站内标签打开现有 noindex iframe 嵌入页；不再给这些入口加 `target="_blank"` / `data-no-tab`。
+- 精选卡上的 `polaris-ai.work` / `recapmoments.app` 主机名链接与 Chrome 应用商店链接保持可见，并继续 `target="_blank" rel="noopener" data-no-tab`，便于抓取产品站。
+- 嵌入页本身、Title / Meta / 人设与产品文案、Person/product `@id`、sameAs、robots.txt、llms.txt、sitemap URL 列表、Schema 描述未改；未新增英文 `/en/projects/polaris/` 或 `/en/projects/recap/`。重建仅刷新了索引页 `lastmod`。
+
 ## 2026-12-01 · 允许搜索与引用、禁止训练的 robots.txt，并新增 llms.txt
 
 - `public/robots.txt` 由构建脚本写出完整政策：默认允许抓取，Content-Signal 为 search=yes, ai-input=yes, ai-train=no, use=reference；显式允许 Googlebot、Bingbot、DuckDuckBot、Applebot、Baiduspider、PetalBot 以及 OAI-SearchBot、ChatGPT-User、Claude-User、ClaudeSearchBot、PerplexityBot；仅对 GPTBot、Google-Extended、Applebot-Extended、CCBot、ClaudeBot、anthropic-ai、Claude-Web、cohere-ai、Bytespider、Amazonbot、meta-externalagent、Diffbot、omgili、MistralAI-Training、Google-CloudVertexBot、KimiBot 设 `Disallow: /`。Sitemap 仍为 `https://jefferyho.com/sitemap.xml`。Cloudflare 托管 robots 前置需在本文件上线后再关闭。
