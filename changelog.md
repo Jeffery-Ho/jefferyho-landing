@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 · 给子页 BreadcrumbList 补 @id 与 name，并提升为 @graph 节点
+
+- Google Search Console 将项目、写作、地图等子页的面包屑富结果标成「未命名的项」，因为 BreadcrumbList 嵌在页面节点的 `breadcrumb` 属性里，且自身没有 `name` / `@id`。ListItem 文案本来就有（如「首页 / 项目」），不是缺 crumb 文本。
+- 构建时把每条 BreadcrumbList 提升为 `@graph` 独立节点：`@id` 为页面 URL + `#breadcrumb`（如 `https://jefferyho.com/projects/#breadcrumb`、`https://jefferyho.com/en/projects/#breadcrumb`），`name` 复用最后一节 crumb 的现有名称；页面节点改为 `"breadcrumb": { "@id": "..." }`。ListItem 的 `name` 与 `item` URL 未改。
+- 中英首页仍不输出 BreadcrumbList。可见 UI、Title / Meta、人设、产品卡与 SoftwareApplication / Person Schema、robots.txt、llms.txt、sitemap URL 列表未改。
+
 ## 2026-12-02 · 恢复 Polaris / Recap 站内标签页入口，卡片上保留官网外链
 
 - 首页（中英）、项目索引（中英）、侧栏置顶磁贴与打字区产品图标再次指向 `/projects/polaris/`、`/projects/recap/`，由 `site.js` 以站内标签打开现有 noindex iframe 嵌入页；不再给这些入口加 `target="_blank"` / `data-no-tab`。

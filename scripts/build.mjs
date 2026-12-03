@@ -468,8 +468,11 @@ function productNode(v, lang) {
 }
 const jsonLdGraph = (...nodes) => ({ "@context": "https://schema.org", "@graph": nodes.flat().filter(Boolean) });
 function breadcrumbList(items) {
+  const last = items[items.length - 1];
   return {
     "@type": "BreadcrumbList",
+    "@id": `${last.url}#breadcrumb`,
+    name: last.name,
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -763,6 +766,10 @@ function indexDoc({ lang, rel, heading, iconKey, description, panel, listItems }
   const pageAbs = SITE + pageUrl;
   const otherHref = `${t.other.href}${rel}`;
   const title = `${heading} · Jeffery Ho`;
+  const breadcrumb = breadcrumbList([
+    { name: t.home, url: SITE + t.path },
+    { name: heading, url: pageAbs },
+  ]);
   const collection = {
     "@type": "CollectionPage",
     "@id": `${pageAbs}#webpage`,
@@ -771,12 +778,9 @@ function indexDoc({ lang, rel, heading, iconKey, description, panel, listItems }
     url: pageAbs,
     inLanguage: t.lang,
     author: personRef(),
-    breadcrumb: breadcrumbList([
-      { name: t.home, url: SITE + t.path },
-      { name: heading, url: pageAbs },
-    ]),
+    breadcrumb: { "@id": breadcrumb["@id"] },
   };
-  const nodes = [collection];
+  const nodes = [collection, breadcrumb];
   if (listItems?.length) {
     const list = itemListNode(`${pageAbs}#list`, heading, listItems);
     collection.mainEntity = { "@id": list["@id"] };
@@ -1160,6 +1164,7 @@ function articlePage(p) {
   else if (p.section === "photography") crumbItems.push({ name: t.sections.photography, url: `${SITE}${BASE}photography/` });
   if (p.parent) crumbItems.push({ name: bySlug[p.parent].zh, url: SITE + urlOf(bySlug[p.parent]) });
   crumbItems.push({ name: p.zh, url });
+  const breadcrumb = breadcrumbList(crumbItems);
   const jsonld = jsonLdGraph({
     "@type": pageType,
     "@id": `${url}#content`,
@@ -1172,8 +1177,8 @@ function articlePage(p) {
     datePublished: published,
     dateModified: modified,
     ...credit,
-    breadcrumb: breadcrumbList(crumbItems),
-  });
+    breadcrumb: { "@id": breadcrumb["@id"] },
+  }, breadcrumb);
   const extra = `
   <meta property="article:published_time" content="${published}">
   <meta property="article:modified_time" content="${modified}">
@@ -1240,6 +1245,11 @@ ${intro(" data-embed-fallback hidden")}`
         </div>`
     : intro();
   const title = `${v.zh} · Jeffery Ho`;
+  const breadcrumb = breadcrumbList([
+    { name: t.home, url: SITE + BASE },
+    { name: t.sections.projects, url: `${SITE}${BASE}projects/` },
+    { name: v.zh, url },
+  ]);
   const jsonld = jsonLdGraph(
     {
       "@type": "WebPage",
@@ -1249,12 +1259,9 @@ ${intro(" data-embed-fallback hidden")}`
       description: v.summary.zh,
       inLanguage: "zh-CN",
       mainEntity: productRef(v),
-      breadcrumb: breadcrumbList([
-        { name: t.home, url: SITE + BASE },
-        { name: t.sections.projects, url: `${SITE}${BASE}projects/` },
-        { name: v.zh, url },
-      ]),
+      breadcrumb: { "@id": breadcrumb["@id"] },
     },
+    breadcrumb,
     productNode(v, "zh")
   );
   return `<!doctype html>
