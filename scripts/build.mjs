@@ -239,12 +239,12 @@ const i18n = {
     path: BASE,
     locale: "zh_CN",
     altLocale: "en_US",
-    title: "Jeffery Ho · 产品设计师与独立开发者",
+    title: "Jeffery Ho · 产品设计师与独立产品人",
     description:
       "Jeffery Ho，现居深圳，是 UBTECH（优必选）的高级产品设计师，专注于智能硬件软件体验与 AI 产品创作。独立项目包括 Polaris 和 Recap，同时分享产品设计、人生经历与摄影作品。",
     og: "og.png",
-    ogAlt: "Jeffery Ho · 产品设计师与独立开发者 · 深圳",
-    role: "产品设计师与独立开发者 · 深圳",
+    ogAlt: "Jeffery Ho · 产品设计师与独立产品人 · 深圳",
+    role: "产品设计师与独立产品人 · 深圳",
     sections: { thoughts: "写作", public: "公开分享", projects: "项目", photography: "摄影", about: "关于", tools: "工具", map: "地图" },
     groups: { indie: "独立项目", work: "工作项目", writing: "写作" },
     curated: {
@@ -271,7 +271,7 @@ const i18n = {
     },
     slogan: "Product Designer & Indie Developer",
     bio: [
-      "Hi！我叫 Jeffery，是在深圳的产品设计师和独立开发者，做 SwiftUI 应用与 Chrome 扩展。白天做智能硬件的软件体验，业余独立开发 Polaris: AI Chat Navigator 和 Recap。平时喜欢电影、阅读和咖啡。",
+      "Hi！我叫 Jeffery，是在深圳的产品设计师和独立产品人，做 App 和插件。白天做智能硬件的软件体验，业余独立开发 Polaris: AI Chat Navigator 和 Recap。平时喜欢电影、阅读和咖啡。",
       "2017 年大学毕业后，我的职业路径从平面设计一路转向了产品与交互体验，曾主导过智能猫砂机、喂食器、扫地机器人及割草机等硬件的软件端产品设计。",
       "我平时喜欢创造和整理，现在的理想是结合 AI Coding，做出真正好用、且让用户愿意为之付费的产品或服务。很感激活在这个最好的创作时代，每个人都能将自己的创意付诸实践。如果你也曾遇到过特别喜欢的工具，或许也可以试着亲手把它变成自己作品的一部分。",
     ],
@@ -293,7 +293,7 @@ const i18n = {
     other: { href: `${BASE}en/`, label: "EN", lang: "en", aria: "Switch to English" },
     theme: { system: "主题：跟随系统", light: "主题：浅色", dark: "主题：深色" },
     avatarAlt: "Jeffery 的插画头像",
-    jobTitle: "产品设计师与独立开发者",
+    jobTitle: "产品设计师与独立产品人",
     city: "深圳",
     date: (d) => d.replaceAll("-", "."),
     shortDate: (d) => d.slice(5).replace("-", "."),
