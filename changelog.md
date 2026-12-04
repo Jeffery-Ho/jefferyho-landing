@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-12-04 · 中文人设改为独立产品人；中英产品类型改为 iOS App 和 Chrome Extension
+## 2026-12-04 · 中文人设改为独立产品人；中英产品类型改为 iOS App 和谷歌扩展插件 / iOS apps and Chrome extensions
 
-- 中文首页首段身份与产品类型由「产品设计师和独立开发者，做 SwiftUI 应用与 Chrome 扩展」改为「产品设计师和独立产品人，做 iOS App 和 Chrome Extension」。其余段落、业余独立开发 Polaris: AI Chat Navigator 和 Recap 未改。
+- 中文首页首段身份与产品类型由「产品设计师和独立开发者，做 SwiftUI 应用与 Chrome 扩展」改为「产品设计师和独立产品人，做 iOS App 和谷歌扩展插件」。其余段落、业余独立开发 Polaris: AI Chat Navigator 和 Recap 未改。
 - 中文短身份标题改为 `Jeffery Ho · 产品设计师与独立产品人`，覆盖中文首页 `title` / `og:title` / `twitter:title` / ProfilePage JSON-LD `name` / `data-title`，以及中文页 `og:image:alt` / `twitter:image:alt`（后缀 · 深圳保留）。
 - 英文只改产品类型从句：`I make SwiftUI apps and Chrome extensions —` → `I make iOS apps and Chrome extensions —`。身份用语不变：`Product Designer & Indie Developer`（含中英首页 slogan）、英文 title / og / twitter / image alt / ProfilePage name / data-title、`a product designer and indie developer in Shenzhen`。官方 meta description、Person JSON-LD `description` / `jobTitle`（Senior Product Designer）/ `knowsAbout`、llms.txt、产品卡、写作正文与标题、「独立项目」标签、robots 政策未改。
 

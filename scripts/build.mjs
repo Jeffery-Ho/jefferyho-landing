@@ -271,7 +271,7 @@ const i18n = {
     },
     slogan: "Product Designer & Indie Developer",
     bio: [
-      "Hi！我叫 Jeffery，是在深圳的产品设计师和独立产品人，做 iOS App 和 Chrome Extension。白天做智能硬件的软件体验，业余独立开发 Polaris: AI Chat Navigator 和 Recap。平时喜欢电影、阅读和咖啡。",
+      "Hi！我叫 Jeffery，是在深圳的产品设计师和独立产品人，做 iOS App 和谷歌扩展插件。白天做智能硬件的软件体验，业余独立开发 Polaris: AI Chat Navigator 和 Recap。平时喜欢电影、阅读和咖啡。",
       "2017 年大学毕业后，我的职业路径从平面设计一路转向了产品与交互体验，曾主导过智能猫砂机、喂食器、扫地机器人及割草机等硬件的软件端产品设计。",
       "我平时喜欢创造和整理，现在的理想是结合 AI Coding，做出真正好用、且让用户愿意为之付费的产品或服务。很感激活在这个最好的创作时代，每个人都能将自己的创意付诸实践。如果你也曾遇到过特别喜欢的工具，或许也可以试着亲手把它变成自己作品的一部分。",
     ],
