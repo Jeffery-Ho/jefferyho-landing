@@ -43,8 +43,8 @@ func avatarPlate(in rect: CGRect, radius: CGFloat, crop: CGRect? = nil) {
 
 struct OG { let file: String; let role: String; let tagline: String; let lang: String }
 let ogs = [
-    OG(file: "og.png", role: "高级产品设计师 · 深圳", tagline: "关于生活、科技与阅读", lang: "中文 / EN"),
-    OG(file: "og-en.png", role: "Senior Product Designer · Shenzhen", tagline: "On life, technology and reading", lang: "EN / 中文"),
+    OG(file: "og.png", role: "产品设计师与独立开发者 · 深圳", tagline: "智能硬件软件体验 · Polaris & Recap 开发者", lang: "中文 / EN"),
+    OG(file: "og-en.png", role: "Product Designer & Indie Maker · Shenzhen", tagline: "Smart hardware UX · Creator of Polaris & Recap", lang: "EN / 中文"),
 ]
 
 for og in ogs {
@@ -57,7 +57,7 @@ for og in ogs {
         text("jefferyho.com", font(26, .medium), muted, at: CGPoint(x: 80, y: 508))
         avatarPlate(in: CGRect(x: 820, y: 210, width: 300, height: 300), radius: 150)
         text("Jeffery Ho", font(128, .semibold), fg, at: CGPoint(x: 72, y: 250), kern: -4)
-        text(og.role, font(40, .regular), fg, at: CGPoint(x: 80, y: 190))
+        text(og.role, font(34, .regular), fg, at: CGPoint(x: 80, y: 190))
         line.setFill(); CGRect(x: 80, y: 130, width: 1040, height: 2).fill()
         text(og.tagline, font(28, .regular), muted, at: CGPoint(x: 80, y: 72))
         let l = NSAttributedString(string: og.lang, attributes: [.font: font(24, .medium), .foregroundColor: muted])

@@ -1,8 +1,8 @@
 # Jeffery Ho
 
-> Jeffery Ho, Senior Product Designer at UBTECH and AI Product Builder. Based in Shenzhen, focused on smart hardware UX. Creator of Polaris and Recap.
+> Jeffery Ho, Product Designer & Indie Maker based in Shenzhen. Crafting smart hardware software experiences at UBTECH by day, and building iOS apps and Chrome extensions by night — creator of Polaris: AI Chat Navigator and Recap.
 
-Jeffery Ho，现居深圳，是 UBTECH（优必选）的高级产品设计师，专注于智能硬件软件体验与 AI 产品创作。独立项目包括 Polaris 和 Recap，同时分享产品设计、人生经历与摄影作品。
+Jeffery Ho，深圳产品设计师与独立开发者。白天在 UBTECH（优必选）负责智能硬件的软件体验，业余独立开发 iOS App 与 Chrome 插件，代表作品包括 Polaris: AI Chat Navigator 和 Recap。
 
 ## Polaris: AI Chat Navigator
 
