@@ -268,6 +268,389 @@
     initToc(panel);
     initToolCards(panel);
     initMap(panel);
+    initSpotify(panel);
+  }
+
+  // ---------- persistent Spotify preview player ----------
+  var spotifyAudio = new Audio();
+  spotifyAudio.preload = "none";
+  var spotifyCurrent = null; // { id, name, artists, cover, previewUrl, url }
+  var spotifyListeners = [];
+
+  function notifySpotify() {
+    var playing = !!spotifyCurrent && !spotifyAudio.paused && !spotifyAudio.ended;
+    var sidePlayer = $("[data-side-player]");
+    if (sidePlayer) {
+      if (spotifyCurrent) {
+        sidePlayer.setAttribute("data-has-track", "1");
+        sidePlayer.setAttribute("data-playing", playing ? "1" : "0");
+        var img = $("[data-player-cover]", sidePlayer);
+        if (img && img.tagName === "IMG" && spotifyCurrent.cover && img.getAttribute("src") !== spotifyCurrent.cover) {
+          img.src = spotifyCurrent.cover;
+          img.alt = spotifyCurrent.name;
+        }
+        var titleEl = $("[data-player-title]", sidePlayer);
+        if (titleEl) titleEl.textContent = spotifyCurrent.name;
+        var metaEl = $("[data-player-meta]", sidePlayer);
+        if (metaEl) metaEl.textContent = spotifyCurrent.artists || "";
+      } else {
+        sidePlayer.removeAttribute("data-has-track");
+        sidePlayer.removeAttribute("data-playing");
+      }
+    }
+    for (var i = 0; i < spotifyListeners.length; i++) spotifyListeners[i](spotifyCurrent, playing);
+  }
+
+  function updateSpotifyProgress() {
+    var bar = $("[data-player-progress]");
+    if (!bar) return;
+    var dur = spotifyAudio.duration;
+    var ratio = dur && isFinite(dur) && dur > 0 ? Math.min(1, Math.max(0, spotifyAudio.currentTime / dur)) : 0;
+    bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+  }
+
+  function playSpotifyTrack(track) {
+    if (!track || !track.previewUrl) {
+      if (track && track.url) window.open(track.url, "_blank", "noopener");
+      return;
+    }
+    if (spotifyCurrent && spotifyCurrent.id === track.id && spotifyAudio.src) {
+      if (spotifyAudio.paused || spotifyAudio.ended) {
+        if (spotifyAudio.ended) spotifyAudio.currentTime = 0;
+        spotifyAudio.play().catch(function () {});
+      } else {
+        spotifyAudio.pause();
+      }
+      notifySpotify();
+      return;
+    }
+    spotifyCurrent = track;
+    spotifyAudio.src = track.previewUrl;
+    spotifyAudio.currentTime = 0;
+    updateSpotifyProgress();
+    spotifyAudio.play().catch(function () {});
+    notifySpotify();
+  }
+
+  spotifyAudio.addEventListener("play", notifySpotify);
+  spotifyAudio.addEventListener("pause", notifySpotify);
+  spotifyAudio.addEventListener("ended", function () {
+    updateSpotifyProgress();
+    notifySpotify();
+  });
+  spotifyAudio.addEventListener("timeupdate", updateSpotifyProgress);
+
+  var sidePlayerToggle = $("[data-player-toggle]");
+  if (sidePlayerToggle) {
+    sidePlayerToggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (spotifyCurrent && spotifyAudio.src) {
+        playSpotifyTrack(spotifyCurrent);
+      } else {
+        var link = $(".side-spotify-link");
+        if (link) link.click();
+      }
+    });
+  }
+
+  function initSpotify(panel) {
+    var app = $("[data-spotify-app]", panel);
+    if (!app) return;
+    var dataEl = $("[data-spotify-data]", app);
+    if (!dataEl) return;
+    var parsed;
+    try {
+      parsed = JSON.parse(dataEl.textContent || "{}");
+    } catch (e) {
+      return;
+    }
+    var artists = Array.isArray(parsed.artists) ? parsed.artists : [];
+    var albums = Array.isArray(parsed.albums) ? parsed.albums : [];
+    var txt = parsed.i18n || {};
+    var artistById = {};
+    for (var a = 0; a < artists.length; a++) artistById[artists[a].id] = artists[a];
+    var albumById = {};
+    var albumByName = {};
+    for (var b = 0; b < albums.length; b++) {
+      albumById[albums[b].id] = albums[b];
+      var key = String(albums[b].name || "").trim().toLowerCase();
+      if (key && !albumByName[key]) albumByName[key] = albums[b];
+    }
+
+    var viewBtns = $$("[data-spotify-view]", app);
+    var artistsSec = $('[data-spotify-section="artists"]', app);
+    var albumsSec = $('[data-spotify-section="albums"]', app);
+    var artistCards = $$("[data-artist-id]", app);
+    var albumCards = $$("[data-album-id]", app);
+    var drawer = $("[data-spotify-drawer]", app);
+    var scrim = $("[data-spotify-scrim]", app);
+    var drawerKind = $("[data-drawer-kind]", app);
+    var drawerBody = $("[data-drawer-body]", app);
+    var closeBtn = $("[data-spotify-close]", app);
+
+    var selected = null; // { kind: "artist" | "album", id: string }
+    var currentDrawerTracks = {};
+
+    function fmtDuration(ms) {
+      var total = Math.max(0, Math.floor((ms || 0) / 1000));
+      var m = Math.floor(total / 60);
+      var s = total % 60;
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    function escHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
+    function syncTrackRows() {
+      if (!drawerBody) return;
+      var playing = !!spotifyCurrent && !spotifyAudio.paused && !spotifyAudio.ended;
+      $$("[data-play-track]", drawerBody).forEach(function (btn) {
+        var tid = btn.getAttribute("data-play-track");
+        var isCurrent = !!spotifyCurrent && spotifyCurrent.id === tid;
+        btn.classList.toggle("is-current", isCurrent);
+        btn.classList.toggle("is-playing", isCurrent && playing);
+        btn.setAttribute("aria-pressed", isCurrent && playing ? "true" : "false");
+      });
+    }
+    spotifyListeners.push(syncTrackRows);
+
+    function renderTrackList(tracks, fallbackArtist, fallbackCover) {
+      currentDrawerTracks = {};
+      return (tracks || [])
+        .map(function (tr, idx) {
+          var tid = tr.id || "t-" + idx;
+          var item = {
+            id: tid,
+            name: tr.name,
+            artists: tr.artists || fallbackArtist || "",
+            cover: tr.cover || fallbackCover || "",
+            previewUrl: tr.previewUrl || "",
+            url: tr.url || "",
+          };
+          currentDrawerTracks[tid] = item;
+          var sub = tr.album || item.artists;
+          return (
+            '<li class="spotify-dtrack-item">' +
+            '<button type="button" class="spotify-dtrack-row" data-play-track="' + escHtml(tid) + '" aria-pressed="false">' +
+            '<span class="spotify-dtrack-num"><span class="spotify-dtrack-idx">' + (idx + 1) + '</span><span class="spotify-dtrack-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
+            '<span class="spotify-dtrack-main"><span class="spotify-dtrack-name">' + escHtml(tr.name) + "</span>" +
+            (sub ? '<span class="spotify-dtrack-sub">' + escHtml(sub) + "</span>" : "") +
+            "</span>" +
+            '<span class="spotify-dtrack-dur">' + fmtDuration(tr.durationMs) + "</span>" +
+            "</button>" +
+            "</li>"
+          );
+        })
+        .join("");
+    }
+
+    function bindTrackButtons() {
+      if (!drawerBody) return;
+      $$("[data-play-track]", drawerBody).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var tr = currentDrawerTracks[btn.getAttribute("data-play-track")];
+          if (tr) playSpotifyTrack(tr);
+        });
+      });
+      syncTrackRows();
+    }
+
+    function syncPressed() {
+      for (var i = 0; i < artistCards.length; i++) {
+        var on = !!selected && selected.kind === "artist" && artistCards[i].getAttribute("data-artist-id") === selected.id;
+        artistCards[i].setAttribute("aria-pressed", on ? "true" : "false");
+        artistCards[i].classList.toggle("is-active", on);
+      }
+      for (var j = 0; j < albumCards.length; j++) {
+        var onA = !!selected && selected.kind === "album" && albumCards[j].getAttribute("data-album-id") === selected.id;
+        albumCards[j].setAttribute("aria-pressed", onA ? "true" : "false");
+        albumCards[j].classList.toggle("is-active", onA);
+      }
+    }
+
+    function showDrawer() {
+      if (drawer) {
+        drawer.hidden = false;
+        drawer.setAttribute("aria-hidden", "false");
+      }
+      if (scrim) scrim.hidden = false;
+      requestAnimationFrame(function () {
+        if (drawer) drawer.classList.add("is-open");
+        if (scrim) scrim.classList.add("is-open");
+      });
+      app.classList.add("has-drawer");
+    }
+
+    function closeDrawer() {
+      selected = null;
+      syncPressed();
+      if (drawer) {
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+      }
+      if (scrim) scrim.classList.remove("is-open");
+      app.classList.remove("has-drawer");
+    }
+
+    function openArtist(id) {
+      if (selected && selected.kind === "artist" && selected.id === id) {
+        closeDrawer();
+        return;
+      }
+      var ar = artistById[id];
+      if (!ar || !drawer || !drawerBody) return;
+      selected = { kind: "artist", id: id };
+      syncPressed();
+      if (drawerKind) drawerKind.textContent = txt.artistRole || "Artist";
+
+      var avatarHtml = ar.cover
+        ? '<img class="spotify-drawer-avatar" src="' + escHtml(ar.cover) + '" width="80" height="80" alt="' + escHtml(ar.name) + '">'
+        : '<span class="spotify-drawer-avatar spotify-cover-fallback" aria-hidden="true"></span>';
+      var genresHtml = ar.genres && ar.genres.length
+        ? '<p class="spotify-drawer-sub">' + escHtml(ar.genres.join(" · ")) + "</p>"
+        : "";
+
+      var tracksHtml = "";
+      if (ar.myTracks && ar.myTracks.length) {
+        tracksHtml =
+          '<section class="spotify-drawer-sec">' +
+          '<h3 class="spotify-drawer-sec-title">' + escHtml(txt.artistTracksHead || "My top tracks") + "</h3>" +
+          '<ol class="spotify-dtracks">' + renderTrackList(ar.myTracks, ar.name, ar.cover) + "</ol>" +
+          "</section>";
+      }
+
+      var albumsHtml = "";
+      if (ar.albums && ar.albums.length) {
+        var aRows = ar.albums
+          .map(function (al) {
+            var typeLabel = al.albumType === "single" ? (txt.singleLabel || "Single") : (txt.albumLabel || "Album");
+            var metaBits = [];
+            if (al.year) metaBits.push(al.year);
+            metaBits.push(typeLabel);
+            if (al.totalTracks) metaBits.push(String(al.totalTracks) + (txt.tracksSuffix || " tracks"));
+            var thumb = al.cover
+              ? '<img class="spotify-dalbum-cover" src="' + escHtml(al.cover) + '" width="44" height="44" alt="' + escHtml(al.name) + '" loading="lazy">'
+              : '<span class="spotify-dalbum-cover spotify-cover-fallback" aria-hidden="true"></span>';
+            var localAl = albumById[al.id] || albumByName[String(al.name || "").trim().toLowerCase()];
+            if (localAl) {
+              return (
+                '<li><button type="button" class="spotify-dalbum-row" data-jump-album="' + escHtml(localAl.id) + '">' +
+                thumb +
+                '<span class="spotify-dalbum-info"><span class="spotify-dalbum-name">' + escHtml(al.name) + '</span><span class="spotify-dalbum-meta">' + escHtml(metaBits.join(" · ")) + "</span></span>" +
+                "</button></li>"
+              );
+            }
+            return (
+              '<li><a class="spotify-dalbum-row" href="' + escHtml(al.url) + '" target="_blank" rel="noopener">' +
+              thumb +
+              '<span class="spotify-dalbum-info"><span class="spotify-dalbum-name">' + escHtml(al.name) + '</span><span class="spotify-dalbum-meta">' + escHtml(metaBits.join(" · ")) + "</span></span>" +
+              "</a></li>"
+            );
+          })
+          .join("");
+        albumsHtml =
+          '<section class="spotify-drawer-sec">' +
+          '<h3 class="spotify-drawer-sec-title">' + escHtml(txt.artistAlbumsHead || "Albums") + "</h3>" +
+          '<ul class="spotify-dalbums">' + aRows + "</ul>" +
+          "</section>";
+      }
+
+      drawerBody.innerHTML =
+        '<div class="spotify-drawer-hero">' +
+        avatarHtml +
+        '<div class="spotify-drawer-hero-text">' +
+        '<h2 class="spotify-drawer-title">' + escHtml(ar.name) + "</h2>" +
+        genresHtml +
+        '<a class="spotify-open-btn spotify-drawer-cta" href="' + escHtml(ar.url) + '" target="_blank" rel="noopener"><span>' + escHtml(txt.openInSpotify || "Open in Spotify") + "</span></a>" +
+        "</div>" +
+        "</div>" +
+        tracksHtml +
+        albumsHtml;
+
+      bindTrackButtons();
+      $$("[data-jump-album]", drawerBody).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openAlbum(btn.getAttribute("data-jump-album"));
+        });
+      });
+
+      showDrawer();
+      drawerBody.scrollTop = 0;
+    }
+
+    function openAlbum(id) {
+      if (selected && selected.kind === "album" && selected.id === id) {
+        closeDrawer();
+        return;
+      }
+      var al = albumById[id];
+      if (!al || !drawer || !drawerBody) return;
+      selected = { kind: "album", id: id };
+      syncPressed();
+      if (drawerKind) drawerKind.textContent = txt.albumLabel || "Album";
+
+      var coverHtml = al.cover
+        ? '<img class="spotify-drawer-cover" src="' + escHtml(al.cover) + '" width="88" height="88" alt="' + escHtml(al.name) + '">'
+        : '<span class="spotify-drawer-cover spotify-cover-fallback" aria-hidden="true"></span>';
+      var metaBits = [];
+      if (al.artists) metaBits.push(al.artists);
+      if (al.year) metaBits.push(al.year);
+      if (al.totalTracks) metaBits.push(String(al.totalTracks) + (txt.tracksSuffix || " tracks"));
+
+      drawerBody.innerHTML =
+        '<div class="spotify-drawer-hero">' +
+        coverHtml +
+        '<div class="spotify-drawer-hero-text">' +
+        '<h2 class="spotify-drawer-title">' + escHtml(al.name) + "</h2>" +
+        '<p class="spotify-drawer-sub">' + escHtml(metaBits.join(" · ")) + "</p>" +
+        '<a class="spotify-open-btn spotify-drawer-cta" href="' + escHtml(al.url) + '" target="_blank" rel="noopener"><span>' + escHtml(txt.openInSpotify || "Open in Spotify") + "</span></a>" +
+        "</div>" +
+        "</div>" +
+        '<section class="spotify-drawer-sec">' +
+        '<h3 class="spotify-drawer-sec-title">' + escHtml(txt.albumTracksHead || "Top tracks") + "</h3>" +
+        '<ol class="spotify-dtracks">' + renderTrackList(al.tracks, al.artists, al.cover) + "</ol>" +
+        "</section>";
+
+      bindTrackButtons();
+      showDrawer();
+      drawerBody.scrollTop = 0;
+    }
+
+    viewBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var view = btn.getAttribute("data-spotify-view") || "artists";
+        for (var i = 0; i < viewBtns.length; i++) {
+          viewBtns[i].setAttribute("aria-pressed", viewBtns[i] === btn ? "true" : "false");
+        }
+        if (artistsSec) artistsSec.hidden = view !== "artists";
+        if (albumsSec) albumsSec.hidden = view !== "albums";
+        if (selected) closeDrawer();
+      });
+    });
+
+    artistCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        openArtist(card.getAttribute("data-artist-id"));
+      });
+    });
+
+    albumCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        openAlbum(card.getAttribute("data-album-id"));
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    if (scrim) scrim.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && selected && !panel.hidden) {
+        closeDrawer();
+      }
+    });
   }
 
   function initToolCards(panel) {
@@ -675,6 +1058,7 @@
     if (/\/photography\/$/.test(url)) return tplSvg("photography");
     if (/\/tools\/$/.test(url)) return tplSvg("tools");
     if (/\/map\/$/.test(url)) return tplSvg("map");
+    if (/\/music\/$/.test(url)) return tplSvg("music");
     return "";
   };
   var cleanTitle = function (s) { return (s || "").replace(/ · Jeffery Ho$/, ""); };
@@ -700,7 +1084,7 @@
     var otherBase = langSwitch.getAttribute("data-other-base") || "/";
     if (active === HOME) {
       langSwitch.href = otherBase;
-    } else if (active.indexOf(HOME) === 0 && /^((projects|writing|photography|tools|map)\/)$/.test(active.slice(HOME.length))) {
+    } else if (active.indexOf(HOME) === 0 && /^((projects|writing|photography|tools|map|music)\/)$/.test(active.slice(HOME.length))) {
       langSwitch.href = otherBase + active.slice(HOME.length);
     } else {
       langSwitch.href = otherBase;

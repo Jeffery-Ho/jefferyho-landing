@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-05 · 侧栏新增 Spotify 卡片与 `/music/`（Jeffery's POP）音乐页
+
+- 新增 `scripts/spotify-sync.mjs`（`npm run sync:spotify`），通过本地 Spotify OAuth 凭据同步近期常听歌手（12 位，含各自专辑列表与我常听的曲目）及常听专辑（18 张，支持排除指定歌手与专辑）至 `content/spotify.json`，并缓存封面/头像至 `public/media/spotify/`。
+- 在全站侧栏底部新增 Spotify 风格深色卡片（`.side-spotify`），默认展示「Spotify / Jeffery's POP」、热门专辑封面与绿色播放/均衡器状态，支持 `⌘K` 搜索，点击以站内标签页打开 `/music/`（英文 `/en/music/`）。
+- 新增 `/music/` 与 `/en/music/` 页面（中英文统一标题 `Jeffery's POP`），遵循站点二级索引页居中页头、`.tool-filter` 切换胶囊与 `@container` 卡片网格规范，保留「常听歌手」（默认）与「常听专辑」两个视图；点击歌手或专辑在内页右侧滑出详情侧边栏，查看歌手 Profile、我常听的曲目与专辑列表；点击任意曲目可直接在站内播放音频试听，左下角侧栏卡片实时切换为当前播放歌曲（含专辑封面、歌名、歌手、播放/暂停切换与底部进度条），跨站内标签页切换不中断播放；同步更新 `sitemap.xml` 与 `llms.txt`。
+- 验证方式：完成 `npm run sync:spotify`、`npm run build`、`impeccable detect` 检查，并通过本地 `wrangler dev` 浏览器实测侧栏卡片、歌手/专辑视图切换、排除列表、内页右侧详情侧边栏与点击曲目站内播放联动。
+
+## 2026-12-04 · 友情链接新增 Jaason Xiong
+
+- 在 `content/pages.mjs` 的 `friends` 列表中新增 `Jaason Xiong`（`https://jaasonxiong.work/`），并保存站点头像至 `public/icons/friends/jaasonxiong.png`（`64×64` PNG）。
+- 重新运行 `npm run build`，同步更新中英文首页（`public/index.html`、`public/en/index.html`）友情链接区块。
+
 ## 2026-12-04 · 中文人设改为独立产品人；中英产品类型改为 iOS App 和 Chrome 插件 / iOS apps and Chrome extensions
 
 - 中文首页首段身份与产品类型由「产品设计师和独立开发者，做 SwiftUI 应用与 Chrome 扩展」改为「产品设计师和独立产品人，做 iOS App 和 Chrome 插件」。其余段落、业余独立开发 Polaris: AI Chat Navigator 和 Recap 未改。

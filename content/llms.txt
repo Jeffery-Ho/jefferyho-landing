@@ -48,5 +48,7 @@ Recap makes photo organizing easy: auto-organize your library, get weekly photo 
 - https://jefferyho.com/en/tools/
 - https://jefferyho.com/map/
 - https://jefferyho.com/en/map/
+- https://jefferyho.com/music/
+- https://jefferyho.com/en/music/
 
 Sitemap: https://jefferyho.com/sitemap.xml

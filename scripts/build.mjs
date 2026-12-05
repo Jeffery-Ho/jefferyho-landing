@@ -233,6 +233,31 @@ const TOOLS_SEARCH_TERMS = [
 ].join(" ");
 const MAP_SEARCH_TERMS = ["地图", "map", "footprints", "足迹", ...footprints.flatMap((f) => [f.zh, f.en.toLowerCase()])].join(" ");
 
+const SPOTIFY_FILE = join(ROOT, "content", "spotify.json");
+const spotifyData = existsSync(SPOTIFY_FILE)
+  ? JSON.parse(readFileSync(SPOTIFY_FILE, "utf8"))
+  : { syncedAt: null, profile: null, topArtists: [], topAlbums: [] };
+const spotifyArtists = Array.isArray(spotifyData.topArtists) ? spotifyData.topArtists : [];
+const spotifyAlbums = Array.isArray(spotifyData.topAlbums) ? spotifyData.topAlbums : [];
+const SPOTIFY_SEARCH_TERMS = [
+  "spotify",
+  "pop",
+  "jeffery's pop",
+  "音乐",
+  "常听",
+  "歌手",
+  "专辑",
+  "music",
+  "artists",
+  "albums",
+  ...spotifyArtists.map((a) => a.name.toLowerCase()),
+  ...spotifyAlbums.map((al) => `${al.name} ${al.artists}`.toLowerCase()),
+].join(" ");
+
+const SPOTIFY_MARK_SVG = `<svg class="icon spotify-mark" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 1.5C6.201 1.5 1.5 6.201 1.5 12S6.201 22.5 12 22.5 22.5 17.799 22.5 12 17.799 1.5 12 1.5Zm4.815 15.148a.75.75 0 0 1-1.032.248c-2.826-1.727-6.384-2.118-10.575-1.16a.75.75 0 1 1-.334-1.462c4.585-1.048 8.52-.597 11.693 1.342a.75.75 0 0 1 .248 1.032Zm1.285-2.86a.937.937 0 0 1-1.288.309c-3.235-1.988-8.168-2.564-11.995-1.402a.938.938 0 0 1-.545-1.795c4.372-1.327 9.805-.685 13.52 1.599a.937.937 0 0 1 .308 1.289Zm.11-2.978C14.332 8.506 7.936 8.294 4.234 9.418a1.125 1.125 0 1 1-.654-2.153c4.25-1.29 11.314-1.04 15.776 1.608a1.125 1.125 0 0 1-1.146 1.937Z"/></svg>`;
+const PLAY_ICON_SVG = `<svg class="spotify-play-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4.2 2.7a.8.8 0 0 1 1.21-.68l8.1 4.9a.8.8 0 0 1 0 1.36l-8.1 4.9a.8.8 0 0 1-1.21-.68V2.7Z"/></svg>`;
+const PAUSE_ICON_SVG = `<svg class="spotify-pause-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg>`;
+
 const i18n = {
   zh: {
     lang: "zh-CN",
@@ -245,7 +270,7 @@ const i18n = {
     og: "og.png",
     ogAlt: "Jeffery Ho · 产品设计师与独立产品人 · 深圳",
     role: "产品设计师与独立产品人 · 深圳",
-    sections: { thoughts: "写作", public: "公开分享", projects: "项目", photography: "摄影", about: "关于", tools: "工具", map: "地图" },
+    sections: { thoughts: "写作", public: "公开分享", projects: "项目", photography: "摄影", about: "关于", tools: "工具", map: "地图", music: "Jeffery's POP" },
     groups: { indie: "独立项目", work: "工作项目", writing: "写作" },
     curated: {
       projects: "精选项目",
@@ -260,7 +285,28 @@ const i18n = {
       photographyLead: "日常随手拍、产品静物与城市空间记录。",
       toolsLead: "日常高频使用的设计、开发、灵感整理与效率工具。",
       mapLead: (n) => `常住深圳，记录走过的 ${n} 座城市与地区。点击下方城市可在地图定位查看。`,
+      musicLead: (artists, albums) => `Jeffery's POP — 近期在 Spotify 常听的 ${artists} 位歌手与 ${albums} 张专辑，支持站内查看专辑列表与曲目试听。`,
       seriesOverview: "专题概览",
+    },
+    spotifyUi: {
+      cardTitle: "Spotify",
+      cardMeta: () => "Jeffery's POP",
+      tabArtists: "常听歌手",
+      tabAlbums: "常听专辑",
+      artistRole: "歌手",
+      albumLabel: "专辑",
+      singleLabel: "单曲",
+      openProfile: "Spotify 主页",
+      openInSpotify: "在 Spotify 打开",
+      tracksCount: (n) => `${n} 首`,
+      topTracksBadge: (n) => `常听 ${n} 首`,
+      closeDetail: "关闭",
+      artistTracksHead: "我常听的曲目",
+      artistAlbumsHead: "专辑列表",
+      albumTracksHead: "常听曲目",
+      colIndex: "#",
+      colTrack: "曲目",
+      colDuration: "时长",
     },
     mapUi: {
       baseGroup: "常住",
@@ -309,7 +355,7 @@ const i18n = {
     og: "og-en.png",
     ogAlt: "Jeffery Ho · Product Designer & Indie Developer · Shenzhen",
     role: "Product Designer & Indie Developer · Shenzhen",
-    sections: { thoughts: "Writing", public: "In public", projects: "Projects", photography: "Photography", about: "About", tools: "Tools", map: "Map" },
+    sections: { thoughts: "Writing", public: "In public", projects: "Projects", photography: "Photography", about: "About", tools: "Tools", map: "Map", music: "Jeffery's POP" },
     groups: { indie: "Independent projects", work: "Client work", writing: "Writing" },
     curated: {
       projects: "Selected work",
@@ -324,7 +370,28 @@ const i18n = {
       photographyLead: "Everyday frames, product still life, and architectural spaces.",
       toolsLead: "The design, development, visual reference, and workflow tools I reach for every day.",
       mapLead: (n) => `Based in Shenzhen — ${n} cities and regions visited along the way. Select any city below to focus on the map.`,
+      musicLead: (artists, albums) => `Jeffery's POP — my ${artists} most-listened artists and ${albums} top albums on Spotify, with in-page discographies and track previews.`,
       seriesOverview: "Series overview",
+    },
+    spotifyUi: {
+      cardTitle: "Spotify",
+      cardMeta: () => "Jeffery's POP",
+      tabArtists: "Top Artists",
+      tabAlbums: "Top Albums",
+      artistRole: "Artist",
+      albumLabel: "Album",
+      singleLabel: "Single",
+      openProfile: "Spotify Profile",
+      openInSpotify: "Open in Spotify",
+      tracksCount: (n) => `${n} tracks`,
+      topTracksBadge: (n) => `${n} top tracks`,
+      closeDetail: "Close",
+      artistTracksHead: "My top tracks",
+      artistAlbumsHead: "Discography",
+      albumTracksHead: "Top tracks",
+      colIndex: "#",
+      colTrack: "Title",
+      colDuration: "Time",
     },
     mapUi: {
       baseGroup: "Base",
@@ -367,6 +434,7 @@ const i18n = {
 // ---------- shared chrome ----------
 
 const renderIcon = (key) => {
+  if (key === "music") return SPOTIFY_MARK_SVG;
   const [icon, className] = ICON_SPECS[key];
   return toSvg(icon, { size: 16, className });
 };
@@ -581,6 +649,31 @@ function sectionOfUrl(url) {
   return null;
 }
 
+function sideSpotifyCard(t, lang, active) {
+  if (!spotifyArtists.length && !spotifyAlbums.length) return "";
+  const href = `${t.path}music/`;
+  const featured = spotifyAlbums.find((a) => a.cover) || spotifyArtists.find((a) => a.cover);
+  const coverSrc = featured?.cover ? imgUrl(featured.cover) : "";
+  const coverHtml = coverSrc
+    ? `<img class="side-spotify-cover" data-player-cover src="${coverSrc}" width="38" height="38" alt="${esc(featured.name)}" decoding="async">`
+    : `<span class="side-spotify-cover side-spotify-cover-fallback" data-player-cover aria-hidden="true">${SPOTIFY_MARK_SVG}</span>`;
+  const cur = active === href ? ' aria-current="page"' : "";
+  const toggleLabel = lang === "en" ? "Play or pause" : "播放或暂停";
+  return `    <div class="side-spotify-wrap">
+      <div class="side-spotify" data-side-player>
+        <a class="side-item side-spotify-link" href="${href}" data-tab-title="${esc(t.sections.music)}" data-search="${esc(SPOTIFY_SEARCH_TERMS)}"${cur}>
+          ${coverHtml}
+          <span class="side-spotify-body">
+            <span class="side-spotify-title">${SPOTIFY_MARK_SVG}<span class="side-label" data-player-title>${esc(t.spotifyUi.cardTitle)}</span></span>
+            <span class="side-spotify-meta" data-player-meta>${esc(t.spotifyUi.cardMeta(spotifyArtists.length, spotifyAlbums.length))}</span>
+          </span>
+        </a>
+        <button type="button" class="side-spotify-badge" data-player-toggle aria-label="${esc(toggleLabel)}" title="${esc(toggleLabel)}">${PLAY_ICON_SVG}${PAUSE_ICON_SVG}<span class="side-spotify-eq"><i></i><i></i><i></i></span></button>
+        <span class="side-spotify-progress" data-player-progress aria-hidden="true"></span>
+      </div>
+    </div>`;
+}
+
 function sidebar(t, lang, active) {
   const inSection = sectionOfUrl(active);
   const navEntries = [
@@ -612,6 +705,7 @@ ${searchablePages.map((p) => sideLink(p, lang, active)).join("\n")}
       </div>
       <p class="side-empty" data-search-empty hidden>${esc(t.noResults)}</p>
     </nav>
+${sideSpotifyCard(t, lang, active)}
     <div class="side-foot">
 ${follow.map((f) => `      <a class="side-pill" href="${esc(f.url)}" title="${esc(f[lang])}"${f.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${favicon(f.icon, f[lang])}<span>${esc(f[lang])}</span></a>`).join("\n")}
     </div>
@@ -659,6 +753,7 @@ ${panel}
 <template data-tpl="photography">${I.photo}</template>
 <template data-tpl="tools">${I.tools}</template>
 <template data-tpl="map">${I.map}</template>
+<template data-tpl="music">${SPOTIFY_MARK_SVG}</template>
 <template data-tpl="close">${I.x}</template>
 <script src="${ICONS_URL}" defer></script>
 <script src="${JS_URL}" defer></script>
@@ -1009,6 +1104,154 @@ ${groupHtml}
   return indexDoc({ lang, rel: "map/", heading, iconKey: "map", description, panel });
 }
 
+function musicPage(lang) {
+  const t = i18n[lang];
+  const ui = t.spotifyUi;
+  const heading = t.sections.music;
+  const description = t.curated.musicLead(spotifyArtists.length, spotifyAlbums.length);
+  const tabs = [
+    ["artists", ui.tabArtists, spotifyArtists.length],
+    ["albums", ui.tabAlbums, spotifyAlbums.length],
+  ];
+  const artistsPayload = spotifyArtists.map((a) => ({
+    id: a.id,
+    name: a.name,
+    genres: a.genres || [],
+    cover: a.cover ? imgUrl(a.cover) : "",
+    url: a.url,
+    myTracks: (a.myTracks || []).map((tr) => ({
+      id: tr.id || "",
+      name: tr.name,
+      artists: tr.artists || a.name,
+      album: tr.album || "",
+      cover: tr.cover ? imgUrl(tr.cover) : a.cover ? imgUrl(a.cover) : "",
+      durationMs: tr.durationMs || 0,
+      url: tr.url || "",
+      previewUrl: tr.previewUrl || "",
+    })),
+    albums: (a.albums || []).map((al) => ({
+      id: al.id,
+      name: al.name,
+      year: al.year,
+      albumType: al.albumType || "album",
+      totalTracks: al.totalTracks || 0,
+      cover: al.cover ? imgUrl(al.cover) : "",
+      url: al.url,
+    })),
+  }));
+  const albumsPayload = spotifyAlbums.map((al) => ({
+    id: al.id,
+    name: al.name,
+    artists: al.artists,
+    year: al.year,
+    totalTracks: al.totalTracks || al.tracks.length,
+    cover: al.cover ? imgUrl(al.cover) : "",
+    url: al.url,
+    tracks: (al.tracks || []).map((tr) => ({
+      id: tr.id || "",
+      name: tr.name,
+      artists: tr.artists || al.artists,
+      cover: al.cover ? imgUrl(al.cover) : "",
+      durationMs: tr.durationMs || 0,
+      url: tr.url || "",
+      previewUrl: tr.previewUrl || "",
+    })),
+  }));
+
+  const artistCardsHtml = artistsPayload
+    .map((a) => {
+      const avatarHtml = a.cover
+        ? `<img src="${a.cover}" width="300" height="300" alt="${esc(a.name)}" loading="lazy" decoding="async">`
+        : `<span class="spotify-cover-fallback" aria-hidden="true">${SPOTIFY_MARK_SVG}</span>`;
+      const sub = a.genres.length ? a.genres.join(" · ") : ui.artistRole;
+      return `              <button type="button" class="spotify-card spotify-artist-card" data-artist-id="${esc(a.id)}" aria-pressed="false">
+                <span class="spotify-cover spotify-avatar">
+                  ${avatarHtml}
+                </span>
+                <span class="spotify-card-info">
+                  <span class="spotify-card-title">${esc(a.name)}</span>
+                  <span class="spotify-card-meta">${esc(sub)}</span>
+                </span>
+              </button>`;
+    })
+    .join("\n");
+
+  const albumCardsHtml = albumsPayload
+    .map((al) => {
+      const coverHtml = al.cover
+        ? `<img src="${al.cover}" width="300" height="300" alt="${esc(coverAltOf(al.name, lang))}" loading="lazy" decoding="async">`
+        : `<span class="spotify-cover-fallback" aria-hidden="true">${SPOTIFY_MARK_SVG}</span>`;
+      const meta = [al.artists, al.year].filter(Boolean).join(" · ");
+      const badge = al.tracks.length > 1 ? `<span class="spotify-card-badge">${esc(ui.topTracksBadge(al.tracks.length))}</span>` : "";
+      return `              <button type="button" class="spotify-card" data-album-id="${esc(al.id)}" aria-pressed="false">
+                <span class="spotify-cover">
+                  ${coverHtml}
+                </span>
+                <span class="spotify-card-info">
+                  <span class="spotify-card-title">${esc(al.name)}</span>
+                  <span class="spotify-card-meta">${esc(meta)}</span>
+                  ${badge}
+                </span>
+              </button>`;
+    })
+    .join("\n");
+
+  const profileLink = spotifyData.profile?.url
+    ? `\n            <a class="tool-filter spotify-profile-pill" href="${esc(spotifyData.profile.url)}" target="_blank" rel="noopener">${SPOTIFY_MARK_SVG}<span>${esc(ui.openProfile)}</span>${I.ext}</a>`
+    : "";
+
+  const panel = `        <section class="home index-page index-spotify" data-spotify-app data-lang="${lang}">
+          <header class="index-head">
+            <h1>${esc(heading)}</h1>
+          </header>
+          <div class="tools-filters spotify-filters" role="group" aria-label="${lang === "en" ? "Switch Spotify view" : "切换音乐视图"}">
+${tabs
+  .map(
+    ([key, label, count]) =>
+      `            <button type="button" class="tool-filter" data-spotify-view="${key}" aria-pressed="${key === "artists" ? "true" : "false"}"><span>${esc(label)}</span><span class="tool-filter-count">${count}</span></button>`
+  )
+  .join("\n")}${profileLink}
+          </div>
+          <section class="spotify-sec" data-spotify-section="artists" aria-label="${esc(ui.tabArtists)}">
+            <div class="spotify-grid spotify-artist-grid">
+${artistCardsHtml}
+            </div>
+          </section>
+          <section class="spotify-sec" data-spotify-section="albums" aria-label="${esc(ui.tabAlbums)}" hidden>
+            <div class="spotify-grid">
+${albumCardsHtml}
+            </div>
+          </section>
+          <div class="spotify-drawer-scrim" data-spotify-scrim hidden></div>
+          <aside class="spotify-drawer" data-spotify-drawer hidden aria-label="${esc(heading)}">
+            <div class="spotify-drawer-bar">
+              <span class="spotify-drawer-kind" data-drawer-kind></span>
+              <button type="button" class="tool spotify-drawer-close" data-spotify-close aria-label="${esc(ui.closeDetail)}" title="${esc(ui.closeDetail)}">${I.x}</button>
+            </div>
+            <div class="spotify-drawer-scroll" data-drawer-body></div>
+          </aside>
+          <script type="application/json" data-spotify-data>${JSON.stringify({
+            artists: artistsPayload,
+            albums: albumsPayload,
+            i18n: {
+              artistRole: ui.artistRole,
+              albumLabel: ui.albumLabel,
+              singleLabel: ui.singleLabel,
+              openInSpotify: ui.openInSpotify,
+              artistTracksHead: ui.artistTracksHead,
+              artistAlbumsHead: ui.artistAlbumsHead,
+              albumTracksHead: ui.albumTracksHead,
+              tracksSuffix: lang === "en" ? " tracks" : " 首",
+            },
+          }).replace(/</g, "\\u003c")}</script>
+        </section>`;
+  const listItems = [
+    ...artistsPayload.map((a) => ({ name: a.name, url: a.url })),
+    ...albumsPayload.map((al) => ({ name: al.name, url: al.url })),
+  ];
+  return indexDoc({ lang, rel: "music/", heading, iconKey: "music", description, panel, listItems });
+}
+
 function homePage(lang) {
   const t = i18n[lang];
   const pageAbs = SITE + t.path;
@@ -1274,7 +1517,7 @@ ${shell({ t, lang: "zh", url: urlOf(v), tab: { url: urlOf(v), title: v.zh, icon:
 
 // ---------- write ----------
 
-for (const dir of ["en", "projects", "writing", "photography", "tools", "map", "about"]) {
+for (const dir of ["en", "projects", "writing", "photography", "tools", "map", "playlists", "music", "about"]) {
   rmSync(join(OUT, dir), { recursive: true, force: true });
 }
 
@@ -1296,9 +1539,11 @@ write("tools", toolsPage("zh"));
 write("en/tools", toolsPage("en"));
 write("map", mapPage("zh"));
 write("en/map", mapPage("en"));
+write("music", musicPage("zh"));
+write("en/music", musicPage("en"));
 for (const p of rendered) write(pagePath(p), articlePage(p));
 for (const v of ventures) write(pagePath(v), venturePage(v));
-console.log(`wrote 2 home pages + 10 index pages + ${rendered.length} article pages + ${ventures.length} product pages`);
+console.log(`wrote 2 home pages + 12 index pages + ${rendered.length} article pages + ${ventures.length} product pages`);
 
 const today = new Date().toISOString().slice(0, 10);
 const pairEntries = (suffix = "") =>
@@ -1318,6 +1563,7 @@ const indexEntries = [
   ...pairEntries("photography/"),
   ...pairEntries("tools/"),
   ...pairEntries("map/"),
+  ...pairEntries("music/"),
 ];
 const articleEntries = rendered.map((p) => `  <url>\n    <loc>${SITE}${urlOf(p)}</loc>\n    <lastmod>${shDate(data[p.id].edited)}</lastmod>\n  </url>`);
 writeFileSync(

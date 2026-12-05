@@ -1,0 +1,2069 @@
+{
+  "syncedAt": "2026-12-05T03:40:29.819Z",
+  "timeRange": "medium_term",
+  "profile": {
+    "id": "31d5kv2qcyvwo6ted5oume5s6x4q",
+    "name": "JefferyHo",
+    "url": "https://open.spotify.com/user/31d5kv2qcyvwo6ted5oume5s6x4q"
+  },
+  "topArtists": [
+    {
+      "id": "50QaWH5OLY3Pkt1XNCGk6L",
+      "name": "Penthouse",
+      "genres": [],
+      "cover": "media/spotify/artist-50QaWH5OLY3Pkt1XNCGk6L.jpg",
+      "url": "https://open.spotify.com/artist/50QaWH5OLY3Pkt1XNCGk6L",
+      "albums": [
+        {
+          "id": "2wIsOG8kY9KpE5jv8NLvDJ",
+          "name": "Neon Garden",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-2wIsOG8kY9KpE5jv8NLvDJ.jpg",
+          "url": "https://open.spotify.com/album/2wIsOG8kY9KpE5jv8NLvDJ"
+        },
+        {
+          "id": "3VJOqQ5dsuWXKx9YOWfYNq",
+          "name": "Laundry",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-3VJOqQ5dsuWXKx9YOWfYNq.jpg",
+          "url": "https://open.spotify.com/album/3VJOqQ5dsuWXKx9YOWfYNq"
+        },
+        {
+          "id": "3ClQYZUc2caqnGJWSDdn4l",
+          "name": "Balcony",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-3ClQYZUc2caqnGJWSDdn4l.jpg",
+          "url": "https://open.spotify.com/album/3ClQYZUc2caqnGJWSDdn4l"
+        },
+        {
+          "id": "4U0erEmc7kNf9ELG1pmE0g",
+          "name": "To Myself",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 2,
+          "cover": "media/spotify/album-4U0erEmc7kNf9ELG1pmE0g.jpg",
+          "url": "https://open.spotify.com/album/4U0erEmc7kNf9ELG1pmE0g"
+        },
+        {
+          "id": "380wRzS01Bm8UW5e77yRvi",
+          "name": "Play the Fool",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-380wRzS01Bm8UW5e77yRvi.jpg",
+          "url": "https://open.spotify.com/album/380wRzS01Bm8UW5e77yRvi"
+        },
+        {
+          "id": "5pE3JSHuaNRIYCwS1kmWJY",
+          "name": "One Two Three",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-5pE3JSHuaNRIYCwS1kmWJY.jpg",
+          "url": "https://open.spotify.com/album/5pE3JSHuaNRIYCwS1kmWJY"
+        },
+        {
+          "id": "0MAn83CLRZiQw6ckGEQLlB",
+          "name": "Burn Blue",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-0MAn83CLRZiQw6ckGEQLlB.jpg",
+          "url": "https://open.spotify.com/album/0MAn83CLRZiQw6ckGEQLlB"
+        },
+        {
+          "id": "25PPG7bbYOLb47OsJc6mfa",
+          "name": "Another love",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-25PPG7bbYOLb47OsJc6mfa.jpg",
+          "url": "https://open.spotify.com/album/25PPG7bbYOLb47OsJc6mfa"
+        },
+        {
+          "id": "1EOHONbGxrD6rWLlT8gtAL",
+          "name": "Minute by Minute",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-1EOHONbGxrD6rWLlT8gtAL.jpg",
+          "url": "https://open.spotify.com/album/1EOHONbGxrD6rWLlT8gtAL"
+        },
+        {
+          "id": "08PXW0KjcLUccvIsZBvomW",
+          "name": "Planetary",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-08PXW0KjcLUccvIsZBvomW.jpg",
+          "url": "https://open.spotify.com/album/08PXW0KjcLUccvIsZBvomW"
+        }
+      ],
+      "myTracks": [
+        {
+          "id": "6MNYsQE4FjDbKWoLcc8xk0",
+          "name": "アイデンティファイ",
+          "artists": "Penthouse",
+          "album": "Laundry",
+          "cover": "media/spotify/album-5d5rFGyfo5zqc0GVfpvAqV.jpg",
+          "durationMs": 217573,
+          "url": "https://open.spotify.com/track/6MNYsQE4FjDbKWoLcc8xk0",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/46/22/f14622a6-e351-2f3b-e871-837bfe1db4e3/mzaf_13736971187601847660.plus.aac.p.m4a"
+        },
+        {
+          "id": "2rl6rmyVqCnPDJcWJvmJtC",
+          "name": "ぼくらが旅に出る理由",
+          "artists": "Penthouse",
+          "album": "ぼくらが旅に出る理由",
+          "cover": "media/spotify/album-1dUNZj0LeUM18cQLITyCpD.jpg",
+          "durationMs": 185496,
+          "url": "https://open.spotify.com/track/2rl6rmyVqCnPDJcWJvmJtC",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/35/5a/58355a6d-c3e5-003c-ab5e-e7af38b02120/mzaf_5484160571467131003.plus.aac.p.m4a"
+        },
+        {
+          "id": "5QeaGgNyDNYqu5IneqXWf4",
+          "name": "シルエット",
+          "artists": "Penthouse",
+          "album": "Neon Garden",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 281733,
+          "url": "https://open.spotify.com/track/5QeaGgNyDNYqu5IneqXWf4",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/9c/34/089c34b7-3269-6590-3d1f-9f6d0dde4d0f/mzaf_17376645775204774826.plus.aac.p.m4a"
+        },
+        {
+          "id": "2i7u1F2j7jDlGvov730SBv",
+          "name": "一二三",
+          "artists": "Penthouse",
+          "album": "Neon Garden",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 217053,
+          "url": "https://open.spotify.com/track/2i7u1F2j7jDlGvov730SBv",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/67/80/a36780a0-6732-fe37-4ea4-8c44f61f2392/mzaf_8765701883972771482.plus.aac.p.m4a"
+        },
+        {
+          "id": "3IMGMnBdA86dWOm4ZK1kT4",
+          "name": "一難",
+          "artists": "Penthouse",
+          "album": "Laundry",
+          "cover": "media/spotify/album-5d5rFGyfo5zqc0GVfpvAqV.jpg",
+          "durationMs": 213453,
+          "url": "https://open.spotify.com/track/3IMGMnBdA86dWOm4ZK1kT4",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/92/76/f892764d-7986-d11c-a9be-2489b89ccb30/mzaf_3796903407532386541.plus.aac.p.m4a"
+        },
+        {
+          "id": "3EK67i3BqnhS5JjE6cegOm",
+          "name": "Planetary",
+          "artists": "Penthouse",
+          "album": "Neon Garden",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 178560,
+          "url": "https://open.spotify.com/track/3EK67i3BqnhS5JjE6cegOm",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/d9/de/8dd9de35-0b63-aefd-ece6-aa73eac23f5e/mzaf_6017064671714872666.plus.aac.p.m4a"
+        },
+        {
+          "id": "35t7IT2UAvnLnDI8WuDc0j",
+          "name": "青く在れ",
+          "artists": "Penthouse",
+          "album": "Neon Garden",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 180986,
+          "url": "https://open.spotify.com/track/35t7IT2UAvnLnDI8WuDc0j",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/97/72/73977233-d129-09d2-6e44-0e2b58575396/mzaf_11649713291924520755.plus.aac.p.m4a"
+        },
+        {
+          "id": "3AyOEVgHitV9OR1VLI1ejI",
+          "name": "隣の恋は青",
+          "artists": "Penthouse",
+          "album": "Neon Garden",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 192160,
+          "url": "https://open.spotify.com/track/3AyOEVgHitV9OR1VLI1ejI",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7b/19/83/7b198392-701b-762f-a664-e9c642117e96/mzaf_170815584919307875.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "64tJ2EAv1R6UaZqc4iOCyj",
+      "name": "YOASOBI",
+      "genres": [],
+      "cover": "media/spotify/artist-64tJ2EAv1R6UaZqc4iOCyj.jpg",
+      "url": "https://open.spotify.com/artist/64tJ2EAv1R6UaZqc4iOCyj",
+      "albums": [
+        {
+          "id": "3JIymeKAqCtQidOcorfNpA",
+          "name": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 27,
+          "cover": "media/spotify/album-3JIymeKAqCtQidOcorfNpA.jpg",
+          "url": "https://open.spotify.com/album/3JIymeKAqCtQidOcorfNpA"
+        },
+        {
+          "id": "6wBkzKouHawAr9e7lLxZLA",
+          "name": "THE BOOK for,",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-6wBkzKouHawAr9e7lLxZLA.jpg",
+          "url": "https://open.spotify.com/album/6wBkzKouHawAr9e7lLxZLA"
+        },
+        {
+          "id": "2uJ9eFPa3ehM06NSh5IcFm",
+          "name": "E-SIDE 4",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 9,
+          "cover": "media/spotify/album-2uJ9eFPa3ehM06NSh5IcFm.jpg",
+          "url": "https://open.spotify.com/album/2uJ9eFPa3ehM06NSh5IcFm"
+        },
+        {
+          "id": "2HBkR5qNDKoo1EDrCaSy0U",
+          "name": "E-SIDE 3",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 8,
+          "cover": "media/spotify/album-2HBkR5qNDKoo1EDrCaSy0U.jpg",
+          "url": "https://open.spotify.com/album/2HBkR5qNDKoo1EDrCaSy0U"
+        },
+        {
+          "id": "68w73FF3dYC6C3RWdcV0Yl",
+          "name": "THE BOOK 3",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-68w73FF3dYC6C3RWdcV0Yl.jpg",
+          "url": "https://open.spotify.com/album/68w73FF3dYC6C3RWdcV0Yl"
+        },
+        {
+          "id": "0ojhCKa6vLf8p81CNJ7ctO",
+          "name": "E-SIDE 2",
+          "year": "2022",
+          "albumType": "album",
+          "totalTracks": 8,
+          "cover": "media/spotify/album-0ojhCKa6vLf8p81CNJ7ctO.jpg",
+          "url": "https://open.spotify.com/album/0ojhCKa6vLf8p81CNJ7ctO"
+        },
+        {
+          "id": "5uStDUB4nlmItpz2AYlFtd",
+          "name": "THE BOOK 2",
+          "year": "2021",
+          "albumType": "album",
+          "totalTracks": 8,
+          "cover": "media/spotify/album-5uStDUB4nlmItpz2AYlFtd.jpg",
+          "url": "https://open.spotify.com/album/5uStDUB4nlmItpz2AYlFtd"
+        },
+        {
+          "id": "2Il38p3xyKeLHM5tHa4b6R",
+          "name": "E-SIDE",
+          "year": "2021",
+          "albumType": "album",
+          "totalTracks": 8,
+          "cover": "media/spotify/album-2Il38p3xyKeLHM5tHa4b6R.jpg",
+          "url": "https://open.spotify.com/album/2Il38p3xyKeLHM5tHa4b6R"
+        },
+        {
+          "id": "1xhO0GSoezdPJcSuNe1ySv",
+          "name": "THE BOOK",
+          "year": "2021",
+          "albumType": "album",
+          "totalTracks": 9,
+          "cover": "media/spotify/album-1xhO0GSoezdPJcSuNe1ySv.jpg",
+          "url": "https://open.spotify.com/album/1xhO0GSoezdPJcSuNe1ySv"
+        },
+        {
+          "id": "67kLj3jphSXfZpTkPL5UsN",
+          "name": "KILLA",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-67kLj3jphSXfZpTkPL5UsN.jpg",
+          "url": "https://open.spotify.com/album/67kLj3jphSXfZpTkPL5UsN"
+        }
+      ],
+      "myTracks": [
+        {
+          "id": "62QKQ1q60ia1JdRq3z5QLe",
+          "name": "KILLA",
+          "artists": "YOASOBI",
+          "album": "KILLA",
+          "cover": "media/spotify/album-67kLj3jphSXfZpTkPL5UsN.jpg",
+          "durationMs": 184584,
+          "url": "https://open.spotify.com/track/62QKQ1q60ia1JdRq3z5QLe",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/72/28/5d7228bb-5d28-e123-d409-44864a1df82e/mzaf_2951321653395234896.plus.aac.p.m4a"
+        },
+        {
+          "id": "0j9tLIeFaBJWbR84WADyb6",
+          "name": "Band Session - YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”",
+          "artists": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "cover": "media/spotify/album-3JIymeKAqCtQidOcorfNpA.jpg",
+          "durationMs": 222898,
+          "url": "https://open.spotify.com/track/0j9tLIeFaBJWbR84WADyb6",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/23/ef/6323ef1f-42b9-ac90-2461-80f1df68c290/mzaf_1161535756935639519.plus.aac.p.m4a"
+        },
+        {
+          "id": "2fNTcl1QFyapxtwcfvpnxr",
+          "name": "UNDEAD - YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”",
+          "artists": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "cover": "media/spotify/album-3JIymeKAqCtQidOcorfNpA.jpg",
+          "durationMs": 215092,
+          "url": "https://open.spotify.com/track/2fNTcl1QFyapxtwcfvpnxr",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/7f/b4/4f7fb47e-160e-4f91-0d06-904ace450371/mzaf_10554490510320553375.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "3jS58yKkLzOd8S8IHyCsEm",
+      "name": "Panther Chan",
+      "genres": [],
+      "cover": "media/spotify/artist-3jS58yKkLzOd8S8IHyCsEm.jpg",
+      "url": "https://open.spotify.com/artist/3jS58yKkLzOd8S8IHyCsEm",
+      "albums": [
+        {
+          "id": "4n1x4OW3uLC6vXWJUHW85j",
+          "name": "凝",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-4n1x4OW3uLC6vXWJUHW85j.jpg",
+          "url": "https://open.spotify.com/album/4n1x4OW3uLC6vXWJUHW85j"
+        },
+        {
+          "id": "3HpFSCzu4Vm7dHcaeGmDQs",
+          "name": "陳蕾演唱會2024《念》 (Live)",
+          "year": "2025",
+          "albumType": "album",
+          "totalTracks": 30,
+          "cover": "media/spotify/album-3HpFSCzu4Vm7dHcaeGmDQs.jpg",
+          "url": "https://open.spotify.com/album/3HpFSCzu4Vm7dHcaeGmDQs"
+        },
+        {
+          "id": "59TofyRHvflzaS9JW2pDjD",
+          "name": "念",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 11,
+          "cover": "media/spotify/album-59TofyRHvflzaS9JW2pDjD.jpg",
+          "url": "https://open.spotify.com/album/59TofyRHvflzaS9JW2pDjD"
+        },
+        {
+          "id": "4ikmdAhDo4AOmHmugvz1sT",
+          "name": "Honesty",
+          "year": "2021",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-4ikmdAhDo4AOmHmugvz1sT.jpg",
+          "url": "https://open.spotify.com/album/4ikmdAhDo4AOmHmugvz1sT"
+        },
+        {
+          "id": "6iH7zQevcroPl5YgElJDrJ",
+          "name": "翻風",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-6iH7zQevcroPl5YgElJDrJ.jpg",
+          "url": "https://open.spotify.com/album/6iH7zQevcroPl5YgElJDrJ"
+        },
+        {
+          "id": "20BQdIevfrdipZkT2imGNf",
+          "name": "不下床",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-20BQdIevfrdipZkT2imGNf.jpg",
+          "url": "https://open.spotify.com/album/20BQdIevfrdipZkT2imGNf"
+        },
+        {
+          "id": "0SqKvmiG150o3t2FbYtdUm",
+          "name": "人類愛情學",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-0SqKvmiG150o3t2FbYtdUm.jpg",
+          "url": "https://open.spotify.com/album/0SqKvmiG150o3t2FbYtdUm"
+        },
+        {
+          "id": "6MtQi70wf9dLEaQhzwcLFz",
+          "name": "普通人",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-6MtQi70wf9dLEaQhzwcLFz.jpg",
+          "url": "https://open.spotify.com/album/6MtQi70wf9dLEaQhzwcLFz"
+        },
+        {
+          "id": "2xPzzqKNfDsAYqNRmerxvJ",
+          "name": "拖延症",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-2xPzzqKNfDsAYqNRmerxvJ.jpg",
+          "url": "https://open.spotify.com/album/2xPzzqKNfDsAYqNRmerxvJ"
+        },
+        {
+          "id": "2agOpevQjCTIpDLHoxFOXl",
+          "name": "天損之人",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-2agOpevQjCTIpDLHoxFOXl.jpg",
+          "url": "https://open.spotify.com/album/2agOpevQjCTIpDLHoxFOXl"
+        }
+      ],
+      "myTracks": [
+        {
+          "id": "23AfzoHVldX6hr6Wyqs8xy",
+          "name": "翻風",
+          "artists": "Panther Chan",
+          "album": "翻風",
+          "cover": "media/spotify/album-6iH7zQevcroPl5YgElJDrJ.jpg",
+          "durationMs": 204608,
+          "url": "https://open.spotify.com/track/23AfzoHVldX6hr6Wyqs8xy",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/a9/f8/6ca9f8f8-1989-bf06-924b-4fe88e57ef91/mzaf_17022502485302299074.plus.aac.p.m4a"
+        },
+        {
+          "id": "2F7dbWo1kOf5Pm54EpkhEy",
+          "name": "人類愛情學",
+          "artists": "Panther Chan",
+          "album": "人類愛情學",
+          "cover": "media/spotify/album-0SqKvmiG150o3t2FbYtdUm.jpg",
+          "durationMs": 205666,
+          "url": "https://open.spotify.com/track/2F7dbWo1kOf5Pm54EpkhEy",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/33/3e/18333e6d-a37a-8f0c-d8aa-81bd52be5982/mzaf_4979151879942033563.plus.aac.p.m4a"
+        },
+        {
+          "id": "0hfotTGZEJizFWrLl0Yrwg",
+          "name": "0.1秒後的世界",
+          "artists": "Panther Chan",
+          "album": "凝",
+          "cover": "media/spotify/album-4n1x4OW3uLC6vXWJUHW85j.jpg",
+          "durationMs": 282000,
+          "url": "https://open.spotify.com/track/0hfotTGZEJizFWrLl0Yrwg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f8/2d/8d/f82d8d2a-c296-9d95-e6ac-db3336e386d8/mzaf_14335084849758272982.plus.aac.p.m4a"
+        },
+        {
+          "id": "6QimYINlFWvI4tWbSCN0Kg",
+          "name": "完整的我",
+          "artists": "Panther Chan",
+          "album": "凝",
+          "cover": "media/spotify/album-4n1x4OW3uLC6vXWJUHW85j.jpg",
+          "durationMs": 216000,
+          "url": "https://open.spotify.com/track/6QimYINlFWvI4tWbSCN0Kg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b2/8e/5d/b28e5d22-b2bd-85fe-c254-2ccbb7b92144/mzaf_12848016024958760109.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "5TSbFJ8iUw0NTXGU9cmasG",
+      "name": "First Love is Never Returned",
+      "genres": [],
+      "cover": "media/spotify/artist-5TSbFJ8iUw0NTXGU9cmasG.jpg",
+      "url": "https://open.spotify.com/artist/5TSbFJ8iUw0NTXGU9cmasG",
+      "albums": [
+        {
+          "id": "5edBDvzGuHBa6PtdhSclis",
+          "name": "W.O.R.K.S.",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-5edBDvzGuHBa6PtdhSclis.jpg",
+          "url": "https://open.spotify.com/album/5edBDvzGuHBa6PtdhSclis"
+        },
+        {
+          "id": "4s9LtekCnehmTAAGV2Y8Ts",
+          "name": "POP OUT! Ⅲ",
+          "year": "2025",
+          "albumType": "album",
+          "totalTracks": 7,
+          "cover": "media/spotify/album-4s9LtekCnehmTAAGV2Y8Ts.jpg",
+          "url": "https://open.spotify.com/album/4s9LtekCnehmTAAGV2Y8Ts"
+        },
+        {
+          "id": "1WSGYCNUQ6h1vMME5cAA2d",
+          "name": "POP OUT! Ⅱ",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 7,
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "url": "https://open.spotify.com/album/1WSGYCNUQ6h1vMME5cAA2d"
+        },
+        {
+          "id": "6PtnK8pgb02Y0TniYmnDta",
+          "name": "Passengers",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-6PtnK8pgb02Y0TniYmnDta.jpg",
+          "url": "https://open.spotify.com/album/6PtnK8pgb02Y0TniYmnDta"
+        },
+        {
+          "id": "4AmIYFw5LrSEvcVMh5GEYw",
+          "name": "Good Morning",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-4AmIYFw5LrSEvcVMh5GEYw.jpg",
+          "url": "https://open.spotify.com/album/4AmIYFw5LrSEvcVMh5GEYw"
+        },
+        {
+          "id": "0soH7jBx2roc5j7kvZdS4P",
+          "name": "最近変わりない？",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-0soH7jBx2roc5j7kvZdS4P.jpg",
+          "url": "https://open.spotify.com/album/0soH7jBx2roc5j7kvZdS4P"
+        },
+        {
+          "id": "2yvUedNwMr1aq1bFXvUXFA",
+          "name": "微炭酸",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-2yvUedNwMr1aq1bFXvUXFA.jpg",
+          "url": "https://open.spotify.com/album/2yvUedNwMr1aq1bFXvUXFA"
+        },
+        {
+          "id": "59CltZlhPEnyJDJzL9sUL2",
+          "name": "挿入歌",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-59CltZlhPEnyJDJzL9sUL2.jpg",
+          "url": "https://open.spotify.com/album/59CltZlhPEnyJDJzL9sUL2"
+        },
+        {
+          "id": "3SibfMHSlt6EwTCn2SdlAy",
+          "name": "それが恋だと言ってくれ！",
+          "year": "2024",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-3SibfMHSlt6EwTCn2SdlAy.jpg",
+          "url": "https://open.spotify.com/album/3SibfMHSlt6EwTCn2SdlAy"
+        },
+        {
+          "id": "6no86KhbbZAHu5EXUZ9n5Y",
+          "name": "夜的平成浪漫",
+          "year": "2024",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-6no86KhbbZAHu5EXUZ9n5Y.jpg",
+          "url": "https://open.spotify.com/album/6no86KhbbZAHu5EXUZ9n5Y"
+        }
+      ],
+      "myTracks": [
+        {
+          "id": "3xK3nC2M3FqxLBJ4MnXITr",
+          "name": "Baby,Don't Stop",
+          "artists": "First Love is Never Returned",
+          "album": "POP OUT!",
+          "cover": "media/spotify/album-1VfpN0zgdLujwepllGpJVo.jpg",
+          "durationMs": 189789,
+          "url": "https://open.spotify.com/track/3xK3nC2M3FqxLBJ4MnXITr",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/2c/b0/57/2cb0572b-46f3-68f7-a933-719880a7ddd0/mzaf_2924582598646792284.plus.aac.p.m4a"
+        },
+        {
+          "id": "2Cot5gZyzV5w5vSam42vwc",
+          "name": "ファンデーションの前に",
+          "artists": "First Love is Never Returned",
+          "album": "POP OUT! Ⅱ",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 169295,
+          "url": "https://open.spotify.com/track/2Cot5gZyzV5w5vSam42vwc",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/ea/cb/74/eacb741e-de0c-8f84-b5f5-62d69627f587/mzaf_9663974686821257950.plus.aac.p.m4a"
+        },
+        {
+          "id": "6ykodFke0uF1y6RLQt0zzr",
+          "name": "Mama's Pie",
+          "artists": "First Love is Never Returned",
+          "album": "Mama's Pie",
+          "cover": "media/spotify/album-0OKTVjdBXcxBkksj2tlztZ.jpg",
+          "durationMs": 225197,
+          "url": "https://open.spotify.com/track/6ykodFke0uF1y6RLQt0zzr",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/04/e3/f6/04e3f65c-6657-da66-036f-8f62cab9c386/mzaf_1280861052369098866.plus.aac.p.m4a"
+        },
+        {
+          "id": "1KrnQksTFW4A8t7c9kBEg0",
+          "name": "バックミラー",
+          "artists": "First Love is Never Returned",
+          "album": "POP OUT! Ⅱ",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 213429,
+          "url": "https://open.spotify.com/track/1KrnQksTFW4A8t7c9kBEg0",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/f7/d8/edf7d87a-c3b2-c4b8-b6da-4778f6195eaf/mzaf_17556352774036419755.plus.aac.p.m4a"
+        },
+        {
+          "id": "2iJ4eV4mpv7umwdGl1zX8y",
+          "name": "Unlucky!!",
+          "artists": "First Love is Never Returned",
+          "album": "POP OUT! Ⅱ",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 214965,
+          "url": "https://open.spotify.com/track/2iJ4eV4mpv7umwdGl1zX8y",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/b6/c8/47/b6c8471b-ed43-bbd1-3580-cd7a7d4e3c44/mzaf_9046087941743383723.plus.aac.p.m4a"
+        },
+        {
+          "id": "4vp5t5VMY0oG8IgVQoEjsg",
+          "name": "OKACHIMACHI FRIDAY NIGHT",
+          "artists": "First Love is Never Returned",
+          "album": "POP OUT! Ⅱ",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 197910,
+          "url": "https://open.spotify.com/track/4vp5t5VMY0oG8IgVQoEjsg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/4b/7b/3f4b7b92-31ed-4bb5-b85a-4d6aa8450386/mzaf_4066094524127238708.plus.aac.p.m4a"
+        },
+        {
+          "id": "5GmDbVsfLql2Ltu9Fa6Tkk",
+          "name": "People 365",
+          "artists": "First Love is Never Returned",
+          "album": "POP OUT! Ⅱ",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 276292,
+          "url": "https://open.spotify.com/track/5GmDbVsfLql2Ltu9Fa6Tkk",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/d3/23/6ed3235b-08e1-9b11-a18a-f4a1693dd656/mzaf_17186231014762585487.plus.aac.p.m4a"
+        },
+        {
+          "id": "0btSNF4g9CtAgcRtc2hqoG",
+          "name": "デッドライン",
+          "artists": "First Love is Never Returned",
+          "album": "POP OUT! Ⅱ",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 173165,
+          "url": "https://open.spotify.com/track/0btSNF4g9CtAgcRtc2hqoG",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/e3/70/e0e370a5-5fae-863b-2381-c92fa4372b31/mzaf_16384645431863101618.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "73vrL9RiKlSaQFo2izavC1",
+      "name": "Tokimeki Records",
+      "genres": [],
+      "cover": "media/spotify/artist-73vrL9RiKlSaQFo2izavC1.jpg",
+      "url": "https://open.spotify.com/artist/73vrL9RiKlSaQFo2izavC1",
+      "albums": [
+        {
+          "id": "3d9Mze2oIgKEKNxUXZW098",
+          "name": "黄昏なブルー -Twilight Blue-",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-3d9Mze2oIgKEKNxUXZW098.jpg",
+          "url": "https://open.spotify.com/album/3d9Mze2oIgKEKNxUXZW098"
+        },
+        {
+          "id": "3d8XNr7sFVLM3ydE8uyyaX",
+          "name": "Tokimeki Disco",
+          "year": "2025",
+          "albumType": "album",
+          "totalTracks": 8,
+          "cover": "media/spotify/album-3d8XNr7sFVLM3ydE8uyyaX.jpg",
+          "url": "https://open.spotify.com/album/3d8XNr7sFVLM3ydE8uyyaX"
+        },
+        {
+          "id": "4BhJ5O1UzO8n7P3uPMABUj",
+          "name": "Cocktail City",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-4BhJ5O1UzO8n7P3uPMABUj.jpg",
+          "url": "https://open.spotify.com/album/4BhJ5O1UzO8n7P3uPMABUj"
+        },
+        {
+          "id": "2zu4pvYDprErsrMOA0eP8U",
+          "name": "透明なガール (Remixes)",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 8,
+          "cover": "media/spotify/album-2zu4pvYDprErsrMOA0eP8U.jpg",
+          "url": "https://open.spotify.com/album/2zu4pvYDprErsrMOA0eP8U"
+        },
+        {
+          "id": "589Z90LQUZwd5vR79ZXECH",
+          "name": "小さな嘘 -Callin' me- (feat. ひかり) [DLJ Remix]",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 8,
+          "cover": "media/spotify/album-589Z90LQUZwd5vR79ZXECH.jpg",
+          "url": "https://open.spotify.com/album/589Z90LQUZwd5vR79ZXECH"
+        },
+        {
+          "id": "1U18QgOoGhPvc36GYpVTeF",
+          "name": "Love Like A Bomb (feat. ひかり) [Desired Remix]",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 7,
+          "cover": "media/spotify/album-1U18QgOoGhPvc36GYpVTeF.jpg",
+          "url": "https://open.spotify.com/album/1U18QgOoGhPvc36GYpVTeF"
+        },
+        {
+          "id": "6VilpssWREKpUthMlM8CxP",
+          "name": "透明なガール (Live at 東京キネマ倶楽部 2022)",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 8,
+          "cover": "media/spotify/album-6VilpssWREKpUthMlM8CxP.jpg",
+          "url": "https://open.spotify.com/album/6VilpssWREKpUthMlM8CxP"
+        },
+        {
+          "id": "41dcBEgqNyYH3ifvH2al28",
+          "name": "透明なガール -Dye me-",
+          "year": "2022",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-41dcBEgqNyYH3ifvH2al28.jpg",
+          "url": "https://open.spotify.com/album/41dcBEgqNyYH3ifvH2al28"
+        },
+        {
+          "id": "0qOjr2ynr5oVcJEmnCIJyE",
+          "name": "One More Kiss (feat. ひかり)",
+          "year": "2022",
+          "albumType": "album",
+          "totalTracks": 7,
+          "cover": "media/spotify/album-0qOjr2ynr5oVcJEmnCIJyE.jpg",
+          "url": "https://open.spotify.com/album/0qOjr2ynr5oVcJEmnCIJyE"
+        },
+        {
+          "id": "4uWH67zi0BPEz33P2y7nXk",
+          "name": "月はミラーボール -Under the Mirror Moon- (feat. 財津マイ) [Rasmus Faber Remix]",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 3,
+          "cover": "media/spotify/album-4uWH67zi0BPEz33P2y7nXk.jpg",
+          "url": "https://open.spotify.com/album/4uWH67zi0BPEz33P2y7nXk"
+        }
+      ],
+      "myTracks": []
+    },
+    {
+      "id": "5Vo1hnCRmCM6M4thZCInCj",
+      "name": "OFFICIAL HIGE DANDISM",
+      "genres": [],
+      "cover": "media/spotify/artist-5Vo1hnCRmCM6M4thZCInCj.jpg",
+      "url": "https://open.spotify.com/artist/5Vo1hnCRmCM6M4thZCInCj",
+      "albums": [
+        {
+          "id": "5zYL6JPCUQjOuO0M9nUB0r",
+          "name": "OFFICIAL HIGE DANDISM LIVE at STADIUM 2025",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 25,
+          "cover": "media/spotify/album-5zYL6JPCUQjOuO0M9nUB0r.jpg",
+          "url": "https://open.spotify.com/album/5zYL6JPCUQjOuO0M9nUB0r"
+        },
+        {
+          "id": "1iMBzn4vBsx9kd9mvARek0",
+          "name": "OFFICIAL HIGE DANDISM Arena Tour 2024 - Rejoice - (Live)",
+          "year": "2025",
+          "albumType": "album",
+          "totalTracks": 19,
+          "cover": "media/spotify/album-1iMBzn4vBsx9kd9mvARek0.jpg",
+          "url": "https://open.spotify.com/album/1iMBzn4vBsx9kd9mvARek0"
+        },
+        {
+          "id": "6cxKUPOYWCyAHuAPi2ug2x",
+          "name": "OFFICIAL HIGE DANDISM Arena Tour 2024 - Rejoice -",
+          "year": "2025",
+          "albumType": "album",
+          "totalTracks": 19,
+          "cover": "media/spotify/album-6cxKUPOYWCyAHuAPi2ug2x.jpg",
+          "url": "https://open.spotify.com/album/6cxKUPOYWCyAHuAPi2ug2x"
+        },
+        {
+          "id": "1MXDOIz48Pm0hESW66oAyA",
+          "name": "Rejoice",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 16,
+          "cover": "media/spotify/album-1MXDOIz48Pm0hESW66oAyA.jpg",
+          "url": "https://open.spotify.com/album/1MXDOIz48Pm0hESW66oAyA"
+        },
+        {
+          "id": "1ceSzYNgQgYAXhWdvGkkEy",
+          "name": "One-Man Tour 2021-2022 -Editorial- (@Saitama Super Arena)",
+          "year": "2022",
+          "albumType": "album",
+          "totalTracks": 22,
+          "cover": "media/spotify/album-1ceSzYNgQgYAXhWdvGkkEy.jpg",
+          "url": "https://open.spotify.com/album/1ceSzYNgQgYAXhWdvGkkEy"
+        },
+        {
+          "id": "6aNoUpDcoSJjFdDek1N8Ls",
+          "name": "Editorial (Instrumental)",
+          "year": "2022",
+          "albumType": "album",
+          "totalTracks": 14,
+          "cover": "media/spotify/album-6aNoUpDcoSJjFdDek1N8Ls.jpg",
+          "url": "https://open.spotify.com/album/6aNoUpDcoSJjFdDek1N8Ls"
+        },
+        {
+          "id": "62MLwTkt9WQ3ke3bvv3VVj",
+          "name": "Editorial",
+          "year": "2021",
+          "albumType": "album",
+          "totalTracks": 14,
+          "cover": "media/spotify/album-62MLwTkt9WQ3ke3bvv3VVj.jpg",
+          "url": "https://open.spotify.com/album/62MLwTkt9WQ3ke3bvv3VVj"
+        },
+        {
+          "id": "6d5yPkJL9BmQ7KXr0xbiGy",
+          "name": "Official HIGE DANdism Online Live 2020 - Arena Travelers -",
+          "year": "2021",
+          "albumType": "album",
+          "totalTracks": 19,
+          "cover": "media/spotify/album-6d5yPkJL9BmQ7KXr0xbiGy.jpg",
+          "url": "https://open.spotify.com/album/6d5yPkJL9BmQ7KXr0xbiGy"
+        },
+        {
+          "id": "6cKhEDMTUMBmKmonlxhSSc",
+          "name": "Traveler (Instrumentals)",
+          "year": "2020",
+          "albumType": "album",
+          "totalTracks": 14,
+          "cover": "media/spotify/album-6cKhEDMTUMBmKmonlxhSSc.jpg",
+          "url": "https://open.spotify.com/album/6cKhEDMTUMBmKmonlxhSSc"
+        },
+        {
+          "id": "4RPF3qN6ZDGvjrxuSAi2jb",
+          "name": "Official HIGE DANdism One-Man Tour 2019@Nippon Budokan",
+          "year": "2020",
+          "albumType": "album",
+          "totalTracks": 18,
+          "cover": "media/spotify/album-4RPF3qN6ZDGvjrxuSAi2jb.jpg",
+          "url": "https://open.spotify.com/album/4RPF3qN6ZDGvjrxuSAi2jb"
+        }
+      ],
+      "myTracks": [
+        {
+          "id": "4ozmMfDdkrtUZhDzka92Xm",
+          "name": "Sanitizer",
+          "artists": "OFFICIAL HIGE DANDISM",
+          "album": "Sanitizer",
+          "cover": "media/spotify/album-6osLopiqW4KzuZFTK3Qif7.jpg",
+          "durationMs": 304144,
+          "url": "https://open.spotify.com/track/4ozmMfDdkrtUZhDzka92Xm",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/6b/76/a96b764e-012f-d9c3-494b-2d029a19d5bc/mzaf_17362069668646280734.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "2IUl3m1H1EQ7QfNbNWvgru",
+      "name": "Vaundy",
+      "genres": [],
+      "cover": "media/spotify/artist-2IUl3m1H1EQ7QfNbNWvgru.jpg",
+      "url": "https://open.spotify.com/artist/2IUl3m1H1EQ7QfNbNWvgru",
+      "albums": [
+        {
+          "id": "6qTMLxA4SowXUvsck9RJi3",
+          "name": "Vaundy DOME TOUR 2026 \"SILENCE\" LIVE SELECTION from TOKYO DOME",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 13,
+          "cover": "media/spotify/album-6qTMLxA4SowXUvsck9RJi3.jpg",
+          "url": "https://open.spotify.com/album/6qTMLxA4SowXUvsck9RJi3"
+        },
+        {
+          "id": "4LWbfv8uvEF3oz7YBFxmzn",
+          "name": "replica",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 35,
+          "cover": "media/spotify/album-4LWbfv8uvEF3oz7YBFxmzn.jpg",
+          "url": "https://open.spotify.com/album/4LWbfv8uvEF3oz7YBFxmzn"
+        },
+        {
+          "id": "6492Fh2wgnINBq0srX9phJ",
+          "name": "strobo",
+          "year": "2020",
+          "albumType": "album",
+          "totalTracks": 11,
+          "cover": "media/spotify/album-6492Fh2wgnINBq0srX9phJ.jpg",
+          "url": "https://open.spotify.com/album/6492Fh2wgnINBq0srX9phJ"
+        },
+        {
+          "id": "1Mjrfn6qqRAAJM6OTjxnaz",
+          "name": "僕らの事にさせて (Prod. Vaundy)",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-1Mjrfn6qqRAAJM6OTjxnaz.jpg",
+          "url": "https://open.spotify.com/album/1Mjrfn6qqRAAJM6OTjxnaz"
+        },
+        {
+          "id": "44KgY0Lw4LwXwK0xpU7TZD",
+          "name": "Destiny Journeys",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-44KgY0Lw4LwXwK0xpU7TZD.jpg",
+          "url": "https://open.spotify.com/album/44KgY0Lw4LwXwK0xpU7TZD"
+        },
+        {
+          "id": "2et7q2u7h9RYelRR24tCPQ",
+          "name": "かげろう",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-2et7q2u7h9RYelRR24tCPQ.jpg",
+          "url": "https://open.spotify.com/album/2et7q2u7h9RYelRR24tCPQ"
+        },
+        {
+          "id": "4TP7lvpRDEPXlx2vTwuch4",
+          "name": "kimagure",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-4TP7lvpRDEPXlx2vTwuch4.jpg",
+          "url": "https://open.spotify.com/album/4TP7lvpRDEPXlx2vTwuch4"
+        },
+        {
+          "id": "1dBWNF06b7lnCF1M2SLTTZ",
+          "name": "イデアが溢れて眠れない",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-1dBWNF06b7lnCF1M2SLTTZ.jpg",
+          "url": "https://open.spotify.com/album/1dBWNF06b7lnCF1M2SLTTZ"
+        },
+        {
+          "id": "5YuOGMU5bHqfBPLbnDHhrH",
+          "name": "飛ぶ時 / 飛ぼうよ",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 2,
+          "cover": "media/spotify/album-5YuOGMU5bHqfBPLbnDHhrH.jpg",
+          "url": "https://open.spotify.com/album/5YuOGMU5bHqfBPLbnDHhrH"
+        }
+      ],
+      "myTracks": [
+        {
+          "id": "2NFgZXeRjcqV91SaBIZ3cI",
+          "name": "飛ぶ時",
+          "artists": "Vaundy",
+          "album": "飛ぶ時 / 飛ぼうよ",
+          "cover": "media/spotify/album-5YuOGMU5bHqfBPLbnDHhrH.jpg",
+          "durationMs": 252811,
+          "url": "https://open.spotify.com/track/2NFgZXeRjcqV91SaBIZ3cI",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/e0/1d/94e01dcb-c00e-8f28-cc00-ce2b7aa7b56d/mzaf_9748317802096708441.plus.aac.p.m4a"
+        },
+        {
+          "id": "0KW4FOvRBxXSsRBOwHWL42",
+          "name": "Destiny Journeys",
+          "artists": "Vaundy",
+          "album": "Destiny Journeys",
+          "cover": "media/spotify/album-44KgY0Lw4LwXwK0xpU7TZD.jpg",
+          "durationMs": 238271,
+          "url": "https://open.spotify.com/track/0KW4FOvRBxXSsRBOwHWL42",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/ce/13/a0ce134a-d54e-ebd3-4382-eb1244073866/mzaf_895639265023627377.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1GPoTgvXd5OqZMF1akOsV2",
+      "name": "Yoga Lin",
+      "genres": [],
+      "cover": "media/spotify/artist-1GPoTgvXd5OqZMF1akOsV2.jpg",
+      "url": "https://open.spotify.com/artist/1GPoTgvXd5OqZMF1akOsV2",
+      "albums": [
+        {
+          "id": "3dSZrbAQu9iwBxScUbxFaR",
+          "name": "Apples of Thy Eye",
+          "year": "2025",
+          "albumType": "album",
+          "totalTracks": 21,
+          "cover": "media/spotify/album-3dSZrbAQu9iwBxScUbxFaR.jpg",
+          "url": "https://open.spotify.com/album/3dSZrbAQu9iwBxScUbxFaR"
+        },
+        {
+          "id": "7s4irN21Hd1kSvrYH2sluI",
+          "name": "XIANG YU YI YANG Online Concert (live)",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 19,
+          "cover": "media/spotify/album-7s4irN21Hd1kSvrYH2sluI.jpg",
+          "url": "https://open.spotify.com/album/7s4irN21Hd1kSvrYH2sluI"
+        },
+        {
+          "id": "2Z2Lv8Cl0QcTirhjo9IvDq",
+          "name": "Love, Lord",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 16,
+          "cover": "media/spotify/album-2Z2Lv8Cl0QcTirhjo9IvDq.jpg",
+          "url": "https://open.spotify.com/album/2Z2Lv8Cl0QcTirhjo9IvDq"
+        },
+        {
+          "id": "28LDULkMjKFNXuIMgeWCLA",
+          "name": "THE GREAT YOGA演唱會數位Live精選",
+          "year": "2018",
+          "albumType": "album",
+          "totalTracks": 16,
+          "cover": "media/spotify/album-28LDULkMjKFNXuIMgeWCLA.jpg",
+          "url": "https://open.spotify.com/album/28LDULkMjKFNXuIMgeWCLA"
+        },
+        {
+          "id": "1vmQbFHNxsjuh5a0t3KlXP",
+          "name": "有時The Great Yoga, 有時口的形狀: 林宥嘉演唱會自選 (Live)",
+          "year": "2017",
+          "albumType": "album",
+          "totalTracks": 23,
+          "cover": "media/spotify/album-1vmQbFHNxsjuh5a0t3KlXP.jpg",
+          "url": "https://open.spotify.com/album/1vmQbFHNxsjuh5a0t3KlXP"
+        },
+        {
+          "id": "2KR1Sue0pQ2zHhrEE4MjW2",
+          "name": "今日營業中",
+          "year": "2016",
+          "albumType": "album",
+          "totalTracks": 13,
+          "cover": "media/spotify/album-2KR1Sue0pQ2zHhrEE4MjW2.jpg",
+          "url": "https://open.spotify.com/album/2KR1Sue0pQ2zHhrEE4MjW2"
+        },
+        {
+          "id": "64XARdmiZXfmB9qqgTxWN1",
+          "name": "Yoga Lin Fugue World Concert Tour (Live)",
+          "year": "2013",
+          "albumType": "album",
+          "totalTracks": 38,
+          "cover": "media/spotify/album-64XARdmiZXfmB9qqgTxWN1.jpg",
+          "url": "https://open.spotify.com/album/64XARdmiZXfmB9qqgTxWN1"
+        },
+        {
+          "id": "3UsXSuuLH58jzqB1M00ZTm",
+          "name": "Jazz Channel",
+          "year": "2013",
+          "albumType": "album",
+          "totalTracks": 16,
+          "cover": "media/spotify/album-3UsXSuuLH58jzqB1M00ZTm.jpg",
+          "url": "https://open.spotify.com/album/3UsXSuuLH58jzqB1M00ZTm"
+        },
+        {
+          "id": "2dBHeKryZ5eGzJvS0vmGxq",
+          "name": "Fiction",
+          "year": "2012",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-2dBHeKryZ5eGzJvS0vmGxq.jpg",
+          "url": "https://open.spotify.com/album/2dBHeKryZ5eGzJvS0vmGxq"
+        },
+        {
+          "id": "3FONB8L727PPbC9rTWshM4",
+          "name": "美妙生活",
+          "year": "2011",
+          "albumType": "album",
+          "totalTracks": 11,
+          "cover": "media/spotify/album-3FONB8L727PPbC9rTWshM4.jpg",
+          "url": "https://open.spotify.com/album/3FONB8L727PPbC9rTWshM4"
+        }
+      ],
+      "myTracks": [
+        {
+          "id": "73NWhAESMTQ7KUMisn2uaR",
+          "name": "思凡",
+          "artists": "Yoga Lin",
+          "album": "大小說家",
+          "cover": "media/spotify/album-62r7dcrgRinOk2tTHYiOcl.jpg",
+          "durationMs": 231213,
+          "url": "https://open.spotify.com/track/73NWhAESMTQ7KUMisn2uaR",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/cb/f1/bd/cbf1bd55-63d6-3508-ee5e-d71f35f94e57/mzaf_13821383481181123180.plus.aac.p.m4a"
+        },
+        {
+          "id": "5Ns3pR5LB35LuGt5V40Q43",
+          "name": "自然醒",
+          "artists": "Yoga Lin",
+          "album": "美妙生活",
+          "cover": "media/spotify/album-6SPBSqsN2mzfezeaYcS10R.jpg",
+          "durationMs": 244506,
+          "url": "https://open.spotify.com/track/5Ns3pR5LB35LuGt5V40Q43",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/df/bb/5bdfbb00-f821-70f7-34dd-3fe7479df127/mzaf_5656938820512787938.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "49QNPOMtx2yZmOxXGqJ1MO",
+      "name": "the paddles",
+      "genres": [],
+      "cover": "media/spotify/artist-49QNPOMtx2yZmOxXGqJ1MO.jpg",
+      "url": "https://open.spotify.com/artist/49QNPOMtx2yZmOxXGqJ1MO",
+      "albums": [
+        {
+          "id": "3pxfr2SOdqL8DgyuqPLBmj",
+          "name": "月と太陽",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 2,
+          "cover": "media/spotify/album-3pxfr2SOdqL8DgyuqPLBmj.jpg",
+          "url": "https://open.spotify.com/album/3pxfr2SOdqL8DgyuqPLBmj"
+        },
+        {
+          "id": "4d7imhZOZIelaS1PjIMNWk",
+          "name": "新大阪駅",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-4d7imhZOZIelaS1PjIMNWk.jpg",
+          "url": "https://open.spotify.com/album/4d7imhZOZIelaS1PjIMNWk"
+        },
+        {
+          "id": "5BNuEFnKo3gAudUzQgyQTZ",
+          "name": "人生の登場人物として",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-5BNuEFnKo3gAudUzQgyQTZ.jpg",
+          "url": "https://open.spotify.com/album/5BNuEFnKo3gAudUzQgyQTZ"
+        },
+        {
+          "id": "23YC8nvzK3heRqonTTOs8M",
+          "name": "結婚とかできないなら",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 6,
+          "cover": "media/spotify/album-23YC8nvzK3heRqonTTOs8M.jpg",
+          "url": "https://open.spotify.com/album/23YC8nvzK3heRqonTTOs8M"
+        },
+        {
+          "id": "0Q7uO9uWik91MqVKqi7UMJ",
+          "name": "会いたいと願うのなら",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-0Q7uO9uWik91MqVKqi7UMJ.jpg",
+          "url": "https://open.spotify.com/album/0Q7uO9uWik91MqVKqi7UMJ"
+        },
+        {
+          "id": "4qauaez2q7f5Dxpd3JAbJK",
+          "name": "ちぎれるほど愛していいですか",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-4qauaez2q7f5Dxpd3JAbJK.jpg",
+          "url": "https://open.spotify.com/album/4qauaez2q7f5Dxpd3JAbJK"
+        },
+        {
+          "id": "6b91XQOCaGyOvY55EJBmuM",
+          "name": "夏の幻",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-6b91XQOCaGyOvY55EJBmuM.jpg",
+          "url": "https://open.spotify.com/album/6b91XQOCaGyOvY55EJBmuM"
+        },
+        {
+          "id": "2PdCK8BbsH752cPrvtmT1K",
+          "name": "25歳",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-2PdCK8BbsH752cPrvtmT1K.jpg",
+          "url": "https://open.spotify.com/album/2PdCK8BbsH752cPrvtmT1K"
+        },
+        {
+          "id": "1spIUSp1TKwaCPLjtjzxnm",
+          "name": "オールタイムラブユー E.P.",
+          "year": "2024",
+          "albumType": "single",
+          "totalTracks": 5,
+          "cover": "media/spotify/album-1spIUSp1TKwaCPLjtjzxnm.jpg",
+          "url": "https://open.spotify.com/album/1spIUSp1TKwaCPLjtjzxnm"
+        },
+        {
+          "id": "6DnSRSNhjA1rQuNgPPy6Wn",
+          "name": "愛の塊",
+          "year": "2024",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-6DnSRSNhjA1rQuNgPPy6Wn.jpg",
+          "url": "https://open.spotify.com/album/6DnSRSNhjA1rQuNgPPy6Wn"
+        }
+      ],
+      "myTracks": [
+        {
+          "id": "4pf2Oro6pXiMBDl72wGocM",
+          "name": "人生の登場人物として",
+          "artists": "the paddles",
+          "album": "人生の登場人物として",
+          "cover": "media/spotify/album-5BNuEFnKo3gAudUzQgyQTZ.jpg",
+          "durationMs": 196282,
+          "url": "https://open.spotify.com/track/4pf2Oro6pXiMBDl72wGocM",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/f0/b6/d5f0b675-d038-da72-5f29-9a47b37448a7/mzaf_3683589807048749040.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "4eF1tYcUa9voNDX7xVTrZG",
+      "name": "tonun",
+      "genres": [],
+      "cover": "media/spotify/artist-4eF1tYcUa9voNDX7xVTrZG.jpg",
+      "url": "https://open.spotify.com/artist/4eF1tYcUa9voNDX7xVTrZG",
+      "albums": [
+        {
+          "id": "4QiOFIkalboEAZI1jaDgo1",
+          "name": "Intro",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 10,
+          "cover": "media/spotify/album-4QiOFIkalboEAZI1jaDgo1.jpg",
+          "url": "https://open.spotify.com/album/4QiOFIkalboEAZI1jaDgo1"
+        },
+        {
+          "id": "5gNiDwrNpfkG46vInJ0jjR",
+          "name": "yokaze",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-5gNiDwrNpfkG46vInJ0jjR.jpg",
+          "url": "https://open.spotify.com/album/5gNiDwrNpfkG46vInJ0jjR"
+        },
+        {
+          "id": "2UkvkDP2tm0TVm9PFnueU3",
+          "name": "僕は",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-2UkvkDP2tm0TVm9PFnueU3.jpg",
+          "url": "https://open.spotify.com/album/2UkvkDP2tm0TVm9PFnueU3"
+        },
+        {
+          "id": "3OciJ2DnyvaAPRVoqOlluz",
+          "name": "花束",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-3OciJ2DnyvaAPRVoqOlluz.jpg",
+          "url": "https://open.spotify.com/album/3OciJ2DnyvaAPRVoqOlluz"
+        },
+        {
+          "id": "2UnzL0n5GjiD7sKc4tRMNy",
+          "name": "青い春に (Re-recorded)",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-2UnzL0n5GjiD7sKc4tRMNy.jpg",
+          "url": "https://open.spotify.com/album/2UnzL0n5GjiD7sKc4tRMNy"
+        },
+        {
+          "id": "0fVT7R3fZAFVO6RWRoJQDr",
+          "name": "turn right, turn left",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-0fVT7R3fZAFVO6RWRoJQDr.jpg",
+          "url": "https://open.spotify.com/album/0fVT7R3fZAFVO6RWRoJQDr"
+        },
+        {
+          "id": "0NBp384ROxaYhxJQWMe587",
+          "name": "last summer",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-0NBp384ROxaYhxJQWMe587.jpg",
+          "url": "https://open.spotify.com/album/0NBp384ROxaYhxJQWMe587"
+        },
+        {
+          "id": "5s7vFzqPwCGxjzLcWlMFdl",
+          "name": "bubble summer",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-5s7vFzqPwCGxjzLcWlMFdl.jpg",
+          "url": "https://open.spotify.com/album/5s7vFzqPwCGxjzLcWlMFdl"
+        },
+        {
+          "id": "078h9iFcO2fkB5fq8liPM0",
+          "name": "触れていたい",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 4,
+          "cover": "media/spotify/album-078h9iFcO2fkB5fq8liPM0.jpg",
+          "url": "https://open.spotify.com/album/078h9iFcO2fkB5fq8liPM0"
+        },
+        {
+          "id": "0VrkwLwrnsnUbXJ8WULVbc",
+          "name": "洒落たmelody",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-0VrkwLwrnsnUbXJ8WULVbc.jpg",
+          "url": "https://open.spotify.com/album/0VrkwLwrnsnUbXJ8WULVbc"
+        }
+      ],
+      "myTracks": []
+    },
+    {
+      "id": "7kOrrFIBIBc8uCu2zbxbLv",
+      "name": "yama",
+      "genres": [],
+      "cover": "media/spotify/artist-7kOrrFIBIBc8uCu2zbxbLv.jpg",
+      "url": "https://open.spotify.com/artist/7kOrrFIBIBc8uCu2zbxbLv",
+      "albums": [
+        {
+          "id": "6QBgOJjmiOmVvIGHUAJTor",
+          "name": "C.U.T Release Tour \"羽化\" at Zepp Haneda",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 23,
+          "cover": "media/spotify/album-6QBgOJjmiOmVvIGHUAJTor.jpg",
+          "url": "https://open.spotify.com/album/6QBgOJjmiOmVvIGHUAJTor"
+        },
+        {
+          "id": "6N8APVZNMPGElFdIbkTFMe",
+          "name": "; semicolon",
+          "year": "2025",
+          "albumType": "album",
+          "totalTracks": 11,
+          "cover": "media/spotify/album-6N8APVZNMPGElFdIbkTFMe.jpg",
+          "url": "https://open.spotify.com/album/6N8APVZNMPGElFdIbkTFMe"
+        },
+        {
+          "id": "1DESIUqjMts9kv44GjDUH3",
+          "name": "acoustic live tour 2023 「夜と閃き」（2023.5.12 ＠GORILLA HALL OSAKA）",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 13,
+          "cover": "media/spotify/album-1DESIUqjMts9kv44GjDUH3.jpg",
+          "url": "https://open.spotify.com/album/1DESIUqjMts9kv44GjDUH3"
+        },
+        {
+          "id": "5NUmKoBd8311WrvDx3UFLT",
+          "name": "awake＆build",
+          "year": "2024",
+          "albumType": "album",
+          "totalTracks": 14,
+          "cover": "media/spotify/album-5NUmKoBd8311WrvDx3UFLT.jpg",
+          "url": "https://open.spotify.com/album/5NUmKoBd8311WrvDx3UFLT"
+        },
+        {
+          "id": "6ocPyc0EaM7FvPnWxm192L",
+          "name": "the meaning of life TOUR 2022 Live at Zepp DiverCity",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 18,
+          "cover": "media/spotify/album-6ocPyc0EaM7FvPnWxm192L.jpg",
+          "url": "https://open.spotify.com/album/6ocPyc0EaM7FvPnWxm192L"
+        },
+        {
+          "id": "4R8cMdxOUDbHaHvwjEluEq",
+          "name": "Versus the night",
+          "year": "2022",
+          "albumType": "album",
+          "totalTracks": 13,
+          "cover": "media/spotify/album-4R8cMdxOUDbHaHvwjEluEq.jpg",
+          "url": "https://open.spotify.com/album/4R8cMdxOUDbHaHvwjEluEq"
+        },
+        {
+          "id": "0d6nIBB385TVBIcsa5x4ZD",
+          "name": "the meaning of life",
+          "year": "2021",
+          "albumType": "album",
+          "totalTracks": 14,
+          "cover": "media/spotify/album-0d6nIBB385TVBIcsa5x4ZD.jpg",
+          "url": "https://open.spotify.com/album/0d6nIBB385TVBIcsa5x4ZD"
+        },
+        {
+          "id": "3cGWSm2yxbSMnrtkuO9CXq",
+          "name": "dot",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-3cGWSm2yxbSMnrtkuO9CXq.jpg",
+          "url": "https://open.spotify.com/album/3cGWSm2yxbSMnrtkuO9CXq"
+        },
+        {
+          "id": "6uXv4xdNUkmym7iaj4cehz",
+          "name": "さよならは言わない",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-6uXv4xdNUkmym7iaj4cehz.jpg",
+          "url": "https://open.spotify.com/album/6uXv4xdNUkmym7iaj4cehz"
+        },
+        {
+          "id": "7BHTkOKCrAxpQociodbtHn",
+          "name": "mountain",
+          "year": "2026",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-7BHTkOKCrAxpQociodbtHn.jpg",
+          "url": "https://open.spotify.com/album/7BHTkOKCrAxpQociodbtHn"
+        }
+      ],
+      "myTracks": []
+    },
+    {
+      "id": "6rs1KAoQnFalSqSU4LTh8g",
+      "name": "back number",
+      "genres": [],
+      "cover": "media/spotify/artist-6rs1KAoQnFalSqSU4LTh8g.jpg",
+      "url": "https://open.spotify.com/artist/6rs1KAoQnFalSqSU4LTh8g",
+      "albums": [
+        {
+          "id": "7xLMVpgfwwxTPmAOPXwexb",
+          "name": "back number \"Grateful Yesterdays Tour 2026\" Live at NISSAN STADIUM",
+          "year": "2026",
+          "albumType": "album",
+          "totalTracks": 20,
+          "cover": "media/spotify/album-7xLMVpgfwwxTPmAOPXwexb.jpg",
+          "url": "https://open.spotify.com/album/7xLMVpgfwwxTPmAOPXwexb"
+        },
+        {
+          "id": "4Owee1i5rIFJvQczZXSdiQ",
+          "name": "ユーモア",
+          "year": "2023",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-4Owee1i5rIFJvQczZXSdiQ.jpg",
+          "url": "https://open.spotify.com/album/4Owee1i5rIFJvQczZXSdiQ"
+        },
+        {
+          "id": "4dERKKPWhbvX7zxFTzNzNn",
+          "name": "MAGIC",
+          "year": "2019",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-4dERKKPWhbvX7zxFTzNzNn.jpg",
+          "url": "https://open.spotify.com/album/4dERKKPWhbvX7zxFTzNzNn"
+        },
+        {
+          "id": "6TrqbAJxtGl4HWK5SUbFLT",
+          "name": "シャンデリア",
+          "year": "2015",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-6TrqbAJxtGl4HWK5SUbFLT.jpg",
+          "url": "https://open.spotify.com/album/6TrqbAJxtGl4HWK5SUbFLT"
+        },
+        {
+          "id": "6Elim2fDkGOu1ObNwZHvuQ",
+          "name": "ラブストーリー",
+          "year": "2014",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-6Elim2fDkGOu1ObNwZHvuQ.jpg",
+          "url": "https://open.spotify.com/album/6Elim2fDkGOu1ObNwZHvuQ"
+        },
+        {
+          "id": "2puS4XHci0XEcLNNY4xgjv",
+          "name": "blues",
+          "year": "2012",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-2puS4XHci0XEcLNNY4xgjv.jpg",
+          "url": "https://open.spotify.com/album/2puS4XHci0XEcLNNY4xgjv"
+        },
+        {
+          "id": "4x70QIHYGdMgV9rRgByZbI",
+          "name": "スーパースター",
+          "year": "2011",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-4x70QIHYGdMgV9rRgByZbI.jpg",
+          "url": "https://open.spotify.com/album/4x70QIHYGdMgV9rRgByZbI"
+        },
+        {
+          "id": "5l6qOehskjZYX9CVIdrPhr",
+          "name": "あとのまつり",
+          "year": "2010",
+          "albumType": "album",
+          "totalTracks": 12,
+          "cover": "media/spotify/album-5l6qOehskjZYX9CVIdrPhr.jpg",
+          "url": "https://open.spotify.com/album/5l6qOehskjZYX9CVIdrPhr"
+        },
+        {
+          "id": "2yFH6rF2PxrX4vHWcGKQOw",
+          "name": "逃した魚",
+          "year": "2009",
+          "albumType": "album",
+          "totalTracks": 7,
+          "cover": "media/spotify/album-2yFH6rF2PxrX4vHWcGKQOw.jpg",
+          "url": "https://open.spotify.com/album/2yFH6rF2PxrX4vHWcGKQOw"
+        },
+        {
+          "id": "1FrDTcNmbqprRXn9s9kk8Y",
+          "name": "どうしてもどうしても",
+          "year": "2025",
+          "albumType": "single",
+          "totalTracks": 1,
+          "cover": "media/spotify/album-1FrDTcNmbqprRXn9s9kk8Y.jpg",
+          "url": "https://open.spotify.com/album/1FrDTcNmbqprRXn9s9kk8Y"
+        }
+      ],
+      "myTracks": []
+    }
+  ],
+  "topAlbums": [
+    {
+      "id": "1Ec0gLLWt2KJzq4zywq09Y",
+      "name": "Neon Garden",
+      "artists": "Penthouse",
+      "year": "2026",
+      "albumType": "album",
+      "totalTracks": 10,
+      "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+      "url": "https://open.spotify.com/album/1Ec0gLLWt2KJzq4zywq09Y",
+      "tracks": [
+        {
+          "id": "5QeaGgNyDNYqu5IneqXWf4",
+          "name": "シルエット",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 281733,
+          "url": "https://open.spotify.com/track/5QeaGgNyDNYqu5IneqXWf4",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/9c/34/089c34b7-3269-6590-3d1f-9f6d0dde4d0f/mzaf_17376645775204774826.plus.aac.p.m4a"
+        },
+        {
+          "id": "2i7u1F2j7jDlGvov730SBv",
+          "name": "一二三",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 217053,
+          "url": "https://open.spotify.com/track/2i7u1F2j7jDlGvov730SBv",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/67/80/a36780a0-6732-fe37-4ea4-8c44f61f2392/mzaf_8765701883972771482.plus.aac.p.m4a"
+        },
+        {
+          "id": "3EK67i3BqnhS5JjE6cegOm",
+          "name": "Planetary",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 178560,
+          "url": "https://open.spotify.com/track/3EK67i3BqnhS5JjE6cegOm",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/d9/de/8dd9de35-0b63-aefd-ece6-aa73eac23f5e/mzaf_6017064671714872666.plus.aac.p.m4a"
+        },
+        {
+          "id": "35t7IT2UAvnLnDI8WuDc0j",
+          "name": "青く在れ",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 180986,
+          "url": "https://open.spotify.com/track/35t7IT2UAvnLnDI8WuDc0j",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/97/72/73977233-d129-09d2-6e44-0e2b58575396/mzaf_11649713291924520755.plus.aac.p.m4a"
+        },
+        {
+          "id": "3AyOEVgHitV9OR1VLI1ejI",
+          "name": "隣の恋は青",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 192160,
+          "url": "https://open.spotify.com/track/3AyOEVgHitV9OR1VLI1ejI",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7b/19/83/7b198392-701b-762f-a664-e9c642117e96/mzaf_170815584919307875.plus.aac.p.m4a"
+        },
+        {
+          "id": "6C73jrnuNmb9bkqzDGLLa7",
+          "name": "Minute by Minute",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 241440,
+          "url": "https://open.spotify.com/track/6C73jrnuNmb9bkqzDGLLa7",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/bb/bc/b6bbbc4a-046b-7521-efdc-dbd07c3f4d6b/mzaf_8791246571998659478.plus.aac.p.m4a"
+        },
+        {
+          "id": "7I08zOmDLrt2HKP5r57CQk",
+          "name": "ナンセンス",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 153800,
+          "url": "https://open.spotify.com/track/7I08zOmDLrt2HKP5r57CQk",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/bb/94/24bb94ec-3d42-6813-41e4-829d8cd6f4c3/mzaf_18433889007434516567.plus.aac.p.m4a"
+        },
+        {
+          "id": "4c6XhLeoEktMZ9cT2omkQX",
+          "name": "恋する神様",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 202893,
+          "url": "https://open.spotify.com/track/4c6XhLeoEktMZ9cT2omkQX",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a2/b6/ec/a2b6ec01-8d44-384c-8b47-5fe23f4e58fa/mzaf_15116542351742602256.plus.aac.p.m4a"
+        },
+        {
+          "id": "5Ljg6Gshnm5Sw8RmJCzYNy",
+          "name": "Balloon",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 267773,
+          "url": "https://open.spotify.com/track/5Ljg6Gshnm5Sw8RmJCzYNy",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/c4/10/80c410dd-2c76-4aa0-a97b-aa05b4bd5c4c/mzaf_4196215233483996155.plus.aac.p.m4a"
+        },
+        {
+          "id": "5QKeOG3ZdckGkkwgRexTY0",
+          "name": "Drop It Down",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1Ec0gLLWt2KJzq4zywq09Y.jpg",
+          "durationMs": 233306,
+          "url": "https://open.spotify.com/track/5QKeOG3ZdckGkkwgRexTY0",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/f4/3b/77f43b94-7989-ef5d-e699-4de312d35fbf/mzaf_5821339917907714385.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1WSGYCNUQ6h1vMME5cAA2d",
+      "name": "POP OUT! Ⅱ",
+      "artists": "First Love is Never Returned",
+      "year": "2024",
+      "albumType": "album",
+      "totalTracks": 7,
+      "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+      "url": "https://open.spotify.com/album/1WSGYCNUQ6h1vMME5cAA2d",
+      "tracks": [
+        {
+          "id": "2Cot5gZyzV5w5vSam42vwc",
+          "name": "ファンデーションの前に",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 169295,
+          "url": "https://open.spotify.com/track/2Cot5gZyzV5w5vSam42vwc",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/ea/cb/74/eacb741e-de0c-8f84-b5f5-62d69627f587/mzaf_9663974686821257950.plus.aac.p.m4a"
+        },
+        {
+          "id": "1KrnQksTFW4A8t7c9kBEg0",
+          "name": "バックミラー",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 213429,
+          "url": "https://open.spotify.com/track/1KrnQksTFW4A8t7c9kBEg0",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/f7/d8/edf7d87a-c3b2-c4b8-b6da-4778f6195eaf/mzaf_17556352774036419755.plus.aac.p.m4a"
+        },
+        {
+          "id": "2iJ4eV4mpv7umwdGl1zX8y",
+          "name": "Unlucky!!",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 214965,
+          "url": "https://open.spotify.com/track/2iJ4eV4mpv7umwdGl1zX8y",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/b6/c8/47/b6c8471b-ed43-bbd1-3580-cd7a7d4e3c44/mzaf_9046087941743383723.plus.aac.p.m4a"
+        },
+        {
+          "id": "4vp5t5VMY0oG8IgVQoEjsg",
+          "name": "OKACHIMACHI FRIDAY NIGHT",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 197910,
+          "url": "https://open.spotify.com/track/4vp5t5VMY0oG8IgVQoEjsg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/4b/7b/3f4b7b92-31ed-4bb5-b85a-4d6aa8450386/mzaf_4066094524127238708.plus.aac.p.m4a"
+        },
+        {
+          "id": "5GmDbVsfLql2Ltu9Fa6Tkk",
+          "name": "People 365",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 276292,
+          "url": "https://open.spotify.com/track/5GmDbVsfLql2Ltu9Fa6Tkk",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/d3/23/6ed3235b-08e1-9b11-a18a-f4a1693dd656/mzaf_17186231014762585487.plus.aac.p.m4a"
+        },
+        {
+          "id": "0btSNF4g9CtAgcRtc2hqoG",
+          "name": "デッドライン",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 173165,
+          "url": "https://open.spotify.com/track/0btSNF4g9CtAgcRtc2hqoG",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/e3/70/e0e370a5-5fae-863b-2381-c92fa4372b31/mzaf_16384645431863101618.plus.aac.p.m4a"
+        },
+        {
+          "id": "5U2mHaG0tMXltXmC0lJQKX",
+          "name": "Twenty-Twenty",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-1WSGYCNUQ6h1vMME5cAA2d.jpg",
+          "durationMs": 244821,
+          "url": "https://open.spotify.com/track/5U2mHaG0tMXltXmC0lJQKX",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/00/1b/fe/001bfed5-21d8-594b-82c4-a56085a86ecd/mzaf_12312073169484497714.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "5d5rFGyfo5zqc0GVfpvAqV",
+      "name": "Laundry",
+      "artists": "Penthouse",
+      "year": "2024",
+      "albumType": "album",
+      "totalTracks": 10,
+      "cover": "media/spotify/album-5d5rFGyfo5zqc0GVfpvAqV.jpg",
+      "url": "https://open.spotify.com/album/5d5rFGyfo5zqc0GVfpvAqV",
+      "tracks": [
+        {
+          "id": "6MNYsQE4FjDbKWoLcc8xk0",
+          "name": "アイデンティファイ",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-5d5rFGyfo5zqc0GVfpvAqV.jpg",
+          "durationMs": 217573,
+          "url": "https://open.spotify.com/track/6MNYsQE4FjDbKWoLcc8xk0",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/46/22/f14622a6-e351-2f3b-e871-837bfe1db4e3/mzaf_13736971187601847660.plus.aac.p.m4a"
+        },
+        {
+          "id": "3IMGMnBdA86dWOm4ZK1kT4",
+          "name": "一難",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-5d5rFGyfo5zqc0GVfpvAqV.jpg",
+          "durationMs": 213453,
+          "url": "https://open.spotify.com/track/3IMGMnBdA86dWOm4ZK1kT4",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/92/76/f892764d-7986-d11c-a9be-2489b89ccb30/mzaf_3796903407532386541.plus.aac.p.m4a"
+        },
+        {
+          "id": "2dDqKCTG1nTNZul56oSvqa",
+          "name": "フライデーズハイ",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-5d5rFGyfo5zqc0GVfpvAqV.jpg",
+          "durationMs": 193426,
+          "url": "https://open.spotify.com/track/2dDqKCTG1nTNZul56oSvqa",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/13/ae/6213ae99-db6f-9a1f-0e37-927fecbbe6d8/mzaf_14485402794167839478.plus.aac.p.m4a"
+        },
+        {
+          "id": "3uGFP1n9IbC3DwNCp2CrnH",
+          "name": "Raise Your Hands Up",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-5d5rFGyfo5zqc0GVfpvAqV.jpg",
+          "durationMs": 192573,
+          "url": "https://open.spotify.com/track/3uGFP1n9IbC3DwNCp2CrnH",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/59/7b/fa597b20-4510-3f3b-1d32-2d1f515542f4/mzaf_11939309468931389504.plus.aac.p.m4a"
+        },
+        {
+          "id": "4wKQqqxV6DCM6PKxBtCskU",
+          "name": "我愛你",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-5d5rFGyfo5zqc0GVfpvAqV.jpg",
+          "durationMs": 193440,
+          "url": "https://open.spotify.com/track/4wKQqqxV6DCM6PKxBtCskU",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/48/cb/d048cbe4-b26f-9835-4ac0-cdf567218631/mzaf_6186353625670617385.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "3JIymeKAqCtQidOcorfNpA",
+      "name": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+      "artists": "YOASOBI",
+      "year": "2026",
+      "albumType": "album",
+      "totalTracks": 27,
+      "cover": "media/spotify/album-3JIymeKAqCtQidOcorfNpA.jpg",
+      "url": "https://open.spotify.com/album/3JIymeKAqCtQidOcorfNpA",
+      "tracks": [
+        {
+          "id": "0j9tLIeFaBJWbR84WADyb6",
+          "name": "Band Session - YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”",
+          "artists": "YOASOBI",
+          "cover": "media/spotify/album-3JIymeKAqCtQidOcorfNpA.jpg",
+          "durationMs": 222898,
+          "url": "https://open.spotify.com/track/0j9tLIeFaBJWbR84WADyb6",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/23/ef/6323ef1f-42b9-ac90-2461-80f1df68c290/mzaf_1161535756935639519.plus.aac.p.m4a"
+        },
+        {
+          "id": "2fNTcl1QFyapxtwcfvpnxr",
+          "name": "UNDEAD - YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”",
+          "artists": "YOASOBI",
+          "cover": "media/spotify/album-3JIymeKAqCtQidOcorfNpA.jpg",
+          "durationMs": 215092,
+          "url": "https://open.spotify.com/track/2fNTcl1QFyapxtwcfvpnxr",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/7f/b4/4f7fb47e-160e-4f91-0d06-904ace450371/mzaf_10554490510320553375.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "4n1x4OW3uLC6vXWJUHW85j",
+      "name": "凝",
+      "artists": "Panther Chan",
+      "year": "2026",
+      "albumType": "album",
+      "totalTracks": 10,
+      "cover": "media/spotify/album-4n1x4OW3uLC6vXWJUHW85j.jpg",
+      "url": "https://open.spotify.com/album/4n1x4OW3uLC6vXWJUHW85j",
+      "tracks": [
+        {
+          "id": "0hfotTGZEJizFWrLl0Yrwg",
+          "name": "0.1秒後的世界",
+          "artists": "Panther Chan",
+          "cover": "media/spotify/album-4n1x4OW3uLC6vXWJUHW85j.jpg",
+          "durationMs": 282000,
+          "url": "https://open.spotify.com/track/0hfotTGZEJizFWrLl0Yrwg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f8/2d/8d/f82d8d2a-c296-9d95-e6ac-db3336e386d8/mzaf_14335084849758272982.plus.aac.p.m4a"
+        },
+        {
+          "id": "6QimYINlFWvI4tWbSCN0Kg",
+          "name": "完整的我",
+          "artists": "Panther Chan",
+          "cover": "media/spotify/album-4n1x4OW3uLC6vXWJUHW85j.jpg",
+          "durationMs": 216000,
+          "url": "https://open.spotify.com/track/6QimYINlFWvI4tWbSCN0Kg",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b2/8e/5d/b28e5d22-b2bd-85fe-c254-2ccbb7b92144/mzaf_12848016024958760109.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1dUNZj0LeUM18cQLITyCpD",
+      "name": "ぼくらが旅に出る理由",
+      "artists": "Penthouse",
+      "year": "2023",
+      "albumType": "single",
+      "totalTracks": 1,
+      "cover": "media/spotify/album-1dUNZj0LeUM18cQLITyCpD.jpg",
+      "url": "https://open.spotify.com/album/1dUNZj0LeUM18cQLITyCpD",
+      "tracks": [
+        {
+          "id": "2rl6rmyVqCnPDJcWJvmJtC",
+          "name": "ぼくらが旅に出る理由",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1dUNZj0LeUM18cQLITyCpD.jpg",
+          "durationMs": 185496,
+          "url": "https://open.spotify.com/track/2rl6rmyVqCnPDJcWJvmJtC",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/35/5a/58355a6d-c3e5-003c-ab5e-e7af38b02120/mzaf_5484160571467131003.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "67kLj3jphSXfZpTkPL5UsN",
+      "name": "KILLA",
+      "artists": "YOASOBI",
+      "year": "2026",
+      "albumType": "single",
+      "totalTracks": 1,
+      "cover": "media/spotify/album-67kLj3jphSXfZpTkPL5UsN.jpg",
+      "url": "https://open.spotify.com/album/67kLj3jphSXfZpTkPL5UsN",
+      "tracks": [
+        {
+          "id": "62QKQ1q60ia1JdRq3z5QLe",
+          "name": "KILLA",
+          "artists": "YOASOBI",
+          "cover": "media/spotify/album-67kLj3jphSXfZpTkPL5UsN.jpg",
+          "durationMs": 184584,
+          "url": "https://open.spotify.com/track/62QKQ1q60ia1JdRq3z5QLe",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/72/28/5d7228bb-5d28-e123-d409-44864a1df82e/mzaf_2951321653395234896.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "62r7dcrgRinOk2tTHYiOcl",
+      "name": "大小說家",
+      "artists": "Yoga Lin",
+      "year": "2012",
+      "albumType": "album",
+      "totalTracks": 15,
+      "cover": "media/spotify/album-62r7dcrgRinOk2tTHYiOcl.jpg",
+      "url": "https://open.spotify.com/album/62r7dcrgRinOk2tTHYiOcl",
+      "tracks": [
+        {
+          "id": "73NWhAESMTQ7KUMisn2uaR",
+          "name": "思凡",
+          "artists": "Yoga Lin",
+          "cover": "media/spotify/album-62r7dcrgRinOk2tTHYiOcl.jpg",
+          "durationMs": 231213,
+          "url": "https://open.spotify.com/track/73NWhAESMTQ7KUMisn2uaR",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/cb/f1/bd/cbf1bd55-63d6-3508-ee5e-d71f35f94e57/mzaf_13821383481181123180.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1QZZJnG0YL3PKfi7sWHW04",
+      "name": "道化師",
+      "artists": "Penthouse",
+      "year": "2026",
+      "albumType": "single",
+      "totalTracks": 1,
+      "cover": "media/spotify/album-1QZZJnG0YL3PKfi7sWHW04.jpg",
+      "url": "https://open.spotify.com/album/1QZZJnG0YL3PKfi7sWHW04",
+      "tracks": [
+        {
+          "id": "1MnMau8y4cKeAenhwrzpSd",
+          "name": "道化師",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-1QZZJnG0YL3PKfi7sWHW04.jpg",
+          "durationMs": 187494,
+          "url": "https://open.spotify.com/track/1MnMau8y4cKeAenhwrzpSd",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/7d/53/5b7d5322-84c6-4b07-6d3b-96bd723f3005/mzaf_708962169795186944.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "44KgY0Lw4LwXwK0xpU7TZD",
+      "name": "Destiny Journeys",
+      "artists": "Vaundy",
+      "year": "2026",
+      "albumType": "single",
+      "totalTracks": 1,
+      "cover": "media/spotify/album-44KgY0Lw4LwXwK0xpU7TZD.jpg",
+      "url": "https://open.spotify.com/album/44KgY0Lw4LwXwK0xpU7TZD",
+      "tracks": [
+        {
+          "id": "0KW4FOvRBxXSsRBOwHWL42",
+          "name": "Destiny Journeys",
+          "artists": "Vaundy",
+          "cover": "media/spotify/album-44KgY0Lw4LwXwK0xpU7TZD.jpg",
+          "durationMs": 238271,
+          "url": "https://open.spotify.com/track/0KW4FOvRBxXSsRBOwHWL42",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/ce/13/a0ce134a-d54e-ebd3-4382-eb1244073866/mzaf_895639265023627377.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "6iH7zQevcroPl5YgElJDrJ",
+      "name": "翻風",
+      "artists": "Panther Chan",
+      "year": "2026",
+      "albumType": "single",
+      "totalTracks": 1,
+      "cover": "media/spotify/album-6iH7zQevcroPl5YgElJDrJ.jpg",
+      "url": "https://open.spotify.com/album/6iH7zQevcroPl5YgElJDrJ",
+      "tracks": [
+        {
+          "id": "23AfzoHVldX6hr6Wyqs8xy",
+          "name": "翻風",
+          "artists": "Panther Chan",
+          "cover": "media/spotify/album-6iH7zQevcroPl5YgElJDrJ.jpg",
+          "durationMs": 204608,
+          "url": "https://open.spotify.com/track/23AfzoHVldX6hr6Wyqs8xy",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/a9/f8/6ca9f8f8-1989-bf06-924b-4fe88e57ef91/mzaf_17022502485302299074.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "3idmMrUYHuWazYXyZrp741",
+      "name": "一如",
+      "artists": "Stephy Tang",
+      "year": "2026",
+      "albumType": "album",
+      "totalTracks": 8,
+      "cover": "media/spotify/album-3idmMrUYHuWazYXyZrp741.jpg",
+      "url": "https://open.spotify.com/album/3idmMrUYHuWazYXyZrp741",
+      "tracks": [
+        {
+          "id": "4h0rV8AFf7Td9v30sjnNkD",
+          "name": "已經離我太遠",
+          "artists": "Stephy Tang",
+          "cover": "media/spotify/album-3idmMrUYHuWazYXyZrp741.jpg",
+          "durationMs": 225000,
+          "url": "https://open.spotify.com/track/4h0rV8AFf7Td9v30sjnNkD",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/47/67/054767d1-5ea7-2b60-a6e2-907c1db4469e/mzaf_16417276378440099261.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1VfpN0zgdLujwepllGpJVo",
+      "name": "POP OUT!",
+      "artists": "First Love is Never Returned",
+      "year": "2023",
+      "albumType": "single",
+      "totalTracks": 5,
+      "cover": "media/spotify/album-1VfpN0zgdLujwepllGpJVo.jpg",
+      "url": "https://open.spotify.com/album/1VfpN0zgdLujwepllGpJVo",
+      "tracks": [
+        {
+          "id": "3xK3nC2M3FqxLBJ4MnXITr",
+          "name": "Baby,Don't Stop",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-1VfpN0zgdLujwepllGpJVo.jpg",
+          "durationMs": 189789,
+          "url": "https://open.spotify.com/track/3xK3nC2M3FqxLBJ4MnXITr",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/2c/b0/57/2cb0572b-46f3-68f7-a933-719880a7ddd0/mzaf_2924582598646792284.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "6NXFVfRDXvJHmC8y1Y8Vye",
+      "name": "26時10分",
+      "artists": "Penthouse",
+      "year": "2021",
+      "albumType": "single",
+      "totalTracks": 1,
+      "cover": "media/spotify/album-6NXFVfRDXvJHmC8y1Y8Vye.jpg",
+      "url": "https://open.spotify.com/album/6NXFVfRDXvJHmC8y1Y8Vye",
+      "tracks": [
+        {
+          "id": "1nFVa61aWTy0G51IEnsVoL",
+          "name": "26時10分",
+          "artists": "Penthouse",
+          "cover": "media/spotify/album-6NXFVfRDXvJHmC8y1Y8Vye.jpg",
+          "durationMs": 269077,
+          "url": "https://open.spotify.com/track/1nFVa61aWTy0G51IEnsVoL",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/cc/85/0d/cc850d3c-6ebb-60ca-c521-5bd21d91ad1c/mzaf_1682054705807000743.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "0SqKvmiG150o3t2FbYtdUm",
+      "name": "人類愛情學",
+      "artists": "Panther Chan",
+      "year": "2026",
+      "albumType": "single",
+      "totalTracks": 1,
+      "cover": "media/spotify/album-0SqKvmiG150o3t2FbYtdUm.jpg",
+      "url": "https://open.spotify.com/album/0SqKvmiG150o3t2FbYtdUm",
+      "tracks": [
+        {
+          "id": "2F7dbWo1kOf5Pm54EpkhEy",
+          "name": "人類愛情學",
+          "artists": "Panther Chan",
+          "cover": "media/spotify/album-0SqKvmiG150o3t2FbYtdUm.jpg",
+          "durationMs": 205666,
+          "url": "https://open.spotify.com/track/2F7dbWo1kOf5Pm54EpkhEy",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/33/3e/18333e6d-a37a-8f0c-d8aa-81bd52be5982/mzaf_4979151879942033563.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "1ecNreLabwySiokRLMOGkf",
+      "name": "スキマスイッチ 10th Anniversary Arena Tour 2013 \"POPMAN’S WORLD\"",
+      "artists": "Sukima Switch",
+      "year": "2014",
+      "albumType": "album",
+      "totalTracks": 20,
+      "cover": "media/spotify/album-1ecNreLabwySiokRLMOGkf.jpg",
+      "url": "https://open.spotify.com/album/1ecNreLabwySiokRLMOGkf",
+      "tracks": [
+        {
+          "id": "0DmCsSdgw05Z0FRvICjlQI",
+          "name": "ゴールデンタイムラバー - 10th Anniversary Arena Tour 2013 \"POPMAN'S WORLD\"",
+          "artists": "Sukima Switch",
+          "cover": "media/spotify/album-1ecNreLabwySiokRLMOGkf.jpg",
+          "durationMs": 435440,
+          "url": "https://open.spotify.com/track/0DmCsSdgw05Z0FRvICjlQI",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/e2/96/a9e29695-9a46-166e-69b5-bcc5f39c95f3/mzaf_6511287135003760051.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "6SPBSqsN2mzfezeaYcS10R",
+      "name": "美妙生活",
+      "artists": "Yoga Lin",
+      "year": "2011",
+      "albumType": "album",
+      "totalTracks": 11,
+      "cover": "media/spotify/album-6SPBSqsN2mzfezeaYcS10R.jpg",
+      "url": "https://open.spotify.com/album/6SPBSqsN2mzfezeaYcS10R",
+      "tracks": [
+        {
+          "id": "5Ns3pR5LB35LuGt5V40Q43",
+          "name": "自然醒",
+          "artists": "Yoga Lin",
+          "cover": "media/spotify/album-6SPBSqsN2mzfezeaYcS10R.jpg",
+          "durationMs": 244506,
+          "url": "https://open.spotify.com/track/5Ns3pR5LB35LuGt5V40Q43",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/df/bb/5bdfbb00-f821-70f7-34dd-3fe7479df127/mzaf_5656938820512787938.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "id": "0OKTVjdBXcxBkksj2tlztZ",
+      "name": "Mama's Pie",
+      "artists": "First Love is Never Returned",
+      "year": "2023",
+      "albumType": "single",
+      "totalTracks": 1,
+      "cover": "media/spotify/album-0OKTVjdBXcxBkksj2tlztZ.jpg",
+      "url": "https://open.spotify.com/album/0OKTVjdBXcxBkksj2tlztZ",
+      "tracks": [
+        {
+          "id": "6ykodFke0uF1y6RLQt0zzr",
+          "name": "Mama's Pie",
+          "artists": "First Love is Never Returned",
+          "cover": "media/spotify/album-0OKTVjdBXcxBkksj2tlztZ.jpg",
+          "durationMs": 225197,
+          "url": "https://open.spotify.com/track/6ykodFke0uF1y6RLQt0zzr",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/04/e3/f6/04e3f65c-6657-da66-036f-8f62cab9c386/mzaf_1280861052369098866.plus.aac.p.m4a"
+        }
+      ]
+    }
+  ]
+}

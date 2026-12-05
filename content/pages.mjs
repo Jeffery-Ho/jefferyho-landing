@@ -419,6 +419,7 @@ export const tools = [
 export const friends = [
   { name: "Bunny", icon: "friends/bunny.png", href: "https://bunny.design/" },
   { name: "Suithink", icon: "friends/suithink.png", href: "https://suithink.me/" },
+  { name: "Jaason Xiong", icon: "friends/jaasonxiong.png", href: "https://jaasonxiong.work/" },
 ];
 
 // Cities & regions shown on /map/ and /en/map/ (WGS-84; Mainland China shifts to GCJ-02 on Google road tiles).
