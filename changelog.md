@@ -2,7 +2,7 @@
 
 ## 2026-12-08 · 稳定 sitemap lastmod，并从既有说明补图片 alt
 
-- 索引页 sitemap `lastmod` 不再使用构建当天的日期。首页 / 项目 / 写作 / 摄影取所列内容的 Notion `edited`（及 `content/pages.mjs` 的 git 提交日），地图取足迹条目日期，音乐取 `spotify.json` 的 `syncedAt`，工具取 `pages.mjs` 的 git 提交日。文章页仍用 Notion `edited`。URL 列表仍为 47 条，不含 `/v2`、`/download`、`/projects/polaris/`、`/projects/recap/`。
+- 索引页 sitemap `lastmod` 不再使用构建当天的日期。写作 / 摄影取所列页的 Notion `edited`（写作页还含 HIG 章节与 about）；首页与项目索引再与 `content/pages.mjs` 的 git 提交日取 max（朋友链接、独立产品卡等写在该文件）；地图取足迹条目日期；音乐取 `spotify.json` 的 `syncedAt`；工具取 `pages.mjs` 的 git 提交日。缺日期则省略 `lastmod`。文章页仍用 Notion `edited`。URL 列表仍为 47 条，不含 `/v2`、`/download`、`/projects/polaris/`、`/projects/recap/`。
 - Notion 正文图在缺少 caption 时，改从相邻灰色图题、「如下图…」句或摄影页标题补 `alt`；已有 caption 的图（如智能猫砂机）不变；无说明的配图保持空 alt。
 - 验证方式：`npm test`（16）、`npm run build`、`xmllint --noout public/sitemap.xml`；连续两次构建 `sitemap.xml` 字节级一致；索引 `lastmod` 均非构建日；身份文案仍为「独立开发者」/ Indie Maker。
 

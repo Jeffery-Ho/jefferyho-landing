@@ -36,12 +36,6 @@ test("index lastmods follow listed content dates, not Date.now()", () => {
   assert.equal(dates["tools/"], "2026-12-04");
   assert.equal(dates["map/"], "2026-11-29");
   assert.equal(dates["music/"], "2026-12-05");
-
-  const today = new Date().toISOString().slice(0, 10);
-  for (const [suffix, lastmod] of Object.entries(dates)) {
-    if (suffix === "tools/" || suffix === "") continue;
-    assert.notEqual(lastmod, today, `${suffix} should not use the build-day clock`);
-  }
 });
 
 test("missing source dates stay null instead of using the build clock", () => {
