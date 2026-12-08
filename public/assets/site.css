@@ -937,17 +937,17 @@ h2.bg-teal, h3.bg-teal, h2[class^="bg-"], h3[class^="bg-"], h4[class^="bg-"] { d
 .embed[hidden], .doc[hidden] { display: none; }
 .panel > .doc:not([hidden]) { flex: 1 0 auto; }
 .panel:has(.embed:not([hidden])) > .foot { display: none; }
-/* Address bar: a quiet capsule above the framed site; the host copies the URL */
+/* Address bar: a square strip above the framed site; the host copies the URL */
 .embed-bar {
   --kd-surface: var(--chrome);
   flex: none; display: flex; align-items: center; gap: 2px; height: 32px; padding-right: 4px;
-  border-radius: 10px; background: var(--chrome); box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--chrome); box-shadow: inset 0 0 0 1px var(--border);
   transition: background-color .1s ease;
 }
 .embed-bar:hover { --kd-surface: var(--surface); background: var(--surface); }
 .embed-url {
   flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px;
-  border: 0; border-radius: 10px; background: none; font-size: 12px; color: var(--faint); text-align: left;
+  border: 0; background: none; font-size: 12px; color: var(--faint); text-align: left;
   cursor: pointer; transition: color .1s ease;
 }
 .embed-url .icon { width: 14px; height: 14px; }
@@ -963,7 +963,7 @@ h2.bg-teal, h3.bg-teal, h2[class^="bg-"], h3[class^="bg-"], h4[class^="bg-"] { d
 .embed-bar[data-copied] .embed-act .icon-copy { display: none; }
 .embed-bar[data-copied] .embed-act .icon-check { display: block; }
 .embed-frame {
-  flex: 1; width: 100%; min-height: 0; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+  flex: 1; width: 100%; min-height: 0; border: 1px solid var(--border); background: #fff;
 }
 .venture-shot { display: block; margin-top: 28px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .venture-shot img { display: block; width: 100%; height: auto; }
