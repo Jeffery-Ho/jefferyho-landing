@@ -46,8 +46,68 @@ export function rich(segments, ctx) {
     .join("");
 }
 
-function image(n, ctx) {
-  const alt = plain(n.caption);
+function isGray(n) {
+  if (!n) return false;
+  if (n.color && String(n.color).split("_")[0] === "gray") return true;
+  const segs = n.r ?? [];
+  return segs.length > 0 && segs.every((s) => (s[1] ?? []).some((a) => a[0] === "h" && String(a[1]).startsWith("gray")));
+}
+
+function figureLabel(n) {
+  if (!n || n.t !== "text" || !isGray(n)) return "";
+  const text = plain(n.r).replace(/\s+/g, " ").trim();
+  if (text.length < 2 || text.length > 80) return "";
+  if (/^(图源|图片已|目录|正文共计)/.test(text)) return "";
+  if (/^[❗️❗]/.test(text)) return "";
+  return text;
+}
+
+function asShownFromText(text) {
+  if (!text) return "";
+  const named = text.match(/如下图(?:所示)?(?:为|是)([^。；\n]+)/);
+  if (named) return named[1].trim();
+  if (!/如下图所示/.test(text)) return "";
+  const before = text.split(/如下图/)[0];
+  const last = before
+    .split(/[，,。；;]/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .at(-1) ?? "";
+  const clip = last.replace(/^.*进行\s*/, "").trim();
+  if (clip.length >= 4 && clip.length <= 40) return clip;
+  if (last.length >= 4 && last.length <= 40) return last;
+  return "";
+}
+
+function nearestFigureLabel(nodes, i) {
+  for (let j = i + 1; j < nodes.length; j++) {
+    if (nodes[j].t === "image") continue;
+    const label = figureLabel(nodes[j]);
+    return label;
+  }
+  for (let j = i - 1; j >= 0; j--) {
+    if (nodes[j].t === "image") continue;
+    return figureLabel(nodes[j]);
+  }
+  return "";
+}
+
+function asShownFromPrev(nodes, i) {
+  for (let j = i - 1; j >= 0; j--) {
+    if (nodes[j].t === "image") continue;
+    return asShownFromText(plain(nodes[j].r));
+  }
+  return "";
+}
+
+export function inferredAlt(nodes, index, { fallbackAlt = "", asShownAlt = "" } = {}) {
+  const n = nodes[index];
+  const caption = plain(n?.caption).trim();
+  if (caption) return caption;
+  return nearestFigureLabel(nodes, index) || asShownFromPrev(nodes, index) || asShownAlt || fallbackAlt || "";
+}
+
+function image(n, ctx, alt = "") {
   const cap = n.caption?.length ? `<figcaption>${rich(n.caption, ctx)}</figcaption>` : "";
   return `<figure class="n-image"><img src="${ctx.media}${esc(n.file)}" width="${n.w}" height="${n.h}" alt="${esc(alt)}" loading="lazy" decoding="async">${cap}</figure>`;
 }
@@ -118,7 +178,7 @@ export function renderBlocks(nodes, ctx) {
         out.push("<hr>");
         break;
       case "image":
-        out.push(image(n, ctx));
+        out.push(image(n, ctx, inferredAlt(nodes, i, ctx)));
         break;
       case "bookmark":
         out.push(linkCard(n.href, n.title, n.desc));
@@ -136,8 +196,10 @@ export function renderBlocks(nodes, ctx) {
         const cols = (n.c ?? []).filter((c) => c.t === "column");
         const total = cols.reduce((s, c) => s + (c.ratio ?? 1 / cols.length), 0);
         const tmpl = cols.map((c) => `${(((c.ratio ?? 1 / cols.length) / total) * 100).toFixed(2)}fr`).join(" ");
+        const asShown = asShownFromPrev(nodes, i);
+        const childCtx = asShown && !ctx.asShownAlt ? { ...ctx, asShownAlt: asShown } : ctx;
         out.push(
-          `<div class="n-columns" style="--cols:${tmpl}">${cols.map((c) => `<div class="n-column">${renderBlocks(c.c, ctx)}</div>`).join("")}</div>`
+          `<div class="n-columns" style="--cols:${tmpl}">${cols.map((c) => `<div class="n-column">${renderBlocks(c.c, childCtx)}</div>`).join("")}</div>`
         );
         break;
       }
