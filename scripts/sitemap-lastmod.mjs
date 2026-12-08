@@ -7,6 +7,10 @@ export function maxDate(dates) {
   return vals.length ? vals.slice().sort().at(-1) : null;
 }
 
+export function lastmodXml(date) {
+  return date ? `\n    <lastmod>${date}</lastmod>` : "";
+}
+
 export function gitSourceDate(cwd, rel) {
   try {
     const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", rel], {

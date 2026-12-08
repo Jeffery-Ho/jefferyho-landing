@@ -34,7 +34,7 @@ import ToolboxIcon from "kubai-icons/duotone/icons/toolbox";
 import UserIcon from "kubai-icons/duotone/icons/user";
 import { footprints, friends, independentSlugs, pagePath, pages, toolCategories, tools, ventures } from "../content/pages.mjs";
 import { esc, firstImage, renderBlocks, textOf } from "./render-notion.mjs";
-import { gitSourceDate, indexLastmods, shDate } from "./sitemap-lastmod.mjs";
+import { gitSourceDate, indexLastmods, lastmodXml, shDate } from "./sitemap-lastmod.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://jefferyho.com";
@@ -1578,8 +1578,7 @@ const indexLastmod = indexLastmods({
 const pairEntries = (suffix = "") =>
   [`${SITE}${BASE}${suffix}`, `${SITE}${BASE}en/${suffix}`].map(
     (loc) => `  <url>
-    <loc>${loc}</loc>
-    <lastmod>${indexLastmod[suffix]}</lastmod>
+    <loc>${loc}</loc>${lastmodXml(indexLastmod[suffix])}
     <xhtml:link rel="alternate" hreflang="zh-CN" href="${SITE}${BASE}${suffix}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}${BASE}en/${suffix}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${BASE}${suffix}"/>

@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { indexLastmods, maxDate, shDate } from "./sitemap-lastmod.mjs";
+import { indexLastmods, lastmodXml, maxDate, shDate } from "./sitemap-lastmod.mjs";
+
+test("lastmodXml omits the element when the date is missing", () => {
+  assert.equal(lastmodXml("2026-11-29"), "\n    <lastmod>2026-11-29</lastmod>");
+  assert.equal(lastmodXml(null), "");
+});
 
 test("maxDate returns the latest YYYY-MM-DD and ignores empty values", () => {
   assert.equal(maxDate(["2024-01-01", "", "2026-11-30", null, "2025-10-16"]), "2026-11-30");
@@ -37,6 +42,23 @@ test("index lastmods follow listed content dates, not Date.now()", () => {
     if (suffix === "tools/" || suffix === "") continue;
     assert.notEqual(lastmod, today, `${suffix} should not use the build-day clock`);
   }
+});
+
+test("missing source dates stay null instead of using the build clock", () => {
+  const dates = indexLastmods({
+    writing: ["2025-10-16T00:00:00.000Z"],
+    chapters: [],
+    about: [],
+    projects: [],
+    photography: [],
+    footprintDates: [],
+    musicSyncedAt: null,
+    pagesSourceDate: null,
+  });
+  assert.equal(dates["writing/"], "2025-10-16");
+  assert.equal(dates["tools/"], null);
+  assert.equal(dates["music/"], null);
+  assert.equal(dates["map/"], null);
 });
 
 test("same content dates yield the same lastmods across repeated calls", () => {
