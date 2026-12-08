@@ -34,6 +34,7 @@ import ToolboxIcon from "kubai-icons/duotone/icons/toolbox";
 import UserIcon from "kubai-icons/duotone/icons/user";
 import { footprints, friends, independentSlugs, pagePath, pages, toolCategories, tools, ventures } from "../content/pages.mjs";
 import { esc, firstImage, renderBlocks, textOf } from "./render-notion.mjs";
+import { gitSourceDate, indexLastmods, shDate } from "./sitemap-lastmod.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://jefferyho.com";
@@ -208,7 +209,6 @@ const data = Object.fromEntries(
 const hex = (id) => id.replace(/-/g, "");
 const byHex = Object.fromEntries(pages.map((p) => [hex(p.id), p]));
 const bySlug = Object.fromEntries(pages.filter((p) => !p.parent).map((p) => [p.slug, p]));
-const shDate = (iso) => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" });
 const dateOf = (p) => p.date ?? data[p.id].published ?? shDate(data[p.id].created);
 const urlOf = (p) => `${BASE}${p.alias ?? pagePath(p).replace(/\/$/, "")}/`;
 const rendered = pages.filter((p) => !p.alias); // alias entries point at another page
@@ -1372,6 +1372,7 @@ function articlePage(p) {
     media: `${BASE}media/`,
     resolveLink: resolver(p),
     collection: () => (p.slug === "rereading-hig" ? chapterList() : null),
+    fallbackAlt: p.section === "photography" ? p.zh : "",
   };
   const { html: bodyHtml, items: headings } = outline(renderBlocks(d.body, ctx));
   const text = textOf(d.body);
@@ -1563,12 +1564,22 @@ for (const p of rendered) write(pagePath(p), articlePage(p));
 for (const v of ventures) write(pagePath(v), venturePage(v));
 console.log(`wrote 2 home pages + 12 index pages + ${rendered.length} article pages + ${ventures.length} product pages`);
 
-const today = new Date().toISOString().slice(0, 10);
+const editedOf = (list) => list.map((p) => data[p.id]?.edited);
+const indexLastmod = indexLastmods({
+  writing: editedOf(home.writing),
+  chapters: editedOf(chapters),
+  about: editedOf(home.about),
+  projects: editedOf([...home.indie, ...home.work]),
+  photography: editedOf(home.photography),
+  footprintDates: footprints.map((f) => f.date).filter(Boolean),
+  musicSyncedAt: spotifyData.syncedAt,
+  pagesSourceDate: gitSourceDate(ROOT, "content/pages.mjs"),
+});
 const pairEntries = (suffix = "") =>
   [`${SITE}${BASE}${suffix}`, `${SITE}${BASE}en/${suffix}`].map(
     (loc) => `  <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${indexLastmod[suffix]}</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="${SITE}${BASE}${suffix}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}${BASE}en/${suffix}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${BASE}${suffix}"/>

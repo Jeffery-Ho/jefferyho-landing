@@ -6,6 +6,7 @@
     "sync": "NODE_USE_ENV_PROXY=1 node scripts/notion-sync.mjs",
     "sync:spotify": "node scripts/spotify-sync.mjs",
     "build": "node scripts/build.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "og": "swift scripts/og.swift",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
