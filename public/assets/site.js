@@ -716,6 +716,25 @@
     }
   }
 
+  // Embed address bar: copy the site URL (brief "copied" state) or reload the framed site.
+  document.addEventListener("click", function (e) {
+    var copyBtn = e.target.closest && e.target.closest("[data-embed-copy]");
+    var reloadBtn = !copyBtn && e.target.closest && e.target.closest("[data-embed-reload]");
+    if (!copyBtn && !reloadBtn) return;
+    var bar = (copyBtn || reloadBtn).closest("[data-embed-bar]");
+    if (reloadBtn) {
+      var frame = bar && bar.parentNode.querySelector("iframe");
+      if (frame && frame.src) frame.src = frame.src;
+      return;
+    }
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(copyBtn.getAttribute("data-embed-copy")).then(function () {
+      bar.setAttribute("data-copied", "");
+      clearTimeout(bar._copiedTimer);
+      bar._copiedTimer = setTimeout(function () { bar.removeAttribute("data-copied"); }, 1400);
+    }, function () {});
+  });
+
   // Typing line in the prompt box: walks mixed text characters and inline app icon cards,
   // types them out, holds (pausing while hovered so stacked icons stay clickable), erases, and loops.
   function initTyping(panel) {

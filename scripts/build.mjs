@@ -11,7 +11,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { toSvg } from "kubai-icons";
 import CameraIcon from "kubai-icons/duotone/icons/camera";
+import CheckIcon from "kubai-icons/duotone/icons/circle-check";
 import ChevronRightIcon from "kubai-icons/duotone/icons/circle-chevron-right";
+import CopyIcon from "kubai-icons/duotone/icons/copy";
 import XIcon from "kubai-icons/duotone/icons/circle-x";
 import ExternalLinkIcon from "kubai-icons/duotone/icons/external-link";
 import FileTextIcon from "kubai-icons/duotone/icons/file-text";
@@ -23,6 +25,7 @@ import MenuIcon from "kubai-icons/duotone/icons/menu";
 import MonitorIcon from "kubai-icons/duotone/icons/monitor";
 import MoonIcon from "kubai-icons/duotone/icons/moon";
 import PencilIcon from "kubai-icons/duotone/icons/pencil";
+import RotateIcon from "kubai-icons/duotone/icons/rotate-cw";
 import SearchIcon from "kubai-icons/duotone/icons/search";
 import ShareIcon from "kubai-icons/duotone/icons/share";
 import SidebarIcon from "kubai-icons/duotone/icons/sidebar";
@@ -51,6 +54,9 @@ const ICON_SPECS = {
   share: [ShareIcon, "icon"],
   globe: [GlobeIcon, "icon"],
   ext: [ExternalLinkIcon, "icon ext"],
+  copy: [CopyIcon, "icon icon-copy"],
+  check: [CheckIcon, "icon icon-check"],
+  reload: [RotateIcon, "icon"],
   chevron: [ChevronRightIcon, "icon chevron"],
   x: [XIcon, "icon"],
   menu: [MenuIcon, "icon"],
@@ -332,6 +338,9 @@ const i18n = {
     expandSide: "展开侧栏",
     resizeSide: "调整侧栏宽度",
     openSite: "打开网站",
+    copyUrl: "复制网址",
+    copied: "已复制",
+    reload: "重新加载",
     chapters: "章节",
     nav: "站内导航",
     menu: "菜单",
@@ -417,6 +426,9 @@ const i18n = {
     expandSide: "Expand sidebar",
     resizeSide: "Resize sidebar",
     openSite: "Open site",
+    copyUrl: "Copy URL",
+    copied: "Copied",
+    reload: "Reload",
     chapters: "Chapters",
     nav: "Site",
     menu: "Menu",
@@ -1475,15 +1487,21 @@ function venturePage(v) {
             <a class="prompt-btn venture-open" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(t.openSite)} · ${esc(host)}${I.ext}</a>
           </article>
         </div>`;
+  const embedBar = `<div class="embed-bar" data-embed-bar>
+            <button class="embed-url" type="button" data-embed-copy="${esc(v.href)}" title="${esc(v.href)}" aria-label="${esc(t.copyUrl)}">${I.globe}<span class="embed-host">${esc(host)}</span><span class="embed-copied" aria-live="polite">${esc(t.copied)}</span></button>
+            <button class="tool embed-act" type="button" data-embed-copy="${esc(v.href)}" aria-label="${esc(t.copyUrl)}" title="${esc(t.copyUrl)}">${I.copy}${I.check}</button>
+            <button class="tool embed-act" type="button" data-embed-reload aria-label="${esc(t.reload)}" title="${esc(t.reload)}">${I.reload}</button>
+            <a class="tool embed-act" href="${esc(v.href)}" target="_blank" rel="noopener" aria-label="${esc(t.openSite)}" title="${esc(t.openSite)}">${I.ext}</a>
+          </div>`;
   const body = v.embed
     ? v.embedOrigins
       ? `        <div class="embed" data-embed-origins="${esc(v.embedOrigins.join(" "))}">
-          <div class="embed-bar">${I.globe}<span class="embed-host">${esc(host)}</span><a class="tool" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(t.openSite)}${I.ext}</a></div>
+          ${embedBar}
           <iframe class="embed-frame" data-embed-src="${esc(v.href)}" title="${esc(v.zh)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; fullscreen"></iframe>
         </div>
 ${intro(" data-embed-fallback hidden")}`
       : `        <div class="embed">
-          <div class="embed-bar">${I.globe}<span class="embed-host">${esc(host)}</span><a class="tool" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(t.openSite)}${I.ext}</a></div>
+          ${embedBar}
           <iframe class="embed-frame" src="${esc(v.href)}" title="${esc(v.zh)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; fullscreen"></iframe>
         </div>`
     : intro();
