@@ -2,15 +2,21 @@
 
 ## 2026-12-09 · 顶栏新增 Figma 风格 Memoji 访客头像、IP 访客编号与实时在线/聊天
 
-- 创建 Cloudflare D1 数据库 `jefferyho-visitors`（迁移文件 `migrations/0001_visitors.sql`、`migrations/0002_visitor_avatar.sql`）并在 `wrangler.jsonc` 绑定为 `VISITORS_DB`，本地与远端均已应用建表与 `avatar_id` 字段迁移。
-- 新增 Cloudflare Durable Object `PresenceRoom`（`src/presence.ts`，在 `wrangler.jsonc` 绑定为 `PRESENCE_ROOM`），通过 WebSocket Hibernation API 实现实时在线人数统计、多人状态/头像/昵称同步、前后台自动离线检测，以及点对点单人实时私聊（`dm`，仅转发给发送者与指定接收者两条 WebSocket，不广播给第三方、零落盘不保存任何历史记录，关闭或刷新网页即清除，内置 1s 防刷频限流）。
+- 创建 Cloudflare D1 数据库 `jefferyho-visitors`（迁移文件 `migrations/0001_visitors.sql`、`migrations/0002_visitor_avatar.sql`、`migrations/0003_visitor_nickname.sql`）并在 `wrangler.jsonc` 绑定为 `VISITORS_DB`，本地与远端均已应用建表、头像与昵称字段迁移。
+- 新增 Cloudflare Durable Object `PresenceRoom`（`src/presence.ts`，在 `wrangler.jsonc` 绑定为 `PRESENCE_ROOM`），通过 WebSocket Hibernation API 实现实时在线人数统计、同访客多标签页去重、多人状态/头像/昵称同步、前后台自动离线检测，以及点对点单人实时私聊（`dm`，仅转发给发送者与指定接收者两条 WebSocket，不广播给第三方、零落盘不保存任何历史记录，关闭或刷新网页即清除，内置 1s 防刷频限流）。
 - 在 Worker (`src/index.ts`) 新增 `GET /api/visitor`、`POST /api/visitor/avatar`、`POST /api/visitor/nickname` 与 `GET /api/presence`（WebSocket Upgrade）接口：对 `CF-Connecting-IP`（降级 `X-Forwarded-For` / `127.0.0.1`）做 SHA-256 哈希去重，不存储明文 IP；先查后插避免重复访问消耗序号，支持持久化自定义头像（`1..81`）与自定义昵称（最多 12 字），并由服务端校验真实访客编号、头像与昵称后透传给 `PresenceRoom`。
 - 在顶栏右侧工具区（`scripts/build.mjs`、`public/assets/site.css`、`public/assets/site.js`）新增 Memoji 访客头像（首位为用户提供的派对贝雷帽 Memoji，换柔和浅蓝底 `#C7E5FF` 并视觉居中对齐底部圆框；后接从 Figma Community Memoji Avatars 库完整导出的 80 张 `138×138` 统一比例 PNG，共 81 张存放于 `public/icons/visitors/`）：
-  - 顶栏采用 Figma UI3 风格胶囊触发器（`24px` 头像 + 向下小箭头 + 右下角在线绿 `#14AE5C` / 聊天蓝 `#0D99FF` / 离线灰 `#8E9299` 状态圆点），位于语言与主题切换按钮左侧；有其他在线访客时在其左侧由竖分隔线隔开，叠放最多 3 个 `22px` 在线访客头像与 `+N` 计数标，且两套悬停浮层完全独立：移入具体访客头像弹出对方专属卡片（昵称、在线状态与「聊两句」按钮），移入 `+N` 查看当前在线访客人数与列表，移入自己头像仅展开自身浮层。
+  - 顶栏采用 Figma UI3 风格胶囊触发器（`28px` 头像 + 向下小箭头 + 右下角在线绿 `#14AE5C` / 聊天蓝 `#0D99FF` / 离线灰 `#8E9299` 状态圆点），位于语言与主题切换按钮左侧；有其他在线访客时在其左侧由竖分隔线隔开，叠放最多 3 个 `26px` 在线访客头像与 `+N` 计数标，且两套悬停浮层完全独立：移入具体访客头像弹出对方专属卡片（昵称、状态、`No.N` 徽标与「聊两句」按钮），移入 `+N` 查看当前在线访客人数与列表，移入自己头像仅展开自身浮层。
   - 每个会话首次进入时触发头像弹性入场 + 蓝色脉冲环，并自动弹出精简无尖角欢迎浮层（约 3.6 秒后自动淡出收起，遵循 `prefers-reduced-motion`）。
   - 悬停或点击展开 Figma UI3 风格无尖角圆角浮层（深色 `#1E1E1E`）：第一行展示可点击弹出状态菜单（在线 / 聊天 / 离线）的 `36px` 头像、主标题「欢迎！昵称」（支持点击原地编辑自定义昵称，最多 12 字，清空恢复默认「动词 + 动物」随机昵称）与副行「你是第 N 位访客」；第二行展示全宽 Figma 蓝主按钮「换头像」（按需展开 81 张 Memoji 4 列滚动选择网格）；单人私聊入口统一收归左侧在线访客头像（收到未读私聊时对应访客头像右上角亮起红点提示，点开即进入对方信息置顶的 1v1 聊天窗口并常驻「仅双方实时可见，不保留任何聊天消息」备注）。
 - 顶栏标签恢复贴合边缘风格（`.tabs` 去左右内边距与间隙，`.tab` 撑满顶栏高度，选中标签去上描边，仅保留左右竖分隔线并与下方内容区无缝连通）。
-- 验证方式：`npm run build`、`node --check public/assets/site.js`；本地 `wrangler dev` 实测 `/api/visitor` 多 IP 连续递增与幂等不跳号、`POST /api/visitor/avatar` 读写持久化，以及多标签页 WebSocket 实时在线人数、状态圆点切换（绿/灰/蓝）、实时聊天消息同步与刷新后聊天记录持久化。
+- 验证方式：`npm run build`、`node --check public/assets/site.js`；本地 `wrangler dev` 实测 `/api/visitor` 多 IP 连续递增与幂等不跳号、`POST /api/visitor/avatar` 与 `POST /api/visitor/nickname` 持久化，以及三端 WebSocket 实测单人私聊隔离与零历史落盘。
+
+## 2026-12-08 · 稳定 sitemap lastmod，并从既有说明补图片 alt
+
+- 索引页 sitemap `lastmod` 不再使用构建当天的日期。写作 / 摄影取所列页的 Notion `edited`（写作页还含 HIG 章节与 about）；首页与项目索引再与 `content/pages.mjs` 的 git 提交日取 max（朋友链接、独立产品卡等写在该文件）；地图取足迹条目日期；音乐取 `spotify.json` 的 `syncedAt`；工具取 `pages.mjs` 的 git 提交日。缺日期则省略 `lastmod`。文章页仍用 Notion `edited`。URL 列表仍为 47 条，不含 `/v2`、`/download`、`/projects/polaris/`、`/projects/recap/`。
+- Notion 正文图在缺少 caption 时，改从相邻灰色图题、「如下图…」句或摄影页标题补 `alt`；已有 caption 的图（如智能猫砂机）不变；无说明的配图保持空 alt。
+- 验证方式：`npm test`（16）、`npm run build`、`xmllint --noout public/sitemap.xml`；连续两次构建 `sitemap.xml` 字节级一致；索引 `lastmod` 均非构建日；身份文案仍为「独立开发者」/ Indie Maker。
 
 ## 2026-12-08 · 标签栏去分隔线、嵌入页改描边地址栏，补齐悬停过渡
 
