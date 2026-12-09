@@ -1317,16 +1317,25 @@ button { font: inherit; color: inherit; }
   :root[data-side-anim][data-side-collapsed] .side {
     transition: margin-left .2s cubic-bezier(.22, 1, .36, 1), border-right-color .2s ease, visibility 0s linear .2s;
   }
-  :root[data-side-collapsed] .side-expand-btn { display: inline-flex; }
+  .side-expand-btn {
+    display: inline-flex; width: 0; min-width: 0; margin: 0; overflow: hidden;
+    opacity: 0; pointer-events: none;
+  }
+  :root[data-side-anim] .side-expand-btn {
+    transition: width .2s cubic-bezier(.22, 1, .36, 1), margin .2s cubic-bezier(.22, 1, .36, 1), opacity .16s ease;
+  }
+  :root[data-side-collapsed] .side-expand-btn {
+    width: 28px; margin: 0 6px 0 6px; opacity: 1; pointer-events: auto;
+  }
 }
 
 /* ---------- Home panel ---------- */
-.home { width: 100%; max-width: 1080px; margin: 0 auto; padding: 32px clamp(20px, 4cqi, 48px) 44px; }
+.home { width: 100%; max-width: 1080px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 48px) 44px; }
 .home.home-with-banner { padding-top: 0; }
 .panel:has(.home) > .foot { width: 100%; max-width: 1080px; margin: 0 auto; }
 
 .home-banner {
-  width: 100%; aspect-ratio: 3 / 1; max-height: 228px; min-height: 112px;
+  width: 100%; height: clamp(140px, 20vw, 228px);
   overflow: hidden; background: #111214; border-bottom: 1px solid var(--border);
 }
 .home-banner img {
