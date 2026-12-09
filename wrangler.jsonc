@@ -9,6 +9,28 @@
     // The Worker runs first so it can redirect www before serving assets.
     "run_worker_first": true
   },
+  "d1_databases": [
+    {
+      "binding": "VISITORS_DB",
+      "database_name": "jefferyho-visitors",
+      "database_id": "714e00cb-facc-4055-a0d1-4c114c08598a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PRESENCE_ROOM",
+        "class_name": "PresenceRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PresenceRoom"]
+    }
+  ],
   // Catch-all for the personal site. /download and /en-US/download return 410 in the Worker
   // (do not add more-specific notion2 routes for those paths).
   "routes": [

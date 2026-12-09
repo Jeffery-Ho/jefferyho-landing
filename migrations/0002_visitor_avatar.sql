@@ -1,0 +1,1 @@
+ALTER TABLE visitors ADD COLUMN avatar_id INTEGER;

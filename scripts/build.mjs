@@ -347,6 +347,31 @@ const i18n = {
     toc: "本页目录",
     other: { href: `${BASE}en/`, label: "EN", lang: "en", aria: "Switch to English" },
     theme: { system: "主题：跟随系统", light: "主题：浅色", dark: "主题：深色" },
+    visitor: {
+      label: "访客身份",
+      greetingPrefix: "你是第 ",
+      greetingSuffix: " 位访客",
+      welcomePrefix: "欢迎！",
+      editNickname: "点击修改昵称（最多 12 字）",
+      nicknamePlaceholder: "输入昵称（最多 12 字）",
+      loading: "正在连接…",
+      unavailable: "欢迎来访",
+      chooseAvatar: "换头像",
+      avatarOption: "头像",
+      onlineSuffix: " 人在线",
+      statusOnline: "在线",
+      statusChat: "聊天",
+      statusOffline: "离线",
+      statusHint: "（点击切换状态）",
+      actionChat: "聊两句",
+      chatEmpty: "打个招呼吧",
+      chatBack: "返回",
+      chatNoPeers: "当前暂无其他在线访客",
+      chatPickPeer: "选择一位在线访客开始私聊",
+      chatPlaceholder: "发一条私聊消息…",
+      chatNotice: "仅双方实时可见，不保留任何聊天消息",
+      chatSend: "发送",
+    },
     avatarAlt: "Jeffery 的插画头像",
     jobTitle: "产品设计师与独立开发者",
     city: "深圳",
@@ -435,6 +460,31 @@ const i18n = {
     toc: "On this page",
     other: { href: BASE, label: "中文", lang: "zh-CN", aria: "切换到中文" },
     theme: { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" },
+    visitor: {
+      label: "Visitor badge",
+      greetingPrefix: "You're visitor No.",
+      greetingSuffix: "",
+      welcomePrefix: "Welcome! ",
+      editNickname: "Click to edit nickname (max 12 chars)",
+      nicknamePlaceholder: "Nickname (max 12)",
+      loading: "Connecting…",
+      unavailable: "Welcome!",
+      chooseAvatar: "Change avatar",
+      avatarOption: "Avatar",
+      onlineSuffix: " online",
+      statusOnline: "Online",
+      statusChat: "Chat",
+      statusOffline: "Offline",
+      statusHint: " (click to switch status)",
+      actionChat: "Chat live",
+      chatEmpty: "Say hi",
+      chatBack: "Back",
+      chatNoPeers: "No other visitors online right now",
+      chatPickPeer: "Pick an online visitor to chat",
+      chatPlaceholder: "Send a direct message…",
+      chatNotice: "Live 1-on-1 only · no chat messages are stored",
+      chatSend: "Send",
+    },
     avatarAlt: "Illustrated portrait of Jeffery",
     jobTitle: "Product Designer & Indie Maker",
     city: "Shenzhen",
@@ -739,6 +789,61 @@ function tabbar(t, tab, otherHref = t.other.href) {
       <div class="tab tab-home" role="presentation" data-tab="${t.path}"${tab ? "" : ' aria-current="page"'}><a href="${t.path}" class="tab-link" aria-label="${esc(t.home)}">${I.home}<span class="tab-home-label">Jeffery Ho</span></a></div>${current}
     </nav>
     <div class="tools">
+      <div class="visitor" data-visitor data-status="online" data-greeting-prefix="${esc(t.visitor.greetingPrefix)}" data-greeting-suffix="${esc(t.visitor.greetingSuffix)}" data-welcome-prefix="${esc(t.visitor.welcomePrefix)}" data-unavailable="${esc(t.visitor.unavailable)}" data-avatar-option="${esc(t.visitor.avatarOption)}" data-online-suffix="${esc(t.visitor.onlineSuffix)}" data-status-online="${esc(t.visitor.statusOnline)}" data-status-chat="${esc(t.visitor.statusChat)}" data-status-offline="${esc(t.visitor.statusOffline)}" data-status-hint="${esc(t.visitor.statusHint)}" data-action-chat="${esc(t.visitor.actionChat)}" data-chat-empty="${esc(t.visitor.chatEmpty)}" data-chat-no-peers="${esc(t.visitor.chatNoPeers)}" data-chat-pick="${esc(t.visitor.chatPickPeer)}" data-locale="${esc(t.lang)}">
+        <div class="visitor-peers-wrap" data-peers-wrap hidden>
+          <div class="visitor-peers" data-visitor-peers></div>
+          <div class="visitor-peer-pop" data-peer-pop hidden></div>
+        </div>
+        <div class="visitor-self" data-visitor-self>
+          <button class="visitor-btn" type="button" data-visitor-btn aria-label="${esc(t.visitor.label)}" aria-expanded="false" aria-controls="visitor-pop">
+            <span class="visitor-avatar-wrap" aria-hidden="true">
+              <span class="visitor-avatar"><img class="visitor-img" data-visitor-img src="${BASE}icons/visitors/1.png" alt="" width="28" height="28" decoding="async"></span>
+              <span class="visitor-dot"></span>
+            </span>
+            <svg class="visitor-caret" viewBox="0 0 12 12" width="10" height="10" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="visitor-pop" id="visitor-pop" data-visitor-pop hidden>
+            <div class="visitor-pop-head" role="status">
+              <div class="visitor-status-anchor">
+                <button type="button" class="visitor-pop-avatar-wrap" data-status-trigger aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t.visitor.statusOnline + t.visitor.statusHint)}" title="${esc(t.visitor.statusOnline + t.visitor.statusHint)}">
+                  <span class="visitor-pop-avatar"><img class="visitor-img" data-visitor-img src="${BASE}icons/visitors/1.png" alt="" width="36" height="36" decoding="async"></span>
+                  <span class="visitor-dot" aria-hidden="true"></span>
+                </button>
+                <div class="visitor-status-menu" data-status-menu role="menu" hidden>
+                  <button type="button" class="visitor-status-item" data-status-opt="online" role="menuitemradio" aria-checked="true"><span class="visitor-sdot is-online"></span><span>${esc(t.visitor.statusOnline)}</span><svg class="visitor-scheck" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <button type="button" class="visitor-status-item" data-status-opt="chat" role="menuitemradio" aria-checked="false"><span class="visitor-sdot is-chat"></span><span>${esc(t.visitor.statusChat)}</span><svg class="visitor-scheck" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <button type="button" class="visitor-status-item" data-status-opt="offline" role="menuitemradio" aria-checked="false"><span class="visitor-sdot is-offline"></span><span>${esc(t.visitor.statusOffline)}</span><svg class="visitor-scheck" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true"><path d="M2.5 6.2 5 8.7 9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+              </div>
+              <div class="visitor-pop-head-text">
+                <div class="visitor-pop-title" data-visitor-title>
+                  <span data-visitor-welcome>${esc(t.visitor.loading)}</span><button type="button" class="visitor-name-btn" data-name-edit aria-label="${esc(t.visitor.editNickname)}" title="${esc(t.visitor.editNickname)}" hidden><span data-visitor-name></span><svg class="visitor-name-pen" viewBox="0 0 12 12" width="10" height="10" fill="none" aria-hidden="true"><path d="M8.4 2.1a1.1 1.1 0 0 1 1.55 1.55L4.4 9.2 2 9.9l.7-2.4 5.7-5.4Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button><input type="text" class="visitor-name-input" data-name-input maxlength="12" autocomplete="off" placeholder="${esc(t.visitor.nicknamePlaceholder)}" aria-label="${esc(t.visitor.editNickname)}" hidden>
+                </div>
+                <p class="visitor-pop-online" data-visitor-online hidden></p>
+              </div>
+            </div>
+            <div class="visitor-controls">
+              <button type="button" class="visitor-primary-btn" data-visitor-tab="avatar" aria-pressed="false">${esc(t.visitor.chooseAvatar)}</button>
+            </div>
+            <div class="visitor-picker" data-visitor-picker data-visitor-pane="avatar" role="group" aria-label="${esc(t.visitor.chooseAvatar)}" hidden></div>
+            <div class="visitor-chat" data-visitor-pane="chat" hidden>
+              <div class="visitor-chat-head">
+                <div class="visitor-chat-peer" data-chat-peer></div>
+                <button type="button" class="visitor-chat-back" data-chat-close aria-label="${esc(t.visitor.chatBack)}" title="${esc(t.visitor.chatBack)}"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 3 9 9M9 3 3 9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="visitor-dm-bar" data-dm-bar hidden></div>
+              <div class="visitor-chat-list" data-visitor-chat-list>
+                <p class="visitor-chat-empty">${esc(t.visitor.chatEmpty)}</p>
+              </div>
+              <form class="visitor-chat-form" data-visitor-chat-form>
+                <input class="visitor-chat-input" type="text" maxlength="120" autocomplete="off" placeholder="${esc(t.visitor.chatPlaceholder)}" data-visitor-chat-input aria-label="${esc(t.visitor.chatPlaceholder)}">
+                <button class="visitor-chat-send" type="submit" data-visitor-chat-send>${esc(t.visitor.chatSend)}</button>
+              </form>
+              <p class="visitor-chat-note">${esc(t.visitor.chatNotice)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <a class="tool" href="${otherHref}" data-lang-switch data-other-base="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}" aria-label="${esc(t.other.aria)}" data-no-tab>${t.other.label}</a>
       <button class="tool" type="button" data-theme-toggle data-label-system="${esc(t.theme.system)}" data-label-light="${esc(t.theme.light)}" data-label-dark="${esc(t.theme.dark)}" aria-label="${esc(t.theme.system)}">${I.system}${I.light}${I.dark}</button>
     </div>
