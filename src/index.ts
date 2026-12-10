@@ -22,6 +22,7 @@ interface D1Database {
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   VISITORS_DB: D1Database;
+  VISITOR_COOKIE_SECRET?: string;
   PRESENCE_ROOM: {
     getByName(name: string): { fetch(request: Request): Promise<Response> };
   };
@@ -137,12 +138,123 @@ function clientIp(request: Request): string {
 
 const VISITOR_AVATAR_COUNT = 81;
 const VISITOR_NICKNAME_MAX = 12;
+const VISITOR_COOKIE_NAME = "jh_vid";
+const VISITOR_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+const DEFAULT_COOKIE_SECRET = "jefferyho-visitor-token-v1:714e00cb-facc-4055-a0d1-4c114c08598a";
+
+interface VisitorRow {
+  id: number;
+  avatar_id: number | null;
+  nickname: string | null;
+}
 
 function sanitizeNickname(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const cleaned = value.replace(/\s+/g, " ").trim();
   if (!cleaned) return null;
   return Array.from(cleaned).slice(0, VISITOR_NICKNAME_MAX).join("");
+}
+
+function getCookie(request: Request, name: string): string | null {
+  const header = request.headers.get("Cookie");
+  if (!header) return null;
+  for (const part of header.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    if (part.slice(0, idx).trim() === name) {
+      return part.slice(idx + 1).trim();
+    }
+  }
+  return null;
+}
+
+async function importCookieKey(secret: string): Promise<CryptoKey> {
+  return crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"]
+  );
+}
+
+function toHex(buf: ArrayBuffer): string {
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function fromHex(hex: string): Uint8Array | null {
+  if (!/^[0-9a-f]{64}$/i.test(hex)) return null;
+  const out = new Uint8Array(32);
+  for (let i = 0; i < 32; i++) {
+    out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+async function signVisitorToken(visitorId: number, env: Env): Promise<string> {
+  const key = await importCookieKey(env.VISITOR_COOKIE_SECRET || DEFAULT_COOKIE_SECRET);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`v1:${visitorId}`));
+  return `${visitorId}.${toHex(sig)}`;
+}
+
+async function verifyVisitorToken(token: string | null, env: Env): Promise<number | null> {
+  if (!token) return null;
+  const dot = token.indexOf(".");
+  if (dot <= 0) return null;
+  const idStr = token.slice(0, dot);
+  const sigHex = token.slice(dot + 1);
+  if (!/^\d+$/.test(idStr)) return null;
+  const id = Number(idStr);
+  if (!Number.isSafeInteger(id) || id <= 0) return null;
+  const sigBytes = fromHex(sigHex);
+  if (!sigBytes) return null;
+  const key = await importCookieKey(env.VISITOR_COOKIE_SECRET || DEFAULT_COOKIE_SECRET);
+  const ok = await crypto.subtle.verify("HMAC", key, sigBytes, new TextEncoder().encode(`v1:${id}`));
+  return ok ? id : null;
+}
+
+function buildVisitorCookie(token: string, request: Request): string {
+  const isHttps = new URL(request.url).protocol === "https:";
+  const secure = isHttps ? "; Secure" : "";
+  return `${VISITOR_COOKIE_NAME}=${token}; Path=/; Max-Age=${VISITOR_COOKIE_MAX_AGE}; HttpOnly; SameSite=Lax${secure}`;
+}
+
+async function resolveVisitor(
+  request: Request,
+  env: Env
+): Promise<{ row: VisitorRow; setCookie: string | null }> {
+  const rawToken = getCookie(request, VISITOR_COOKIE_NAME);
+  const tokenId = await verifyVisitorToken(rawToken, env);
+
+  if (tokenId !== null) {
+    const byId = await env.VISITORS_DB.prepare("SELECT id, avatar_id, nickname FROM visitors WHERE id = ?")
+      .bind(tokenId)
+      .first<VisitorRow>();
+    if (byId) {
+      return { row: byId, setCookie: null };
+    }
+  }
+
+  const ipHash = await hashVisitorIp(clientIp(request));
+  let row = await env.VISITORS_DB.prepare("SELECT id, avatar_id, nickname FROM visitors WHERE ip_hash = ?")
+    .bind(ipHash)
+    .first<VisitorRow>();
+
+  if (!row) {
+    await env.VISITORS_DB.prepare("INSERT OR IGNORE INTO visitors (ip_hash) VALUES (?)")
+      .bind(ipHash)
+      .run();
+    row = await env.VISITORS_DB.prepare("SELECT id, avatar_id, nickname FROM visitors WHERE ip_hash = ?")
+      .bind(ipHash)
+      .first<VisitorRow>();
+  }
+
+  if (!row) {
+    throw new Error("Failed to resolve visitor");
+  }
+
+  const token = await signVisitorToken(row.id, env);
+  return { row, setCookie: buildVisitorCookie(token, request) };
 }
 
 async function handleVisitorApi(request: Request, env: Env): Promise<Response> {
@@ -154,38 +266,28 @@ async function handleVisitorApi(request: Request, env: Env): Promise<Response> {
   }
 
   try {
-    const ipHash = await hashVisitorIp(clientIp(request));
-    let row = await env.VISITORS_DB.prepare("SELECT id, avatar_id, nickname FROM visitors WHERE ip_hash = ?")
-      .bind(ipHash)
-      .first<{ id: number; avatar_id: number | null; nickname: string | null }>();
-
-    if (!row) {
-      await env.VISITORS_DB.prepare("INSERT OR IGNORE INTO visitors (ip_hash) VALUES (?)")
-        .bind(ipHash)
-        .run();
-      row = await env.VISITORS_DB.prepare("SELECT id, avatar_id, nickname FROM visitors WHERE ip_hash = ?")
-        .bind(ipHash)
-        .first<{ id: number; avatar_id: number | null; nickname: string | null }>();
-    }
-
+    const { row, setCookie } = await resolveVisitor(request, env);
     const totalRow = await env.VISITORS_DB.prepare("SELECT COUNT(*) AS total FROM visitors")
       .first<{ total: number }>();
 
-    const visitorNumber = Number(row?.id ?? 0);
+    const visitorNumber = Number(row.id);
     const totalVisitors = Number(totalRow?.total ?? visitorNumber);
-    const rawAvatar = row?.avatar_id;
+    const rawAvatar = row.avatar_id;
     const avatarId =
       typeof rawAvatar === "number" && Number.isInteger(rawAvatar) && rawAvatar >= 1 && rawAvatar <= VISITOR_AVATAR_COUNT
         ? rawAvatar
         : null;
-    const nickname = sanitizeNickname(row?.nickname);
+    const nickname = sanitizeNickname(row.nickname);
+
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    };
+    if (setCookie) headers["Set-Cookie"] = setCookie;
 
     return new Response(JSON.stringify({ visitorNumber, totalVisitors, avatarId, nickname }), {
       status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "no-store",
-      },
+      headers,
     });
   } catch {
     return new Response(JSON.stringify({ error: "visitor_unavailable" }), {
@@ -225,27 +327,20 @@ async function handleVisitorAvatarApi(request: Request, env: Env): Promise<Respo
   }
 
   try {
-    const ipHash = await hashVisitorIp(clientIp(request));
-    let row = await env.VISITORS_DB.prepare("SELECT id FROM visitors WHERE ip_hash = ?")
-      .bind(ipHash)
-      .first<{ id: number }>();
+    const { row, setCookie } = await resolveVisitor(request, env);
+    await env.VISITORS_DB.prepare("UPDATE visitors SET avatar_id = ? WHERE id = ?")
+      .bind(avatarId, row.id)
+      .run();
 
-    if (!row) {
-      await env.VISITORS_DB.prepare("INSERT OR IGNORE INTO visitors (ip_hash, avatar_id) VALUES (?, ?)")
-        .bind(ipHash, avatarId)
-        .run();
-    } else {
-      await env.VISITORS_DB.prepare("UPDATE visitors SET avatar_id = ? WHERE ip_hash = ?")
-        .bind(avatarId, ipHash)
-        .run();
-    }
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    };
+    if (setCookie) headers["Set-Cookie"] = setCookie;
 
     return new Response(JSON.stringify({ avatarId }), {
       status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "no-store",
-      },
+      headers,
     });
   } catch {
     return new Response(JSON.stringify({ error: "visitor_unavailable" }), {
@@ -287,27 +382,20 @@ async function handleVisitorNicknameApi(request: Request, env: Env): Promise<Res
   const nickname = sanitizeNickname(rawNickname);
 
   try {
-    const ipHash = await hashVisitorIp(clientIp(request));
-    const row = await env.VISITORS_DB.prepare("SELECT id FROM visitors WHERE ip_hash = ?")
-      .bind(ipHash)
-      .first<{ id: number }>();
+    const { row, setCookie } = await resolveVisitor(request, env);
+    await env.VISITORS_DB.prepare("UPDATE visitors SET nickname = ? WHERE id = ?")
+      .bind(nickname, row.id)
+      .run();
 
-    if (!row) {
-      await env.VISITORS_DB.prepare("INSERT OR IGNORE INTO visitors (ip_hash, nickname) VALUES (?, ?)")
-        .bind(ipHash, nickname)
-        .run();
-    } else {
-      await env.VISITORS_DB.prepare("UPDATE visitors SET nickname = ? WHERE ip_hash = ?")
-        .bind(nickname, ipHash)
-        .run();
-    }
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    };
+    if (setCookie) headers["Set-Cookie"] = setCookie;
 
     return new Response(JSON.stringify({ nickname }), {
       status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "no-store",
-      },
+      headers,
     });
   } catch {
     return new Response(JSON.stringify({ error: "visitor_unavailable" }), {
@@ -333,27 +421,16 @@ async function handlePresenceApi(request: Request, env: Env): Promise<Response> 
   let avatarId = 1;
   let nickname = "";
   try {
-    const ipHash = await hashVisitorIp(clientIp(request));
-    let row = await env.VISITORS_DB.prepare("SELECT id, avatar_id, nickname FROM visitors WHERE ip_hash = ?")
-      .bind(ipHash)
-      .first<{ id: number; avatar_id: number | null; nickname: string | null }>();
-    if (!row) {
-      await env.VISITORS_DB.prepare("INSERT OR IGNORE INTO visitors (ip_hash) VALUES (?)")
-        .bind(ipHash)
-        .run();
-      row = await env.VISITORS_DB.prepare("SELECT id, avatar_id, nickname FROM visitors WHERE ip_hash = ?")
-        .bind(ipHash)
-        .first<{ id: number; avatar_id: number | null; nickname: string | null }>();
-    }
-    visitorNumber = Number(row?.id ?? 0);
-    const rawAvatar = row?.avatar_id;
+    const { row } = await resolveVisitor(request, env);
+    visitorNumber = Number(row.id);
+    const rawAvatar = row.avatar_id;
     avatarId =
       typeof rawAvatar === "number" && Number.isInteger(rawAvatar) && rawAvatar >= 1 && rawAvatar <= VISITOR_AVATAR_COUNT
         ? rawAvatar
         : visitorNumber > 0
           ? ((visitorNumber - 1) % VISITOR_AVATAR_COUNT) + 1
           : 1;
-    nickname = sanitizeNickname(row?.nickname) ?? "";
+    nickname = sanitizeNickname(row.nickname) ?? "";
   } catch {
     return new Response("Presence unavailable", { status: 503 });
   }

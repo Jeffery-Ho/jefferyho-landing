@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 · 访客身份升级为签名 Cookie 优先 + IP 哈希兜底
+
+- 在 Worker (`src/index.ts`) 中新增统一的 `resolveVisitor()` 身份解析与 HMAC-SHA256 签名 `HttpOnly` Cookie（`jh_vid`，有效期 1 年，`SameSite=Lax`，HTTPS 下自动启用 `Secure`，支持通过 `VISITOR_COOKIE_SECRET` 自定义密钥）：
+  - `/api/visitor`、`/api/visitor/avatar`、`/api/visitor/nickname` 与 `/api/presence` 全部优先校验签名 Cookie，按 `visitors.id` 识别并更新原访客记录，同一设备切换 Wi-Fi/5G 或开关代理不再重复分配新访客编号，也不丢失头像与昵称。
+  - 无 Cookie 或签名无效时降级按 IP 的 SHA-256 哈希查找或创建记录并补发签名 Cookie，同局域网多设备首次打开仍可自动合并。
+- 验证方式：本地 `wrangler dev` 实测首次访问签发 `jh_vid`（`No.13`）、携带该 Cookie 切换不同 `CF-Connecting-IP` 仍稳定返回 `No.13` 且 `totalVisitors` 不增加、跨 IP 携带 Cookie 修改昵称可写回原记录，以及篡改 Cookie 签名被正确拒绝。
+
 ## 2026-12-09 · 顶栏新增 Figma 风格 Memoji 访客头像、IP 访客编号与实时在线/聊天
 
 - 创建 Cloudflare D1 数据库 `jefferyho-visitors`（迁移文件 `migrations/0001_visitors.sql`、`migrations/0002_visitor_avatar.sql`、`migrations/0003_visitor_nickname.sql`）并在 `wrangler.jsonc` 绑定为 `VISITORS_DB`，本地与远端均已应用建表、头像与昵称字段迁移。
