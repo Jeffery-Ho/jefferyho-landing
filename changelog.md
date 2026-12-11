@@ -1,11 +1,18 @@
 # Changelog
 
-## 2026-12-11 · 访客浮层新增 Figma 风格「最近来访」列表
+## 2026-12-11 · 接入 Notion MCP 自动同步 Thoughts 文章并配置每周定时任务
+
+- 新增 `content/thoughts-synced.json` 清单并在 `content/pages.mjs` 中自动合并至 `Writing · Thoughts`（按 ID/slug 去重并支持 `ignoredIds` 跳过已在 `In public` 发布的重复条目），无缝复用 `scripts/notion-sync.mjs` 与 `scripts/build.mjs` 渲染管线。
+- 创建 Antigravity 定时自动化任务 `Weekly Notion Thoughts Sync`（每周一上午 9:00 `Asia/Shanghai`），通过 Notion MCP 抓取 `Thoughts` 视图条目、过滤空白草稿与忽略项、按 `Updated Time` 增量拉取新增或更新文章的正文与图片，并自动构建、测试、提交与部署。
+- 首次试运行已自动同步新文章《2026 年终总结》（`/writing/2026-year-in-review/`，含 2 张压缩配图）。
+- 验证方式：Notion MCP 读取 `Thoughts` 数据库与页面、`npm run sync -- 2026-year-in-review`、`npm run build`、`npm test`（16 项通过）以及 `npm run deploy`。
+
+## 2026-12-11 · 访客浮层新增 Figma 风格「最近来访」列表、数量展示与时间筛选
 
 - 新增 D1 迁移 `migrations/0004_visitor_last_seen.sql`（为 `visitors` 表增加 `last_seen_at` 字段及降序索引，并回填历史记录的 `first_seen_at`），已同步应用到本地与远端数据库。
-- 更新 `GET /api/visitor`（`src/index.ts`）：每次请求同步刷新当前访客的 `last_seen_at`，并在同一次响应中返回最近来访的最多 20 位其他访客（`recentVisitors`，仅含 `visitorNumber`、`avatarId`、`nickname` 与 `lastSeenAt`，不暴露 IP 哈希）。
-- 在访客浮层「换头像」主按钮下方新增 Figma `Previously viewed` 风格的「最近来访」滚动列表（`scripts/build.mjs`、`public/assets/site.css`、`public/assets/site.js`）：每行展示 `28px` Memoji 头像、昵称、`No.N` 徽标与中英文相对时间（在线访客实时亮起绿/蓝状态点并支持点击直接发起 1v1 私聊）；切换「换头像」网格或进入私聊视图时自动互斥隐藏。
-- 验证方式：`npm run build`、`node --check public/assets/site.js`；本地 `wrangler dev` 浏览器实测「最近来访」13 条记录滚动渲染、相对时间显示，以及与 81 头像网格的互斥切换（切换前后浮层高度一致无跳变）。
+- 更新 `GET /api/visitor` 并新增 `GET /api/visitors/recent?range=today|7d|30d|all` 与 `GET /api/owner?key=...`（`src/index.ts`）：访客列表严格限制仅站长本人可见（线上通过 `OWNER_KEY` 签发 1 年有效期的 `HttpOnly` 签名 Cookie `jh_owner`，普通访客调用 `/api/visitors/recent` 返回 `403`，`/api/visitor` 返回 `isOwner: false` 且不下发历史访客数据；本地 `localhost` 自动以站长身份预览）；每次访问刷新当前访客 `last_seen_at`，支持按北京时间今日零点、近 7 天、近 30 天与全部筛选访客列表（最多 50 条）及对应时段总数。
+- 在访客浮层「换头像」主按钮下方新增 Figma `Previously viewed` 风格的「最近来访」滚动列表（`scripts/build.mjs`、`public/assets/site.css`、`public/assets/site.js`）：标题栏右侧展示当前筛选范围的访客数量，下方提供「今天 / 7天 / 30天 / 全部」4 档筛选胶囊（前端按范围缓存）；每行展示 `28px` Memoji 头像、昵称、`No.N` 徽标与中英文相对时间（在线访客实时亮起绿/蓝状态点并支持点击发起 1v1 私聊）；切换「换头像」网格或进入私聊视图时自动互斥隐藏。
+- 验证方式：`npm run build`、`node --check public/assets/site.js`；本地 `wrangler dev` 实测 `/api/visitors/recent` 四档筛选（`today` / `7d` / `30d` / `all`）的 `totalCount` 与列表返回，以及浏览器实测「最近来访」滚动渲染与 81 头像网格互斥切换。
 
 ## 2026-12-10 · 完整显示 Polaris 与 Recap 官网首屏缩略图
 

@@ -1,11 +1,27 @@
 // Every page migrated from Notion, with the editorial metadata Notion does not hold.
 // `id` is the Notion page ID; the body comes from content/notion/<id>.json (scripts/notion-sync.mjs).
 // section: projects | writing | photography | about. Writing entries carry `group` (thoughts | public).
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const CONTENT_DIR = dirname(fileURLToPath(import.meta.url));
+const SYNCED_THOUGHTS_PATH = join(CONTENT_DIR, "thoughts-synced.json");
+
+function loadSyncedThoughts() {
+  if (!existsSync(SYNCED_THOUGHTS_PATH)) return [];
+  const raw = JSON.parse(readFileSync(SYNCED_THOUGHTS_PATH, "utf8"));
+  return (raw.items ?? []).map((item) => ({
+    section: "writing",
+    group: "thoughts",
+    ...item,
+  }));
+}
 
 const QUAILY = "https://quaily.com/jefferystudio/p/";
 const dashed = (h) => `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 
-export const pages = [
+const manualPages = [
   // Projects
   {
     id: "34a8557f-73f4-4a98-a931-82959147364b", section: "projects", slug: "rereading-hig",
@@ -157,6 +173,12 @@ export const pages = [
   { id: "6cc3629e-5d22-4463-bd8a-723a29237028", section: "about", slug: "personal-swot", zh: "基于 SWOT 分析自己", en: "A SWOT analysis of myself", date: "2022-09-23" },
   { id: "12a7ce80-d37d-4d7f-a757-0135c495d1f9", section: "about", slug: "creativity-questions", zh: "和创造力有关的 6 个问题", en: "6 questions about creativity", date: "2022-09-23" },
 ];
+
+const manualIds = new Set(manualPages.map((p) => p.id));
+const manualSlugs = new Set(manualPages.filter((p) => !p.parent).map((p) => p.slug));
+const syncedThoughts = loadSyncedThoughts().filter((p) => !manualIds.has(p.id) && !manualSlugs.has(p.slug));
+
+export const pages = [...manualPages, ...syncedThoughts];
 
 export const pagePath = (p) => (p.parent ? `${p.section}/${p.parent}/${p.slug}/` : `${p.section}/${p.slug}/`);
 
