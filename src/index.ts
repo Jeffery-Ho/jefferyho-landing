@@ -378,8 +378,8 @@ async function handleRecentVisitorsApi(request: Request, env: Env): Promise<Resp
           last_seen_at?: string | null;
         }>([
           env.VISITORS_DB.prepare(
-            "SELECT COUNT(*) AS total FROM visitors WHERE COALESCE(last_seen_at, first_seen_at) >= ?"
-          ).bind(sinceIso),
+            "SELECT COUNT(*) AS total FROM visitors WHERE id != ? AND COALESCE(last_seen_at, first_seen_at) >= ?"
+          ).bind(selfId, sinceIso),
           env.VISITORS_DB.prepare(
             "SELECT id, avatar_id, nickname, COALESCE(last_seen_at, first_seen_at) AS last_seen_at FROM visitors WHERE id != ? AND COALESCE(last_seen_at, first_seen_at) >= ? ORDER BY COALESCE(last_seen_at, first_seen_at) DESC, id DESC LIMIT 50"
           ).bind(selfId, sinceIso),
@@ -391,7 +391,7 @@ async function handleRecentVisitorsApi(request: Request, env: Env): Promise<Resp
           nickname?: string | null;
           last_seen_at?: string | null;
         }>([
-          env.VISITORS_DB.prepare("SELECT COUNT(*) AS total FROM visitors"),
+          env.VISITORS_DB.prepare("SELECT COUNT(*) AS total FROM visitors WHERE id != ?").bind(selfId),
           env.VISITORS_DB.prepare(
             "SELECT id, avatar_id, nickname, COALESCE(last_seen_at, first_seen_at) AS last_seen_at FROM visitors WHERE id != ? ORDER BY COALESCE(last_seen_at, first_seen_at) DESC, id DESC LIMIT 50"
           ).bind(selfId),
@@ -476,6 +476,7 @@ async function handleVisitorApi(request: Request, env: Env): Promise<Response> {
     };
     if (isOwner) {
       payload.recentVisitors = mapRecentRows(batchRes[2]?.results ?? []);
+      payload.recentTotalCount = Math.max(0, totalVisitors - 1);
     }
 
     return new Response(JSON.stringify(payload), {

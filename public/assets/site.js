@@ -2329,7 +2329,9 @@
           isOwner = Boolean(data.isOwner);
           if (isOwner && Array.isArray(data.recentVisitors)) {
             recentVisitors = data.recentVisitors;
-            recentTotalCount = Number(data.totalVisitors || data.recentVisitors.length);
+            recentTotalCount = Number(
+              data.recentTotalCount !== undefined ? data.recentTotalCount : data.recentVisitors.length
+            );
             recentCache.all = { visitors: recentVisitors, totalCount: recentTotalCount };
           } else {
             recentVisitors = [];
