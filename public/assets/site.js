@@ -1362,6 +1362,8 @@
     var visitorPicker = $("[data-visitor-picker]", visitorWrap);
     var visitorRecentWrap = $("[data-visitor-recent]", visitorWrap);
     var visitorRecentList = $("[data-visitor-recent-list]", visitorWrap);
+    var recentCountEl = $("[data-recent-count]", visitorWrap);
+    var recentFilterBtns = $$("[data-recent-range]", visitorWrap);
     var statusTriggerBtn = $("[data-status-trigger]", visitorWrap);
     var statusMenu = $("[data-status-menu]", visitorWrap);
     var statusBtns = $$("[data-status-opt]", visitorWrap);
@@ -1423,7 +1425,11 @@
     })();
     var lastOnlineCount = 0;
     var latestActivePeers = [];
+    var isOwner = false;
     var recentVisitors = [];
+    var recentTotalCount = 0;
+    var recentRange = "all";
+    var recentCache = {};
     var peerCloseTimer = null;
 
     function cleanNickname(raw) {
@@ -1811,12 +1817,30 @@
 
     function renderRecentVisitors() {
       if (!visitorRecentWrap || !visitorRecentList) return;
+      if (!isOwner || !currentVisitorNumber) {
+        visitorRecentWrap.hidden = true;
+        visitorRecentList.textContent = "";
+        return;
+      }
+
+      visitorRecentWrap.hidden = false;
+      if (recentCountEl) {
+        var locale = visitorWrap.getAttribute("data-locale") || "en";
+        recentCountEl.textContent = Number(recentTotalCount || 0).toLocaleString(locale);
+      }
+      recentFilterBtns.forEach(function (btn) {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-recent-range") === recentRange ? "true" : "false");
+      });
+
       var items = recentVisitors.filter(function (v) {
         return v && v.visitorNumber && v.visitorNumber !== currentVisitorNumber;
       });
+      visitorRecentList.textContent = "";
       if (!items.length) {
-        visitorRecentWrap.hidden = true;
-        visitorRecentList.textContent = "";
+        var empty = document.createElement("p");
+        empty.className = "visitor-recent-empty";
+        empty.textContent = visitorWrap.getAttribute("data-recent-empty") || "No other visitors in this range";
+        visitorRecentList.appendChild(empty);
         return;
       }
 
@@ -1825,8 +1849,6 @@
         onlineByNum[p.visitorNumber] = p;
       });
 
-      visitorRecentWrap.hidden = false;
-      visitorRecentList.textContent = "";
       var frag = document.createDocumentFragment();
       items.forEach(function (v) {
         var livePeer = onlineByNum[v.visitorNumber] || null;
@@ -1879,6 +1901,39 @@
       });
       visitorRecentList.appendChild(frag);
     }
+
+    function loadRecentRange(range) {
+      if (!isOwner) return;
+      var r = range === "today" || range === "7d" || range === "30d" ? range : "all";
+      recentRange = r;
+      if (recentCache[r]) {
+        recentVisitors = recentCache[r].visitors;
+        recentTotalCount = recentCache[r].totalCount;
+        renderRecentVisitors();
+        return;
+      }
+      renderRecentVisitors();
+      fetch("/api/visitors/recent?range=" + encodeURIComponent(r), { credentials: "same-origin", cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.visitors)) return;
+          recentCache[r] = { visitors: data.visitors, totalCount: Number(data.totalCount || 0) };
+          if (recentRange === r) {
+            recentVisitors = data.visitors;
+            recentTotalCount = Number(data.totalCount || 0);
+            renderRecentVisitors();
+          }
+        })
+        .catch(function () {});
+    }
+
+    recentFilterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        pinned = true;
+        loadRecentRange(btn.getAttribute("data-recent-range"));
+      });
+    });
 
     function renderPeers(peers) {
       if (!Array.isArray(peers)) return;
@@ -2271,8 +2326,14 @@
           if (serverNick) {
             store("local", "v2-visitor-name", serverNick);
           }
-          if (Array.isArray(data.recentVisitors)) {
+          isOwner = Boolean(data.isOwner);
+          if (isOwner && Array.isArray(data.recentVisitors)) {
             recentVisitors = data.recentVisitors;
+            recentTotalCount = Number(data.totalVisitors || data.recentVisitors.length);
+            recentCache.all = { visitors: recentVisitors, totalCount: recentTotalCount };
+          } else {
+            recentVisitors = [];
+            recentTotalCount = 0;
           }
           store("session", "v2-visitor", {
             visitorNumber: data.visitorNumber,

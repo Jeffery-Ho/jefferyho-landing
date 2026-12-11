@@ -24,6 +24,7 @@ interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   VISITORS_DB: D1Database;
   VISITOR_COOKIE_SECRET?: string;
+  OWNER_KEY?: string;
   PRESENCE_ROOM: {
     getByName(name: string): { fetch(request: Request): Promise<Response> };
   };
@@ -140,6 +141,7 @@ function clientIp(request: Request): string {
 const VISITOR_AVATAR_COUNT = 81;
 const VISITOR_NICKNAME_MAX = 12;
 const VISITOR_COOKIE_NAME = "jh_vid";
+const OWNER_COOKIE_NAME = "jh_owner";
 const VISITOR_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const DEFAULT_COOKIE_SECRET = "jefferyho-visitor-token-v1:714e00cb-facc-4055-a0d1-4c114c08598a";
 
@@ -220,6 +222,45 @@ function buildVisitorCookie(token: string, request: Request): string {
   return `${VISITOR_COOKIE_NAME}=${token}; Path=/; Max-Age=${VISITOR_COOKIE_MAX_AGE}; HttpOnly; SameSite=Lax${secure}`;
 }
 
+function isLocalDev(request: Request, env: Env): boolean {
+  const u = new URL(request.url);
+  if (u.hostname === "localhost" || u.hostname === "127.0.0.1") return true;
+  return u.protocol === "http:" && !env.OWNER_KEY;
+}
+
+async function signOwnerToken(env: Env): Promise<string> {
+  const secret = env.OWNER_KEY || env.VISITOR_COOKIE_SECRET || DEFAULT_COOKIE_SECRET;
+  const key = await importCookieKey(secret);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("jh-owner-v1"));
+  return toHex(sig);
+}
+
+async function isOwnerRequest(request: Request, env: Env): Promise<boolean> {
+  if (isLocalDev(request, env)) return true;
+  if (!env.OWNER_KEY) return false;
+  const token = getCookie(request, OWNER_COOKIE_NAME);
+  if (!token) return false;
+  const sigBytes = fromHex(token);
+  if (!sigBytes) return false;
+  const key = await importCookieKey(env.OWNER_KEY);
+  return crypto.subtle.verify("HMAC", key, sigBytes, new TextEncoder().encode("jh-owner-v1"));
+}
+
+function buildOwnerCookie(token: string, request: Request): string {
+  const isHttps = new URL(request.url).protocol === "https:";
+  const secure = isHttps ? "; Secure" : "";
+  return `${OWNER_COOKIE_NAME}=${token}; Path=/; Max-Age=${VISITOR_COOKIE_MAX_AGE}; HttpOnly; SameSite=Lax${secure}`;
+}
+
+function constantTimeEqual(a: string, b: string): boolean {
+  const ab = new TextEncoder().encode(a);
+  const bb = new TextEncoder().encode(b);
+  if (ab.length !== bb.length) return false;
+  let diff = 0;
+  for (let i = 0; i < ab.length; i++) diff |= ab[i] ^ bb[i];
+  return diff === 0;
+}
+
 async function resolveVisitor(
   request: Request,
   env: Env
@@ -258,6 +299,125 @@ async function resolveVisitor(
   return { row, setCookie: buildVisitorCookie(token, request) };
 }
 
+type RecentRange = "today" | "7d" | "30d" | "all";
+
+function parseRecentRange(raw: string | null): RecentRange {
+  if (raw === "today" || raw === "7d" || raw === "30d") return raw;
+  return "all";
+}
+
+function sinceIsoForRange(range: RecentRange): string | null {
+  if (range === "all") return null;
+  const now = Date.now();
+  if (range === "7d") return new Date(now - 7 * 86_400_000).toISOString();
+  if (range === "30d") return new Date(now - 30 * 86_400_000).toISOString();
+  // "today": start of current day in Asia/Shanghai (UTC+8)
+  const offsetMs = 8 * 3_600_000;
+  const shNow = new Date(now + offsetMs);
+  const shStartUtcMs = Date.UTC(shNow.getUTCFullYear(), shNow.getUTCMonth(), shNow.getUTCDate()) - offsetMs;
+  return new Date(shStartUtcMs).toISOString();
+}
+
+function mapRecentRows(
+  rows: Array<{
+    id?: number;
+    avatar_id?: number | null;
+    nickname?: string | null;
+    last_seen_at?: string | null;
+  }>
+) {
+  return rows
+    .map((r) => {
+      const id = Number(r.id ?? 0);
+      if (!id) return null;
+      const av =
+        typeof r.avatar_id === "number" &&
+        Number.isInteger(r.avatar_id) &&
+        r.avatar_id >= 1 &&
+        r.avatar_id <= VISITOR_AVATAR_COUNT
+          ? r.avatar_id
+          : ((id - 1) % VISITOR_AVATAR_COUNT) + 1;
+      return {
+        visitorNumber: id,
+        avatarId: av,
+        nickname: sanitizeNickname(r.nickname),
+        lastSeenAt: typeof r.last_seen_at === "string" ? r.last_seen_at : null,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+}
+
+async function handleRecentVisitorsApi(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "GET") {
+    return new Response("Method Not Allowed", {
+      status: 405,
+      headers: { Allow: "GET", "Cache-Control": "no-store" },
+    });
+  }
+
+  if (!(await isOwnerRequest(request, env))) {
+    return new Response(JSON.stringify({ error: "forbidden" }), {
+      status: 403,
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+
+  try {
+    const url = new URL(request.url);
+    const range = parseRecentRange(url.searchParams.get("range"));
+    const sinceIso = sinceIsoForRange(range);
+    const { row, setCookie } = await resolveVisitor(request, env);
+    const selfId = Number(row.id);
+
+    const [countRes, listRes] = sinceIso
+      ? await env.VISITORS_DB.batch<{
+          total?: number;
+          id?: number;
+          avatar_id?: number | null;
+          nickname?: string | null;
+          last_seen_at?: string | null;
+        }>([
+          env.VISITORS_DB.prepare(
+            "SELECT COUNT(*) AS total FROM visitors WHERE COALESCE(last_seen_at, first_seen_at) >= ?"
+          ).bind(sinceIso),
+          env.VISITORS_DB.prepare(
+            "SELECT id, avatar_id, nickname, COALESCE(last_seen_at, first_seen_at) AS last_seen_at FROM visitors WHERE id != ? AND COALESCE(last_seen_at, first_seen_at) >= ? ORDER BY COALESCE(last_seen_at, first_seen_at) DESC, id DESC LIMIT 50"
+          ).bind(selfId, sinceIso),
+        ])
+      : await env.VISITORS_DB.batch<{
+          total?: number;
+          id?: number;
+          avatar_id?: number | null;
+          nickname?: string | null;
+          last_seen_at?: string | null;
+        }>([
+          env.VISITORS_DB.prepare("SELECT COUNT(*) AS total FROM visitors"),
+          env.VISITORS_DB.prepare(
+            "SELECT id, avatar_id, nickname, COALESCE(last_seen_at, first_seen_at) AS last_seen_at FROM visitors WHERE id != ? ORDER BY COALESCE(last_seen_at, first_seen_at) DESC, id DESC LIMIT 50"
+          ).bind(selfId),
+        ]);
+
+    const totalCount = Number(countRes?.results?.[0]?.total ?? 0);
+    const visitors = mapRecentRows(listRes?.results ?? []);
+
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    };
+    if (setCookie) headers["Set-Cookie"] = setCookie;
+
+    return new Response(JSON.stringify({ range, totalCount, visitors }), {
+      status: 200,
+      headers,
+    });
+  } catch {
+    return new Response(JSON.stringify({ error: "visitor_unavailable" }), {
+      status: 503,
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+}
+
 async function handleVisitorApi(request: Request, env: Env): Promise<Response> {
   if (request.method !== "GET") {
     return new Response("Method Not Allowed", {
@@ -269,24 +429,31 @@ async function handleVisitorApi(request: Request, env: Env): Promise<Response> {
   try {
     const { row, setCookie } = await resolveVisitor(request, env);
     const visitorNumber = Number(row.id);
+    const isOwner = await isOwnerRequest(request, env);
 
-    const [, totalRes, recentRes] = await env.VISITORS_DB.batch<{
+    const statements: D1PreparedStatement[] = [
+      env.VISITORS_DB.prepare(
+        "UPDATE visitors SET last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?"
+      ).bind(visitorNumber),
+      env.VISITORS_DB.prepare("SELECT COUNT(*) AS total FROM visitors"),
+    ];
+    if (isOwner) {
+      statements.push(
+        env.VISITORS_DB.prepare(
+          "SELECT id, avatar_id, nickname, COALESCE(last_seen_at, first_seen_at) AS last_seen_at FROM visitors WHERE id != ? ORDER BY COALESCE(last_seen_at, first_seen_at) DESC, id DESC LIMIT 50"
+        ).bind(visitorNumber)
+      );
+    }
+
+    const batchRes = await env.VISITORS_DB.batch<{
       total?: number;
       id?: number;
       avatar_id?: number | null;
       nickname?: string | null;
       last_seen_at?: string | null;
-    }>([
-      env.VISITORS_DB.prepare(
-        "UPDATE visitors SET last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?"
-      ).bind(visitorNumber),
-      env.VISITORS_DB.prepare("SELECT COUNT(*) AS total FROM visitors"),
-      env.VISITORS_DB.prepare(
-        "SELECT id, avatar_id, nickname, COALESCE(last_seen_at, first_seen_at) AS last_seen_at FROM visitors WHERE id != ? ORDER BY COALESCE(last_seen_at, first_seen_at) DESC, id DESC LIMIT 20"
-      ).bind(visitorNumber),
-    ]);
+    }>(statements);
 
-    const totalVisitors = Number(totalRes?.results?.[0]?.total ?? visitorNumber);
+    const totalVisitors = Number(batchRes[1]?.results?.[0]?.total ?? visitorNumber);
     const rawAvatar = row.avatar_id;
     const avatarId =
       typeof rawAvatar === "number" && Number.isInteger(rawAvatar) && rawAvatar >= 1 && rawAvatar <= VISITOR_AVATAR_COUNT
@@ -294,39 +461,27 @@ async function handleVisitorApi(request: Request, env: Env): Promise<Response> {
         : null;
     const nickname = sanitizeNickname(row.nickname);
 
-    const recentVisitors = (recentRes?.results ?? [])
-      .map((r) => {
-        const id = Number(r.id ?? 0);
-        if (!id) return null;
-        const av =
-          typeof r.avatar_id === "number" &&
-          Number.isInteger(r.avatar_id) &&
-          r.avatar_id >= 1 &&
-          r.avatar_id <= VISITOR_AVATAR_COUNT
-            ? r.avatar_id
-            : ((id - 1) % VISITOR_AVATAR_COUNT) + 1;
-        return {
-          visitorNumber: id,
-          avatarId: av,
-          nickname: sanitizeNickname(r.nickname),
-          lastSeenAt: typeof r.last_seen_at === "string" ? r.last_seen_at : null,
-        };
-      })
-      .filter((item): item is NonNullable<typeof item> => item !== null);
-
     const headers: Record<string, string> = {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
     };
     if (setCookie) headers["Set-Cookie"] = setCookie;
 
-    return new Response(
-      JSON.stringify({ visitorNumber, totalVisitors, avatarId, nickname, recentVisitors }),
-      {
-        status: 200,
-        headers,
-      }
-    );
+    const payload: Record<string, unknown> = {
+      visitorNumber,
+      totalVisitors,
+      avatarId,
+      nickname,
+      isOwner,
+    };
+    if (isOwner) {
+      payload.recentVisitors = mapRecentRows(batchRes[2]?.results ?? []);
+    }
+
+    return new Response(JSON.stringify(payload), {
+      status: 200,
+      headers,
+    });
   } catch {
     return new Response(JSON.stringify({ error: "visitor_unavailable" }), {
       status: 503,
@@ -490,6 +645,26 @@ export default {
 
     if (url.pathname === "/api/visitor") {
       return handleVisitorApi(request, env);
+    }
+
+    if (url.pathname === "/api/visitors/recent") {
+      return handleRecentVisitorsApi(request, env);
+    }
+
+    if (url.pathname === "/api/owner") {
+      const key = url.searchParams.get("key") || "";
+      if (!env.OWNER_KEY || !key || !constantTimeEqual(key, env.OWNER_KEY)) {
+        return new Response("Not Found", { status: 404, headers: { "Cache-Control": "no-store" } });
+      }
+      const token = await signOwnerToken(env);
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: "/",
+          "Set-Cookie": buildOwnerCookie(token, request),
+          "Cache-Control": "no-store",
+        },
+      });
     }
 
     if (url.pathname === "/api/visitor/avatar") {

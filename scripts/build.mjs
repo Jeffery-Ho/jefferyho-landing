@@ -372,6 +372,11 @@ const i18n = {
       chatNotice: "仅双方实时可见，不保留任何聊天消息",
       chatSend: "发送",
       recentTitle: "最近来访",
+      recentEmpty: "该时段暂无其他访客",
+      filterToday: "今天",
+      filter7d: "7天",
+      filter30d: "30天",
+      filterAll: "全部",
     },
     avatarAlt: "Jeffery 的插画头像",
     jobTitle: "产品设计师与独立开发者",
@@ -486,6 +491,11 @@ const i18n = {
       chatNotice: "Live 1-on-1 only · no chat messages are stored",
       chatSend: "Send",
       recentTitle: "Previously viewed",
+      recentEmpty: "No other visitors in this range",
+      filterToday: "Today",
+      filter7d: "7d",
+      filter30d: "30d",
+      filterAll: "All",
     },
     avatarAlt: "Illustrated portrait of Jeffery",
     jobTitle: "Product Designer & Indie Maker",
@@ -791,7 +801,7 @@ function tabbar(t, tab, otherHref = t.other.href) {
       <div class="tab tab-home" role="presentation" data-tab="${t.path}"${tab ? "" : ' aria-current="page"'}><a href="${t.path}" class="tab-link" aria-label="${esc(t.home)}">${I.home}<span class="tab-home-label">Jeffery Ho</span></a></div>${current}
     </nav>
     <div class="tools">
-      <div class="visitor" data-visitor data-status="online" data-greeting-prefix="${esc(t.visitor.greetingPrefix)}" data-greeting-suffix="${esc(t.visitor.greetingSuffix)}" data-welcome-prefix="${esc(t.visitor.welcomePrefix)}" data-unavailable="${esc(t.visitor.unavailable)}" data-avatar-option="${esc(t.visitor.avatarOption)}" data-online-suffix="${esc(t.visitor.onlineSuffix)}" data-status-online="${esc(t.visitor.statusOnline)}" data-status-chat="${esc(t.visitor.statusChat)}" data-status-offline="${esc(t.visitor.statusOffline)}" data-status-hint="${esc(t.visitor.statusHint)}" data-action-chat="${esc(t.visitor.actionChat)}" data-chat-empty="${esc(t.visitor.chatEmpty)}" data-chat-no-peers="${esc(t.visitor.chatNoPeers)}" data-chat-pick="${esc(t.visitor.chatPickPeer)}" data-locale="${esc(t.lang)}">
+      <div class="visitor" data-visitor data-status="online" data-greeting-prefix="${esc(t.visitor.greetingPrefix)}" data-greeting-suffix="${esc(t.visitor.greetingSuffix)}" data-welcome-prefix="${esc(t.visitor.welcomePrefix)}" data-unavailable="${esc(t.visitor.unavailable)}" data-avatar-option="${esc(t.visitor.avatarOption)}" data-online-suffix="${esc(t.visitor.onlineSuffix)}" data-status-online="${esc(t.visitor.statusOnline)}" data-status-chat="${esc(t.visitor.statusChat)}" data-status-offline="${esc(t.visitor.statusOffline)}" data-status-hint="${esc(t.visitor.statusHint)}" data-action-chat="${esc(t.visitor.actionChat)}" data-chat-empty="${esc(t.visitor.chatEmpty)}" data-chat-no-peers="${esc(t.visitor.chatNoPeers)}" data-chat-pick="${esc(t.visitor.chatPickPeer)}" data-recent-empty="${esc(t.visitor.recentEmpty)}" data-locale="${esc(t.lang)}">
         <div class="visitor-peers-wrap" data-peers-wrap hidden>
           <div class="visitor-peers" data-visitor-peers></div>
           <div class="visitor-peer-pop" data-peer-pop hidden></div>
@@ -828,7 +838,16 @@ function tabbar(t, tab, otherHref = t.other.href) {
               <button type="button" class="visitor-primary-btn" data-visitor-tab="avatar" aria-pressed="false">${esc(t.visitor.chooseAvatar)}</button>
             </div>
             <div class="visitor-recent" data-visitor-recent hidden>
-              <p class="visitor-recent-head">${esc(t.visitor.recentTitle)}</p>
+              <div class="visitor-recent-bar">
+                <p class="visitor-recent-head">${esc(t.visitor.recentTitle)}</p>
+                <span class="visitor-recent-count" data-recent-count></span>
+              </div>
+              <div class="visitor-recent-filters" role="tablist" aria-label="${esc(t.visitor.recentTitle)}">
+                <button type="button" class="visitor-filter-btn" data-recent-range="today" role="tab" aria-selected="false">${esc(t.visitor.filterToday)}</button>
+                <button type="button" class="visitor-filter-btn" data-recent-range="7d" role="tab" aria-selected="false">${esc(t.visitor.filter7d)}</button>
+                <button type="button" class="visitor-filter-btn" data-recent-range="30d" role="tab" aria-selected="false">${esc(t.visitor.filter30d)}</button>
+                <button type="button" class="visitor-filter-btn" data-recent-range="all" role="tab" aria-selected="true">${esc(t.visitor.filterAll)}</button>
+              </div>
               <div class="visitor-recent-list" data-visitor-recent-list></div>
             </div>
             <div class="visitor-picker" data-visitor-picker data-visitor-pane="avatar" role="group" aria-label="${esc(t.visitor.chooseAvatar)}" hidden></div>
