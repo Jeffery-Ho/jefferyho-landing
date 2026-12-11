@@ -371,6 +371,7 @@ const i18n = {
       chatPlaceholder: "发一条私聊消息…",
       chatNotice: "仅双方实时可见，不保留任何聊天消息",
       chatSend: "发送",
+      recentTitle: "最近来访",
     },
     avatarAlt: "Jeffery 的插画头像",
     jobTitle: "产品设计师与独立开发者",
@@ -484,6 +485,7 @@ const i18n = {
       chatPlaceholder: "Send a direct message…",
       chatNotice: "Live 1-on-1 only · no chat messages are stored",
       chatSend: "Send",
+      recentTitle: "Previously viewed",
     },
     avatarAlt: "Illustrated portrait of Jeffery",
     jobTitle: "Product Designer & Indie Maker",
@@ -825,6 +827,10 @@ function tabbar(t, tab, otherHref = t.other.href) {
             <div class="visitor-controls">
               <button type="button" class="visitor-primary-btn" data-visitor-tab="avatar" aria-pressed="false">${esc(t.visitor.chooseAvatar)}</button>
             </div>
+            <div class="visitor-recent" data-visitor-recent hidden>
+              <p class="visitor-recent-head">${esc(t.visitor.recentTitle)}</p>
+              <div class="visitor-recent-list" data-visitor-recent-list></div>
+            </div>
             <div class="visitor-picker" data-visitor-picker data-visitor-pane="avatar" role="group" aria-label="${esc(t.visitor.chooseAvatar)}" hidden></div>
             <div class="visitor-chat" data-visitor-pane="chat" hidden>
               <div class="visitor-chat-head">
@@ -877,6 +883,7 @@ ${panel}
 </body>`;
 }
 
+const ventureCoverSize = { w: 1200, h: 1200 };
 const siteImage = (t) => ({ url: `${SITE}${BASE}${t.og}`, w: 1200, h: 630, alt: t.ogAlt });
 
 // ---------- homepage ----------
@@ -892,7 +899,7 @@ function featuredCard(p, lang) {
     ? `<a class="card-link" href="${esc(p.store.href)}" target="_blank" rel="noopener" data-no-tab>${esc(p.store[lang])}</a>`
     : "";
   return `            <article class="card card-featured">
-              <a class="thumb" href="${tabHref}"><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="1000" height="525" decoding="async"></a>
+              <a class="thumb" href="${tabHref}"><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="${ventureCoverSize.w}" height="${ventureCoverSize.h}" decoding="async"></a>
               <span class="card-body">${iconOf(p, iconAltOf(p.pin ?? title, lang))}<span class="card-text"><span class="card-top"><h2 class="card-title"><a href="${tabHref}">${esc(title)}</a></h2>${tag ? `<span class="card-meta">${esc(tag)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}<span class="card-links"><a class="card-link" href="${esc(siteHref)}" target="_blank" rel="noopener" data-no-tab>${esc(host)}</a>${store}</span></span></span>
             </article>`;
 }
@@ -1589,7 +1596,7 @@ function venturePage(v) {
               <p class="article-meta">${esc(v.d.zh)}</p>
             </header>
             <p class="lead">${esc(v.summary.zh)}</p>
-            <a class="venture-shot" href="${esc(v.href)}" target="_blank" rel="noopener"><img src="${imgUrl(`covers/${v.cover}`)}" alt="${esc(v.zh)} 官网截图" width="1000" height="525"></a>
+            <a class="venture-shot" href="${esc(v.href)}" target="_blank" rel="noopener"><img src="${imgUrl(`covers/${v.cover}`)}" alt="${esc(v.zh)} 官网截图" width="${ventureCoverSize.w}" height="${ventureCoverSize.h}"></a>
             <a class="prompt-btn venture-open" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(t.openSite)} · ${esc(host)}${I.ext}</a>
           </article>
         </div>`;
@@ -1633,7 +1640,7 @@ ${intro(" data-embed-fallback hidden")}`
   );
   return `<!doctype html>
 <html lang="zh-CN">
-${head({ t, title, description: v.summary.zh, url, image: { url: `${SITE}${BASE}covers/${v.cover}`, w: 1000, h: 525, alt: v.zh }, alternates: false, type: "website", jsonld, robots: "noindex, follow" })}
+${head({ t, title, description: v.summary.zh, url, image: { url: SITE + imgUrl(`covers/${v.cover}`), ...ventureCoverSize, alt: v.zh }, alternates: false, type: "website", jsonld, robots: "noindex, follow" })}
 ${shell({ t, lang: "zh", url: urlOf(v), tab: { url: urlOf(v), title: v.zh, icon: iconOf(v, v.pin ?? v.zh) }, panel: body, title })}
 </html>
 `;

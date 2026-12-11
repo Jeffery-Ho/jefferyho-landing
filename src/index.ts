@@ -6,6 +6,7 @@ export { PresenceRoom } from "./presence";
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   first<T = Record<string, unknown>>(): Promise<T | null>;
+  all<T = Record<string, unknown>>(): Promise<D1Result<T>>;
   run(): Promise<{ success: boolean }>;
 }
 
@@ -267,11 +268,25 @@ async function handleVisitorApi(request: Request, env: Env): Promise<Response> {
 
   try {
     const { row, setCookie } = await resolveVisitor(request, env);
-    const totalRow = await env.VISITORS_DB.prepare("SELECT COUNT(*) AS total FROM visitors")
-      .first<{ total: number }>();
-
     const visitorNumber = Number(row.id);
-    const totalVisitors = Number(totalRow?.total ?? visitorNumber);
+
+    const [, totalRes, recentRes] = await env.VISITORS_DB.batch<{
+      total?: number;
+      id?: number;
+      avatar_id?: number | null;
+      nickname?: string | null;
+      last_seen_at?: string | null;
+    }>([
+      env.VISITORS_DB.prepare(
+        "UPDATE visitors SET last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?"
+      ).bind(visitorNumber),
+      env.VISITORS_DB.prepare("SELECT COUNT(*) AS total FROM visitors"),
+      env.VISITORS_DB.prepare(
+        "SELECT id, avatar_id, nickname, COALESCE(last_seen_at, first_seen_at) AS last_seen_at FROM visitors WHERE id != ? ORDER BY COALESCE(last_seen_at, first_seen_at) DESC, id DESC LIMIT 20"
+      ).bind(visitorNumber),
+    ]);
+
+    const totalVisitors = Number(totalRes?.results?.[0]?.total ?? visitorNumber);
     const rawAvatar = row.avatar_id;
     const avatarId =
       typeof rawAvatar === "number" && Number.isInteger(rawAvatar) && rawAvatar >= 1 && rawAvatar <= VISITOR_AVATAR_COUNT
@@ -279,16 +294,39 @@ async function handleVisitorApi(request: Request, env: Env): Promise<Response> {
         : null;
     const nickname = sanitizeNickname(row.nickname);
 
+    const recentVisitors = (recentRes?.results ?? [])
+      .map((r) => {
+        const id = Number(r.id ?? 0);
+        if (!id) return null;
+        const av =
+          typeof r.avatar_id === "number" &&
+          Number.isInteger(r.avatar_id) &&
+          r.avatar_id >= 1 &&
+          r.avatar_id <= VISITOR_AVATAR_COUNT
+            ? r.avatar_id
+            : ((id - 1) % VISITOR_AVATAR_COUNT) + 1;
+        return {
+          visitorNumber: id,
+          avatarId: av,
+          nickname: sanitizeNickname(r.nickname),
+          lastSeenAt: typeof r.last_seen_at === "string" ? r.last_seen_at : null,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+
     const headers: Record<string, string> = {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
     };
     if (setCookie) headers["Set-Cookie"] = setCookie;
 
-    return new Response(JSON.stringify({ visitorNumber, totalVisitors, avatarId, nickname }), {
-      status: 200,
-      headers,
-    });
+    return new Response(
+      JSON.stringify({ visitorNumber, totalVisitors, avatarId, nickname, recentVisitors }),
+      {
+        status: 200,
+        headers,
+      }
+    );
   } catch {
     return new Response(JSON.stringify({ error: "visitor_unavailable" }), {
       status: 503,

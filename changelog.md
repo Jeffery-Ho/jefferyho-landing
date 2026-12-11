@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-11 · 访客浮层新增 Figma 风格「最近来访」列表
+
+- 新增 D1 迁移 `migrations/0004_visitor_last_seen.sql`（为 `visitors` 表增加 `last_seen_at` 字段及降序索引，并回填历史记录的 `first_seen_at`），已同步应用到本地与远端数据库。
+- 更新 `GET /api/visitor`（`src/index.ts`）：每次请求同步刷新当前访客的 `last_seen_at`，并在同一次响应中返回最近来访的最多 20 位其他访客（`recentVisitors`，仅含 `visitorNumber`、`avatarId`、`nickname` 与 `lastSeenAt`，不暴露 IP 哈希）。
+- 在访客浮层「换头像」主按钮下方新增 Figma `Previously viewed` 风格的「最近来访」滚动列表（`scripts/build.mjs`、`public/assets/site.css`、`public/assets/site.js`）：每行展示 `28px` Memoji 头像、昵称、`No.N` 徽标与中英文相对时间（在线访客实时亮起绿/蓝状态点并支持点击直接发起 1v1 私聊）；切换「换头像」网格或进入私聊视图时自动互斥隐藏。
+- 验证方式：`npm run build`、`node --check public/assets/site.js`；本地 `wrangler dev` 浏览器实测「最近来访」13 条记录滚动渲染、相对时间显示，以及与 81 头像网格的互斥切换（切换前后浮层高度一致无跳变）。
+
+## 2026-12-10 · 完整显示 Polaris 与 Recap 官网首屏缩略图
+
+- 从 Polaris 官网和 Recap 默认英文官网重新截取首屏，保留导航、标题、操作按钮和完整产品演示。个人站首页与项目列表按原始比例显示截图，悬停时也不会裁切边缘。
+- 同步更新项目页预览图的尺寸与缓存版本。
+- 验证方式：`npm run build`、`npm test`（16 项通过）。使用 Chromium 在 1440、820 和 390 像素宽度下验证中英文首页及项目列表的图片加载、比例和悬停状态，并验证两张卡片可打开对应的站内项目标签。
+
 ## 2026-12-10 · 访客身份升级为签名 Cookie 优先 + IP 哈希兜底
 
 - 在 Worker (`src/index.ts`) 中新增统一的 `resolveVisitor()` 身份解析与 HMAC-SHA256 签名 `HttpOnly` Cookie（`jh_vid`，有效期 1 年，`SameSite=Lax`，HTTPS 下自动启用 `Secure`，支持通过 `VISITOR_COOKIE_SECRET` 自定义密钥）：

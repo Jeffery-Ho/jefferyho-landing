@@ -1360,6 +1360,8 @@
     var peerPopEl = $("[data-peer-pop]", visitorWrap);
     var visitorImgs = $$("[data-visitor-img]", visitorWrap);
     var visitorPicker = $("[data-visitor-picker]", visitorWrap);
+    var visitorRecentWrap = $("[data-visitor-recent]", visitorWrap);
+    var visitorRecentList = $("[data-visitor-recent-list]", visitorWrap);
     var statusTriggerBtn = $("[data-status-trigger]", visitorWrap);
     var statusMenu = $("[data-status-menu]", visitorWrap);
     var statusBtns = $$("[data-status-opt]", visitorWrap);
@@ -1421,6 +1423,7 @@
     })();
     var lastOnlineCount = 0;
     var latestActivePeers = [];
+    var recentVisitors = [];
     var peerCloseTimer = null;
 
     function cleanNickname(raw) {
@@ -1778,6 +1781,105 @@
       peerPopEl.hidden = false;
     }
 
+    function formatRelativeTime(iso) {
+      if (!iso) return "";
+      var ts = Date.parse(iso);
+      if (!isFinite(ts)) return "";
+      var diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return isZhVisitor ? "刚刚" : "Just now";
+      var diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return isZhVisitor ? diffMin + " 分钟前" : diffMin + "m ago";
+      var diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return isZhVisitor ? diffHour + " 小时前" : diffHour + "h ago";
+      var diffDay = Math.floor(diffHour / 24);
+      if (diffDay < 30) {
+        return isZhVisitor
+          ? diffDay + " 天前"
+          : diffDay + (diffDay === 1 ? " day ago" : " days ago");
+      }
+      var diffMonth = Math.floor(diffDay / 30);
+      if (diffMonth < 12) {
+        return isZhVisitor
+          ? diffMonth + " 个月前"
+          : diffMonth + (diffMonth === 1 ? " month ago" : " months ago");
+      }
+      var diffYear = Math.floor(diffDay / 365);
+      return isZhVisitor
+        ? diffYear + " 年前"
+        : diffYear + (diffYear === 1 ? " year ago" : " years ago");
+    }
+
+    function renderRecentVisitors() {
+      if (!visitorRecentWrap || !visitorRecentList) return;
+      var items = recentVisitors.filter(function (v) {
+        return v && v.visitorNumber && v.visitorNumber !== currentVisitorNumber;
+      });
+      if (!items.length) {
+        visitorRecentWrap.hidden = true;
+        visitorRecentList.textContent = "";
+        return;
+      }
+
+      var onlineByNum = {};
+      otherOnlinePeers().forEach(function (p) {
+        onlineByNum[p.visitorNumber] = p;
+      });
+
+      visitorRecentWrap.hidden = false;
+      visitorRecentList.textContent = "";
+      var frag = document.createDocumentFragment();
+      items.forEach(function (v) {
+        var livePeer = onlineByNum[v.visitorNumber] || null;
+        var row = document.createElement(livePeer ? "button" : "div");
+        if (livePeer) row.type = "button";
+        row.className = "visitor-recent-row" + (livePeer ? " is-online" : "");
+
+        var av = document.createElement("span");
+        av.className = "visitor-recent-av";
+        var img = document.createElement("img");
+        img.src = avatarUrl(livePeer ? livePeer.avatarId : v.avatarId);
+        img.alt = "";
+        img.width = 28;
+        img.height = 28;
+        img.loading = "lazy";
+        img.decoding = "async";
+        av.appendChild(img);
+        if (livePeer) {
+          var dot = document.createElement("span");
+          dot.className = "visitor-peer-dot";
+          if (livePeer.status === "chat") dot.style.background = "#0D99FF";
+          av.appendChild(dot);
+        }
+        row.appendChild(av);
+
+        var info = document.createElement("div");
+        info.className = "visitor-recent-info";
+        var top = document.createElement("div");
+        top.className = "visitor-recent-top";
+        var nm = document.createElement("span");
+        nm.className = "visitor-recent-name";
+        nm.textContent = displayNickname(v.visitorNumber, livePeer ? livePeer.nickname : v.nickname);
+        top.appendChild(nm);
+        top.appendChild(createNoBadge(v.visitorNumber));
+        info.appendChild(top);
+
+        var sub = document.createElement("p");
+        sub.className = "visitor-recent-time" + (livePeer ? " is-" + (livePeer.status || "online") : "");
+        sub.textContent = livePeer ? statusLabel(livePeer.status) : formatRelativeTime(v.lastSeenAt);
+        info.appendChild(sub);
+        row.appendChild(info);
+
+        if (livePeer) {
+          row.addEventListener("click", function (e) {
+            e.stopPropagation();
+            openChatWith(livePeer.sessionId);
+          });
+        }
+        frag.appendChild(row);
+      });
+      visitorRecentList.appendChild(frag);
+    }
+
     function renderPeers(peers) {
       if (!Array.isArray(peers)) return;
       var activePeers = peers.filter(function (p) { return p.status !== "offline"; });
@@ -1792,6 +1894,7 @@
         visitorPeersEl.textContent = "";
         hidePeerPop();
         activePeerId = null;
+        renderRecentVisitors();
         if (activeTab === "chat") renderChat();
         return;
       }
@@ -1860,6 +1963,7 @@
       } else if (!activePeerId && others.length) {
         activePeerId = others[0].sessionId;
       }
+      renderRecentVisitors();
       if (activeTab === "chat") renderChat();
     }
 
@@ -2167,12 +2271,16 @@
           if (serverNick) {
             store("local", "v2-visitor-name", serverNick);
           }
+          if (Array.isArray(data.recentVisitors)) {
+            recentVisitors = data.recentVisitors;
+          }
           store("session", "v2-visitor", {
             visitorNumber: data.visitorNumber,
             avatarId: data.avatarId || null,
             nickname: serverNick || null,
           });
           applyVisitor(data.visitorNumber, data.avatarId, serverNick || undefined);
+          renderRecentVisitors();
           playVisitorEnter();
           connectPresence();
         } else if (!cachedVisitor && visitorWelcome) {
