@@ -1202,7 +1202,10 @@
           save();
           renderTabs();
         }
-        if (active === url) document.title = panel.getAttribute("data-title");
+        if (active === url) {
+          document.title = panel.getAttribute("data-title");
+          syncShareMeta(panel);
+        }
         return panel;
       },
       function () {
@@ -1218,8 +1221,10 @@
     var ready = panel ? Promise.resolve(panel) : load(url);
     if (panel) {
       document.title = panel.getAttribute("data-title") || document.title;
+      syncShareMeta(panel);
       if (panel.__onShow) panel.__onShow();
     }
+    setShareOpen(false);
     if (how === "push" && location.pathname + location.hash !== url + (hash || "")) history.pushState({ url: url }, "", url + (hash || ""));
     if (how === "replace") history.replaceState({ url: url }, "", url);
     markActive();
@@ -2508,6 +2513,157 @@
         setVisitorOpen(false);
         hidePeerPop();
         if (visitorBtn) visitorBtn.focus();
+      }
+    });
+  }
+
+  // ---------- page share popover ----------
+  var shareWrap = $("[data-share]");
+  var shareBtn = $("[data-share-btn]");
+  var sharePop = $("[data-share-pop]");
+  var shareThumb = $("[data-share-thumb]");
+  var shareHost = $("[data-share-host]");
+  var shareTitleEl = $("[data-share-title-el]");
+  var shareDescEl = $("[data-share-desc-el]");
+  var shareUrlEl = $("[data-share-url-el]");
+  var shareCopyBtn = $("[data-share-copy]");
+  var shareCopyText = $("[data-share-copy-text]");
+  var shareXLink = $("[data-share-x]");
+  var shareNativeBtn = $("[data-share-native]");
+  var shareCopyTimer = null;
+  var currentShare = null;
+
+  function toPreviewImageSrc(imgUrl) {
+    if (!imgUrl) return "/og.png";
+    if (imgUrl.indexOf("https://jefferyho.com/") === 0) {
+      return imgUrl.slice("https://jefferyho.com".length);
+    }
+    return imgUrl;
+  }
+
+  function readShareMeta(panel) {
+    var p = panel || (panelsEl ? $$("[data-panel]", panelsEl).filter(function (el) { return !el.hidden; })[0] : null);
+    var isEn = HOME === "/en/" || /^en\b/i.test(root.getAttribute("lang") || "");
+    var canonicalEl = $('link[rel="canonical"]');
+    var ogTitleEl = $('meta[property="og:title"]');
+    var ogDescEl = $('meta[property="og:description"]');
+    var ogImgEl = $('meta[property="og:image"]');
+    var title =
+      (isEn && p && p.getAttribute("data-share-title-en")) ||
+      (p && p.getAttribute("data-share-title")) ||
+      (ogTitleEl && ogTitleEl.getAttribute("content")) ||
+      document.title;
+    var description =
+      (isEn && p && p.getAttribute("data-share-desc-en")) ||
+      (p && p.getAttribute("data-share-desc")) ||
+      (ogDescEl && ogDescEl.getAttribute("content")) ||
+      "";
+    var image = (p && p.getAttribute("data-share-image")) || (ogImgEl && ogImgEl.getAttribute("content")) || "https://jefferyho.com/og.png";
+    var url = (p && p.getAttribute("data-share-url")) || (canonicalEl && canonicalEl.getAttribute("href")) || location.href;
+    return { title: title, description: description, image: image, url: url };
+  }
+
+  function syncShareMeta(panel) {
+    if (!shareWrap) return;
+    currentShare = readShareMeta(panel);
+    if (shareThumb) {
+      shareThumb.src = toPreviewImageSrc(currentShare.image);
+      shareThumb.alt = currentShare.title;
+    }
+    if (shareHost) shareHost.textContent = currentShare.url.replace(/^https?:\/\//, "");
+    if (shareTitleEl) shareTitleEl.textContent = currentShare.title;
+    if (shareDescEl) shareDescEl.textContent = currentShare.description;
+    if (shareUrlEl) {
+      shareUrlEl.textContent = currentShare.url;
+      shareUrlEl.title = currentShare.url;
+    }
+    if (shareXLink) {
+      shareXLink.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(currentShare.title) + "&url=" + encodeURIComponent(currentShare.url);
+    }
+    if (shareCopyBtn && shareCopyBtn.hasAttribute("data-copied")) {
+      clearTimeout(shareCopyTimer);
+      shareCopyBtn.removeAttribute("data-copied");
+      if (shareCopyText) shareCopyText.textContent = shareCopyBtn.getAttribute("data-label-copy") || "Copy link";
+    }
+  }
+
+  function setShareOpen(open) {
+    if (!sharePop || !shareBtn) return;
+    if (open) syncShareMeta();
+    sharePop.hidden = !open;
+    shareBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function copyShareText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        ta.remove();
+        if (ok) resolve();
+        else reject(new Error("copy failed"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  if (shareWrap && shareBtn && sharePop) {
+    if (shareThumb) {
+      shareThumb.addEventListener("error", function () {
+        if (shareThumb.getAttribute("src") !== "/og.png") shareThumb.setAttribute("src", "/og.png");
+      });
+    }
+    if (shareNativeBtn && typeof navigator.share === "function") {
+      shareNativeBtn.hidden = false;
+      shareNativeBtn.addEventListener("click", function () {
+        var meta = currentShare || readShareMeta();
+        navigator.share({ title: meta.title, text: meta.description, url: meta.url }).catch(function () {});
+        setShareOpen(false);
+      });
+    }
+    syncShareMeta();
+    shareBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setShareOpen(sharePop.hidden);
+    });
+    if (shareCopyBtn) {
+      shareCopyBtn.addEventListener("click", function () {
+        var meta = currentShare || readShareMeta();
+        copyShareText(meta.url).then(function () {
+          shareCopyBtn.setAttribute("data-copied", "");
+          if (shareCopyText) shareCopyText.textContent = shareCopyBtn.getAttribute("data-label-copied") || "Copied";
+          clearTimeout(shareCopyTimer);
+          shareCopyTimer = setTimeout(function () {
+            shareCopyBtn.removeAttribute("data-copied");
+            if (shareCopyText) shareCopyText.textContent = shareCopyBtn.getAttribute("data-label-copy") || "Copy link";
+          }, 2000);
+        }).catch(function () {});
+      });
+    }
+    if (shareXLink) {
+      shareXLink.addEventListener("click", function () {
+        setShareOpen(false);
+      });
+    }
+    document.addEventListener("click", function (e) {
+      if (!sharePop.hidden && !shareWrap.contains(e.target)) {
+        setShareOpen(false);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !sharePop.hidden) {
+        setShareOpen(false);
+        shareBtn.focus();
       }
     });
   }

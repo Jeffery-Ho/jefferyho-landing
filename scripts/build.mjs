@@ -33,7 +33,7 @@ import SunIcon from "kubai-icons/duotone/icons/sun";
 import ToolboxIcon from "kubai-icons/duotone/icons/toolbox";
 import UserIcon from "kubai-icons/duotone/icons/user";
 import { footprints, friends, independentSlugs, pagePath, pages, toolCategories, tools, ventures } from "../content/pages.mjs";
-import { esc, firstImage, renderBlocks, textOf } from "./render-notion.mjs";
+import { esc, firstShareImage, renderBlocks, textOf } from "./render-notion.mjs";
 import { gitSourceDate, indexLastmods, lastmodXml, shDate } from "./sitemap-lastmod.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -347,6 +347,14 @@ const i18n = {
     toc: "本页目录",
     other: { href: `${BASE}en/`, label: "EN", lang: "en", aria: "Switch to English" },
     theme: { system: "主题：跟随系统", light: "主题：浅色", dark: "主题：深色" },
+    share: {
+      label: "分享此页",
+      heading: "分享链接",
+      copy: "复制链接",
+      copied: "已复制",
+      shareX: "分享到 X",
+      native: "更多分享",
+    },
     visitor: {
       label: "访客身份",
       greetingPrefix: "你是第 ",
@@ -466,6 +474,14 @@ const i18n = {
     toc: "On this page",
     other: { href: BASE, label: "中文", lang: "zh-CN", aria: "切换到中文" },
     theme: { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" },
+    share: {
+      label: "Share page",
+      heading: "Share link",
+      copy: "Copy link",
+      copied: "Copied",
+      shareX: "Share on X",
+      native: "More",
+    },
     visitor: {
       label: "Visitor badge",
       greetingPrefix: "You're visitor No.",
@@ -646,6 +662,14 @@ function isTeamWork(p) {
 const coverAltOf = (title, lang) => (lang === "en" ? `${title} cover` : `${title} 封面`);
 const iconAltOf = (title, lang) => (lang === "en" ? `${title} icon` : `${title} 图标`);
 
+function imageMime(url) {
+  const clean = String(url || "").split("?")[0].toLowerCase();
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".webp")) return "image/webp";
+  if (clean.endsWith(".gif")) return "image/gif";
+  return "image/jpeg";
+}
+
 function head({ t, title, description, url, image, alternates, type, jsonld, extra = "", robots = "index, follow, max-image-preview:large" }) {
   const suffix = alternates === true ? "" : alternates || null;
   const alt =
@@ -662,6 +686,9 @@ function head({ t, title, description, url, image, alternates, type, jsonld, ext
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="Jeffery Ho">
   <meta name="robots" content="${robots}">
+  <meta itemprop="name" content="${esc(title)}">
+  <meta itemprop="description" content="${esc(description)}">
+  <meta itemprop="image" content="${image.url}">
   <link rel="canonical" href="${url}">${alt}
 
   <meta property="og:type" content="${type}">
@@ -670,13 +697,17 @@ function head({ t, title, description, url, image, alternates, type, jsonld, ext
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${image.url}">
+  <meta property="og:image:secure_url" content="${image.url}">
+  <meta property="og:image:type" content="${imageMime(image.url)}">
   <meta property="og:image:width" content="${image.w}">
   <meta property="og:image:height" content="${image.h}">
   <meta property="og:image:alt" content="${esc(image.alt)}">
   <meta property="og:locale" content="${t.locale}">${extra}
 
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@JefferyHo_">
   <meta name="twitter:creator" content="@JefferyHo_">
+  <meta name="twitter:url" content="${url}">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${image.url}">
@@ -789,7 +820,9 @@ ${follow.map((f) => `      <a class="side-pill" href="${esc(f.url)}" title="${es
 
 // ---------- tab bar + shell ----------
 
-function tabbar(t, tab, otherHref = t.other.href) {
+const X_BRAND_SVG = `<svg class="icon icon-x-brand" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
+
+function tabbar(t, tab, otherHref = t.other.href, share) {
   const current = tab
     ? `
       <div class="tab" role="presentation" data-tab="${tab.url}" aria-current="page"><a href="${tab.url}" class="tab-link">${tab.icon}<span>${esc(tab.title)}</span></a><button type="button" class="tab-close" aria-label="${esc(t.closeTab)}">${I.x}</button></div>`
@@ -869,21 +902,47 @@ function tabbar(t, tab, otherHref = t.other.href) {
           </div>
         </div>
       </div>
+      <div class="share" data-share>
+        <button class="tool share-btn" type="button" data-share-btn aria-label="${esc(t.share.label)}" title="${esc(t.share.label)}" aria-expanded="false" aria-controls="share-pop">${I.share}</button>
+        <div class="share-pop" id="share-pop" data-share-pop hidden role="dialog" aria-label="${esc(t.share.heading)}">
+          <div class="share-card">
+            <div class="share-thumb-wrap">
+              <img class="share-thumb" data-share-thumb src="${esc(share.image)}" alt="${esc(share.title)}" loading="lazy" decoding="async">
+            </div>
+            <div class="share-card-body">
+              <span class="share-host" data-share-host>${esc(share.url.replace(/^https?:\/\//, ""))}</span>
+              <strong class="share-title" data-share-title-el>${esc(share.title)}</strong>
+              <p class="share-desc" data-share-desc-el>${esc(share.description)}</p>
+            </div>
+          </div>
+          <div class="share-link-row">
+            <span class="share-url" data-share-url-el title="${esc(share.url)}">${esc(share.url)}</span>
+            <button type="button" class="share-copy-btn" data-share-copy data-label-copy="${esc(t.share.copy)}" data-label-copied="${esc(t.share.copied)}">${I.copy}${I.check}<span data-share-copy-text>${esc(t.share.copy)}</span></button>
+          </div>
+          <div class="share-actions">
+            <a class="share-act" data-share-x href="https://x.com/intent/tweet?text=${encodeURIComponent(share.title)}&amp;url=${encodeURIComponent(share.url)}" target="_blank" rel="noopener">${X_BRAND_SVG}<span>${esc(t.share.shareX)}</span></a>
+            <button type="button" class="share-act" data-share-native hidden>${I.share}<span>${esc(t.share.native)}</span></button>
+          </div>
+        </div>
+      </div>
       <a class="tool" href="${otherHref}" data-lang-switch data-other-base="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}" aria-label="${esc(t.other.aria)}" data-no-tab>${t.other.label}</a>
       <button class="tool" type="button" data-theme-toggle data-label-system="${esc(t.theme.system)}" data-label-light="${esc(t.theme.light)}" data-label-dark="${esc(t.theme.dark)}" aria-label="${esc(t.theme.system)}">${I.system}${I.light}${I.dark}</button>
     </div>
   </header>`;
 }
 
-function shell({ t, lang, url, tab, panel, title, otherHref }) {
+function shell({ t, lang, url, tab, panel, title, otherHref, share }) {
+  const enAttrs =
+    (share.titleEn ? ` data-share-title-en="${esc(share.titleEn)}"` : "") +
+    (share.descriptionEn ? ` data-share-desc-en="${esc(share.descriptionEn)}"` : "");
   return `<body data-home="${t.path}">
 <div class="app">
 ${sidebar(t, lang, url)}
   <div class="side-scrim" data-scrim hidden></div>
   <div class="work">
-${tabbar(t, tab, otherHref)}
+${tabbar(t, tab, otherHref, share)}
     <div class="panels" data-panels>
-      <main class="panel" data-panel="${url}" data-title="${esc(title)}">
+      <main class="panel" data-panel="${url}" data-title="${esc(title)}" data-share-title="${esc(share.title)}" data-share-desc="${esc(share.description)}" data-share-image="${esc(share.image)}" data-share-url="${esc(share.url)}"${enAttrs}>
 ${panel}
         <footer class="foot"><span>© 2026 Jeffery Ho</span></footer>
       </main>
@@ -903,7 +962,13 @@ ${panel}
 }
 
 const ventureCoverSize = { w: 1200, h: 1200 };
-const siteImage = (t) => ({ url: `${SITE}${BASE}${t.og}`, w: 1200, h: 630, alt: t.ogAlt });
+const siteImage = (t) => ({ url: SITE + imgUrl(t.og), w: 1200, h: 630, alt: t.ogAlt });
+function sectionImage(rel, lang, alt) {
+  const key = rel.replace(/^\/|\/$/g, "");
+  const file = lang === "en" ? `og/${key}-en.png` : `og/${key}.png`;
+  if (existsSync(join(OUT, file))) return { url: SITE + imgUrl(file), w: 1200, h: 630, alt };
+  return siteImage(i18n[lang]);
+}
 
 // ---------- homepage ----------
 
@@ -931,8 +996,6 @@ function writingRow(p, t, lang, fmtDate = t.date, { src = true } = {}) {
 }
 
 const UBTECH_SVG = `<svg class="work-logo" viewBox="0 0 1093.62 272.27" fill="currentColor" aria-hidden="true"><path d="M431.18,105.42c0,9.23-7.48,16.75-16.76,16.75c-9.26,0-16.76-7.52-16.76-16.75c0-9.28,7.5-16.81,16.76-16.81C423.69,88.61,431.18,96.14,431.18,105.42"/><path d="M568.67,245.73c-9.64,7.39-39.19,26.54-88.08,26.54c-47.28,0-78.58-19.8-88.03-26.69l9.69-14.19c0.24,0.18,31.58,23.24,78.34,23.24c49.19,0,76.95-21.96,77.99-22.91L568.67,245.73z"/><path d="M570.37,2.46c-8.63,7.98-30.31,10.94-41.94,10.94c-0.63,0-1.2,0-1.79-0.05h-32.78l4.37,4.51c6.31,6.46,10.08,15.6,10.08,24.44v2.64l20.83,0.05c9.29,0,37.53,0,55.57-15.16l1.56-1.31L573.05,0L570.37,2.46z"/><path d="M456.58,10.01h-84.15v30.67h78.37c2.34,0,13.98,0.76,13.98,15.97v162.26h31.61V50.37C496.39,31.75,485.97,10.01,456.58,10.01"/><path d="M129.63,134.43c0,19.49-4.27,34.2-12.71,43.7c-8.37,9.4-20.59,14.18-36.33,14.18c-15.8,0-28.05-4.78-36.4-14.18c-8.43-9.5-12.71-24.21-12.71-43.7V8.5H0v125.59c0,29.61,7.35,51.91,21.8,66.26c14.45,14.34,34.23,21.6,58.8,21.6c24.5,0,44.28-7.27,58.73-21.6c14.47-14.34,21.78-36.64,21.78-66.26V8.5h-31.48V134.43z"/><path d="M340.56,121.15c-4-4.19-8.47-7.58-13.34-10.1c-2.46-1.27-4.96-2.37-7.47-3.23c1.31-0.73,2.63-1.54,3.91-2.39c3.73-2.46,7.15-5.49,10.46-9.34c3.21-3.71,5.89-8.07,8.01-12.96c2.15-4.93,3.26-10.62,3.26-16.89c0-8.26-1.45-16.03-4.3-23.05c-2.87-7.18-7.24-13.42-13.02-18.5c-5.73-5.1-12.89-9.11-21.26-11.92c-8.39-2.83-18.2-4.27-29.15-4.27h-75.89v210.41h76.15c12.63,0,23.81-1.55,33.24-4.53c9.49-3.04,17.53-7.37,23.88-12.85c6.4-5.51,11.21-12.21,14.27-19.87c3.07-7.57,4.61-15.99,4.61-25.04c0-7.65-1.24-14.5-3.69-20.37C347.74,130.39,344.48,125.31,340.56,121.15 M232.64,37.24h45.01c11.51,0,20.72,2.43,27.3,7.25c6.46,4.7,9.59,11.41,9.59,20.52c0,5.05-0.93,9.58-2.8,13.44c-1.9,3.99-4.4,7.17-7.63,9.75c-3.24,2.6-7.14,4.58-11.57,5.92c-4.51,1.34-9.43,2.01-14.64,2.01h-16.2v28.45h15.61c7.15,0,13.64,0.59,19.23,1.75c5.58,1.18,10.38,3.04,14.32,5.58c3.88,2.47,6.89,5.73,8.99,9.65c2.12,3.98,3.2,9.04,3.2,15.04c0,10.76-3.77,18.82-11.57,24.66c-7.92,5.9-19.31,8.91-33.84,8.91h-45.01V37.24z"/><path d="M900.06,183.74c-6.5,3.14-13.52,5.48-20.83,6.95c-7.45,1.48-15.03,2.23-22.46,2.23c-22.2,0-39.44-6.98-51.25-20.68c-11.87-13.86-17.91-33.57-17.91-58.55c0-25.39,6.19-45.17,18.36-58.79c12.1-13.52,29.09-20.39,50.48-20.39c16.78,0,30.85,2.58,41.79,7.66l2.76,1.28l8.28-27.05l-2.11-0.97c-7.26-3.34-14.91-5.84-22.76-7.48c-7.83-1.66-17.31-2.52-28.23-2.52c-15.9,0-30.29,2.69-42.72,7.98c-12.5,5.33-23.13,12.88-31.54,22.46c-8.43,9.59-14.89,21.12-19.25,34.4c-4.33,13.2-6.53,27.81-6.53,43.42c0,15.97,1.99,30.76,5.89,43.99c3.97,13.31,10.13,24.83,18.34,34.32c8.22,9.48,18.75,16.93,31.26,22.14c12.44,5.18,27.46,7.81,44.56,7.81c10.32,0,19.87-0.93,28.39-2.8c8.58-1.84,16.84-4.7,24.47-8.42l2.04-1l-8.19-27.35L900.06,183.74z"/><polygon points="1062.14,8.51 1062.14,95.55 970.48,95.55 970.48,8.51 939,8.51 939,218.92 970.48,218.92 970.48,125.17 1062.14,125.17 1062.14,218.92 1093.62,218.92 1093.62,8.51"/><rect x="650.18" y="97.06" width="73.21" height="31.72"/><path d="M660.01,6.51c-6.19,0-27.62,1.22-43.99,16.81c-11.85,11.32-17.85,26.96-17.85,46.47l0.09,85.46c-0.27,2.71-2.13,27.02,14.56,45.45c11.18,12.32,27.26,18.58,47.83,18.58h78.36v-31.64h-78.36c-11.21,0-19.39-2.69-24.31-8.03c-6.94-7.55-6.81-19.17-6.59-22.84v-87c0-10.48,2.67-18.39,7.95-23.5c8.06-7.75,20.59-8.14,23.03-8.14l78.28,0.02V6.56l-76.78,0.02C661.85,6.55,661.09,6.51,660.01,6.51"/></svg>`;
-
-const X_BRAND_SVG = `<svg class="icon icon-x-brand" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
 
 function promptStack(lang) {
   const cards = ventures
@@ -1026,10 +1089,12 @@ function indexDoc({ lang, rel, heading, iconKey, description, panel, listItems }
   }
   const jsonld = jsonLdGraph(nodes);
   const extra = `\n  <meta property="og:locale:alternate" content="${t.altLocale}">`;
+  const image = sectionImage(rel, lang, title);
+  const share = { title, description, image: image.url, url: pageAbs };
   return `<!doctype html>
 <html lang="${t.lang}">
-${head({ t, title, description, url: pageAbs, image: siteImage(t), alternates: rel, type: "website", jsonld, extra })}
-${shell({ t, lang, url: pageUrl, tab: { url: pageUrl, title: heading, icon: renderIcon(iconKey) }, panel, title, otherHref })}
+${head({ t, title, description, url: pageAbs, image, alternates: rel, type: "website", jsonld, extra })}
+${shell({ t, lang, url: pageUrl, tab: { url: pageUrl, title: heading, icon: renderIcon(iconKey) }, panel, title, otherHref, share })}
 </html>
 `;
 }
@@ -1130,7 +1195,7 @@ function photographyPage(lang) {
     .map((p) => {
       const title = p[lang] ?? p.zh;
       const note = p.d ? p.d[lang] : "";
-      const summary = lang === "zh" ? p.summary : "";
+      const summary = typeof p.summary === "object" ? p.summary[lang] : lang === "zh" ? p.summary : "";
       return `            <a class="card card-featured" href="${urlOf(p)}">
               <span class="thumb"><img src="${imgUrl(`covers/${p.cover}`)}" alt="${esc(coverAltOf(title, lang))}" width="1000" height="562" decoding="async"></span>
               <span class="card-body"><span class="card-text"><span class="card-top"><span class="card-title">${esc(title)}</span>${note ? `<span class="card-meta">${esc(note)}</span>` : ""}</span>${summary ? `<span class="card-desc">${esc(summary)}</span>` : ""}</span></span>
@@ -1417,10 +1482,12 @@ function homePage(lang) {
   <meta property="profile:first_name" content="Jeffery">
   <meta property="profile:last_name" content="Ho">`;
 
+  const homeImg = siteImage(t);
+  const homeShare = { title: t.title, description: t.description, image: homeImg.url, url: pageAbs };
   return `<!doctype html>
 <html lang="${t.lang}">
-${head({ t, title: t.title, description: t.description, url: SITE + t.path, image: siteImage(t), alternates: true, type: "profile", jsonld, extra })}
-${shell({ t, lang, url: t.path, tab: null, panel: homePanel(lang), title: t.title })}
+${head({ t, title: t.title, description: t.description, url: pageAbs, image: homeImg, alternates: true, type: "profile", jsonld, extra })}
+${shell({ t, lang, url: t.path, tab: null, panel: homePanel(lang), title: t.title, share: homeShare })}
 </html>
 `;
 }
@@ -1508,12 +1575,25 @@ function articlePage(p) {
   const { html: bodyHtml, items: headings } = outline(renderBlocks(d.body, ctx));
   const text = textOf(d.body);
   const summaryZh = typeof p.summary === "object" ? p.summary.zh : p.summary;
+  const summaryEn = typeof p.summary === "object" ? p.summary.en : "";
   const description = summaryZh ?? (text ? text.slice(0, 110) + (text.length > 110 ? "…" : "") : `${p.zh} · Jeffery Ho`);
-  const img = !p.ogCover ? firstImage(d.body) : null;
+  const sectionEn =
+    p.parent
+      ? bySlug[p.parent].en
+      : p.section === "projects"
+        ? i18n.en.sections.projects
+        : p.section === "photography"
+          ? i18n.en.sections.photography
+          : p.section === "about"
+            ? i18n.en.sections.about
+            : i18n.en.sections.thoughts;
+  const titleEn = `${p.en ?? p.zh} · Jeffery Ho`;
+  const descriptionEn = summaryEn || `${p.en ?? p.zh} — ${p.d?.en ? `${p.d.en} · ` : ""}${sectionEn} by Jeffery Ho.`;
+  const img = !p.ogCover ? firstShareImage(d.body) : null;
   const image = img
-    ? { url: `${SITE}${BASE}media/${img.file}`, w: img.w, h: img.h, alt: p.zh }
+    ? { url: SITE + imgUrl(`media/${img.file}`), w: img.w, h: img.h, alt: p.zh }
     : p.cover
-      ? { url: `${SITE}${BASE}covers/${p.cover}`, w: 1000, h: 562, alt: p.zh }
+      ? { url: SITE + imgUrl(`covers/${p.cover}`), w: 1000, h: 562, alt: p.zh }
       : siteImage(t);
   const published = dateOf(p);
   const modified = shDate(d.edited);
@@ -1593,10 +1673,11 @@ ${bodyHtml}
         </div>`;
 
   const title = `${p.zh} · Jeffery Ho`;
+  const share = { title, description, titleEn, descriptionEn, image: image.url, url };
   return `<!doctype html>
 <html lang="zh-CN">
 ${head({ t, title, description, url, image, alternates: false, type: "article", jsonld, extra })}
-${shell({ t, lang: "zh", url: urlOf(p), tab: { url: urlOf(p), title: p.zh, icon: iconOf(p, p.zh) }, panel, title })}
+${shell({ t, lang: "zh", url: urlOf(p), tab: { url: urlOf(p), title: p.zh, icon: iconOf(p, p.zh) }, panel, title, share })}
 </html>
 `;
 }
@@ -1657,10 +1738,12 @@ ${intro(" data-embed-fallback hidden")}`
     breadcrumb,
     productNode(v, "zh")
   );
+  const vImage = { url: SITE + imgUrl(`covers/${v.cover}`), ...ventureCoverSize, alt: v.zh };
+  const vShare = { title, description: v.summary.zh, titleEn: `${v.en} · Jeffery Ho`, descriptionEn: v.summary.en, image: vImage.url, url };
   return `<!doctype html>
 <html lang="zh-CN">
-${head({ t, title, description: v.summary.zh, url, image: { url: SITE + imgUrl(`covers/${v.cover}`), ...ventureCoverSize, alt: v.zh }, alternates: false, type: "website", jsonld, robots: "noindex, follow" })}
-${shell({ t, lang: "zh", url: urlOf(v), tab: { url: urlOf(v), title: v.zh, icon: iconOf(v, v.pin ?? v.zh) }, panel: body, title })}
+${head({ t, title, description: v.summary.zh, url, image: vImage, alternates: false, type: "website", jsonld, robots: "noindex, follow" })}
+${shell({ t, lang: "zh", url: urlOf(v), tab: { url: urlOf(v), title: v.zh, icon: iconOf(v, v.pin ?? v.zh) }, panel: body, title, share: vShare })}
 </html>
 `;
 }

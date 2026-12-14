@@ -1453,6 +1453,170 @@ button { font: inherit; color: inherit; }
   transition: color .1s ease, background-color .1s ease;
 }
 .tool:hover { color: var(--text); background: var(--surface-hover); }
+.tool[aria-expanded="true"] { color: var(--text); background: var(--surface-hover); }
+.share { position: relative; display: inline-flex; align-items: center; }
+.share-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 312px;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .14), 0 2px 8px rgba(0, 0, 0, .06);
+  transform-origin: top right;
+  animation: visitor-pop-in .14s cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .share-pop {
+    background: #1E1E1E;
+    border-color: rgba(255, 255, 255, .1);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .48), 0 2px 8px rgba(0, 0, 0, .28);
+  }
+}
+:root[data-theme="dark"] .share-pop {
+  background: #1E1E1E;
+  border-color: rgba(255, 255, 255, .1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .48), 0 2px 8px rgba(0, 0, 0, .28);
+}
+.share-pop[hidden] { display: none; }
+.share-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--chrome);
+}
+.share-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  background: var(--surface-hover);
+  border-bottom: 1px solid var(--border);
+}
+.share-thumb {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.share-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 11px 11px;
+  min-width: 0;
+}
+.share-host {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.share-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.share-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.share-link-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 4px 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--chrome);
+}
+.share-url {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: all;
+}
+.share-copy-btn {
+  appearance: none;
+  border: 0;
+  flex: none;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: opacity .12s ease, background-color .12s ease;
+}
+.share-copy-btn:hover { opacity: .88; }
+.share-copy-btn .icon { width: 13px; height: 13px; }
+.share-copy-btn .icon-check { display: none; }
+.share-copy-btn[data-copied] { background: var(--surface-hover); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+.share-copy-btn[data-copied] .icon-copy { display: none; }
+.share-copy-btn[data-copied] .icon-check { display: block; }
+.share-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.share-act {
+  flex: 1;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color .1s ease, background-color .1s ease, border-color .1s ease;
+}
+.share-act[hidden] { display: none; }
+.share-act:hover { color: var(--text); background: var(--surface-hover); border-color: var(--faint); }
+.share-act .icon { width: 13px; height: 13px; }
+@media (prefers-reduced-motion: reduce) {
+  .share-pop { animation: none; }
+}
 .tool .icon-system, .tool .icon-light, .tool .icon-dark { display: none; }
 [data-theme-choice="system"] .icon-system,
 [data-theme-choice="light"] .icon-light,

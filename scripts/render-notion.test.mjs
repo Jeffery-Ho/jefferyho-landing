@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { inferredAlt, renderBlocks } from "./render-notion.mjs";
+import { firstShareImage, inferredAlt, renderBlocks } from "./render-notion.mjs";
 
 const ctx = { media: "/media/", resolveLink: () => null };
 
@@ -100,4 +100,14 @@ test("column images inherit 如下图 from the parent sibling", () => {
   );
   assert.match(html, /02\.jpg[^>]*alt="键盘弹出和收回时安全区判断"/);
   assert.match(html, /03\.jpg[^>]*alt="键盘弹出和收回时安全区判断"/);
+});
+
+test("firstShareImage skips tall screenshots and gifs, picking first landscape/square image", () => {
+  const nodes = [
+    { t: "image", file: "anim.gif", w: 1200, h: 630 },
+    { t: "image", file: "tall.jpg", w: 511, h: 1600 },
+    { t: "image", file: "good.jpg", w: 1600, h: 900 },
+  ];
+  assert.equal(firstShareImage(nodes)?.file, "good.jpg");
+  assert.equal(firstShareImage([{ t: "image", file: "tall.jpg", w: 511, h: 1600 }]), null);
 });

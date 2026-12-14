@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-14 · 全站新增页面分享链接浮层并优化外部链接预览卡片（缩略图与描述）
+
+- 优化全站 50 个页面的社交分享元数据（`scripts/build.mjs`、`scripts/render-notion.mjs`、`scripts/og.swift`）：
+  - 补齐 `og:image:secure_url`、`og:image:type`、`twitter:site`、`twitter:url` 与微信/通用抓取兼容的 `itemprop="name/description/image"`，并为所有 `og:image` / `twitter:image` 统一附带 `?v=<hash>` 内容版本参数以刷新平台缓存。
+  - 扩展 `scripts/og.swift` 为 6 个二级频道页（项目、写作、摄影、工具、地图、Jeffery's POP）生成中英文共 12 张 `1200×630` 专属 OG 缩略图（`public/og/*.png`），不再全部复用首页图。
+  - 新增 `firstShareImage()` 并在文章页启用：自动跳过 `.gif` 与极端竖屏长截图（宽高比 `< 0.65`），优先选取适配分享卡片的横版/方形正文图，无合适正文图时回退至封面图或站点默认 OG 图；补充对应单元测试。
+- 在全站顶栏右侧工具区新增「分享此页」按钮与链接预览浮层（`scripts/build.mjs`、`public/assets/site.css`、`public/assets/site.js`）：
+  - 浮层实时展示当前页面的缩略图（`1200/630` 比例）、域名路径、页面标题与页面描述，支持一键复制规范链接（复制后切换中性色已复制状态）、分享到 X，并在支持 `navigator.share` 的浏览器中自动显示系统原生分享入口。
+  - 通过 `<main class="panel">` 上的 `data-share-*` 与双语 `data-share-title-en` / `data-share-desc-en` 属性与 SPA 多标签页切换联动，在中文站与英文站（`/en/`）下打开任意页面（含独立产品页、项目页、摄影页与文章页）均自动同步对应语言的标题与页面描述；适配亮/暗主题、`Escape` 与外部点击关闭。
+- 验证方式：`npm run og`、`npm run build`、`node --check public/assets/site.js`、`npm test`（17 项通过）；脚本全量校验 50 个 HTML 页面的 OG/Twitter/itemprop 元数据与图片文件完整性（50/50 通过）；本地 `wrangler dev` 浏览器实测首页、`/projects/` 与 `/writing/2026-year-in-review/` 的分享浮层缩略图加载、描述同步、复制链接状态切换与深色主题外观（无控制台报错）。
+
 ## 2026-12-11 · 接入 Notion MCP 自动同步 Thoughts 文章并配置每周定时任务
 
 - 新增 `content/thoughts-synced.json` 清单并在 `content/pages.mjs` 中自动合并至 `Writing · Thoughts`（按 ID/slug 去重并支持 `ignoredIds` 跳过已在 `In public` 发布的重复条目），无缝复用 `scripts/notion-sync.mjs` 与 `scripts/build.mjs` 渲染管线。

@@ -258,3 +258,23 @@ export function firstImage(nodes) {
   })(nodes);
   return found;
 }
+
+export function firstShareImage(nodes) {
+  let found = null;
+  (function walk(ns) {
+    for (const n of ns ?? []) {
+      if (found) return;
+      if (n.t === "image" && !n.file.endsWith(".gif")) {
+        const w = Number(n.w) || 0;
+        const h = Number(n.h) || 0;
+        if (w >= 400 && h > 0 && w / h >= 0.65) {
+          found = n;
+          return;
+        }
+      } else if (n.c) {
+        walk(n.c);
+      }
+    }
+  })(nodes);
+  return found;
+}

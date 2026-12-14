@@ -26,19 +26,28 @@ const manualPages = [
   {
     id: "34a8557f-73f4-4a98-a931-82959147364b", section: "projects", slug: "rereading-hig",
     zh: "重读 HIG", en: "Revisiting HIG", cover: "hig.jpg", d: { zh: "系列文章", en: "Article series" },
-    summary: "持续重读 Apple Human Interface Guidelines，把设计原则整理成一组公开写作。",
+    summary: {
+      zh: "持续重读 Apple Human Interface Guidelines，把设计原则整理成一组公开写作。",
+      en: "Revisiting Apple's Human Interface Guidelines and distilling its design principles into a public writing series.",
+    },
     meta: { 状态: "进行中", 类型: "个人研究" },
   },
   {
     id: "7e3db60d-0af7-49b2-9547-18c2f08fc2c6", section: "projects", slug: "xiaobot-column",
     zh: "小报童付费专栏", en: "Paid column on Xiaobaotong", cover: "column.jpg", d: { zh: "专栏", en: "Column" },
-    summary: "围绕产品设计、记录与个人成长建立的付费内容专栏。",
+    summary: {
+      zh: "围绕产品设计、记录与个人成长建立的付费内容专栏。",
+      en: "A paid newsletter column covering product design, note-taking workflows, and personal growth.",
+    },
     meta: { 状态: "已上线", 类型: "个人项目" },
   },
   {
     id: "ef52ccb0-6311-414c-b9bf-72c77bb64173", section: "projects", slug: "telegram-design-channel",
     zh: "Telegram 设计分享频道", en: "Telegram design channel", cover: "telegram.jpg", d: { zh: "频道", en: "Channel" },
-    summary: "在 Telegram 持续整理和分享设计、产品与工具信息。",
+    summary: {
+      zh: "在 Telegram 持续整理和分享设计、产品与工具信息。",
+      en: "A Telegram channel curating design, product, and tool discoveries.",
+    },
     meta: { 状态: "已上线", 入口: "24PX's Channel" },
   },
   {
@@ -55,43 +64,64 @@ const manualPages = [
   {
     id: "da64dd8a-09b4-4880-b288-616044a57c6e", section: "projects", slug: "iot-open-platform",
     zh: "物联网开放平台", en: "IoT open platform", cover: "iot.jpg", d: { zh: "平台设计", en: "Platform design" },
-    summary: "公司年度重点项目，通过把握设计调性、规则和引导、简化复杂任务构成第一版，已上线，个人职级获得晋级。",
+    summary: {
+      zh: "公司年度重点项目，通过把握设计调性、规则和引导、简化复杂任务构成第一版，已上线，个人职级获得晋级。",
+      en: "A flagship IoT open platform designed from 0 to 1, establishing visual direction, design rules, and streamlined workflows for complex B2B tasks.",
+    },
     meta: { 状态: "已上线", 公司: "中海物业", 团队: "500+", 周期: "2022.03 — 2022.08", 类型: "B 端 · Web · UX" },
   },
   {
     id: "32202039-af88-4528-9ef5-8f382b237888", section: "projects", slug: "indoor-gateway-control-panel",
     zh: "室内网关中控屏", en: "Indoor gateway control panel", cover: "gateway.jpg", d: { zh: "智能硬件", en: "Smart hardware" },
-    summary: "10 寸中控屏交互设计，侧重点在补全功能和主页改版。",
+    summary: {
+      zh: "10 寸中控屏交互设计，侧重点在补全功能和主页改版。",
+      en: "Interaction design for a 10-inch indoor gateway control panel, focusing on core feature completion and a home screen redesign.",
+    },
     meta: { 状态: "已完成", 公司: "中海物业", 团队: "500+", 周期: "2022.01 — 2022.07", 类型: "B 端 · 硬件 · UX" },
   },
   {
     id: "57db2dc8-2f3e-484e-8bec-0c766a3654d6", section: "projects", slug: "cmb-tiangong-design-exploration",
     zh: "招商银行 · 天工设计平台的设计探索", en: "China Merchants Bank · Tiangong design platform exploration", cover: "cmb-exploration.jpg", d: { zh: "设计探索", en: "Design exploration" },
-    summary: "面向招商银行活动运营场景，探索一款提升设计效率、释放运营资源的智能设计工具。",
+    summary: {
+      zh: "面向招商银行活动运营场景，探索一款提升设计效率、释放运营资源的智能设计工具。",
+      en: "Design exploration of an intelligent campaign design platform for China Merchants Bank to boost design efficiency and empower operations teams.",
+    },
     meta: { 状态: "已完成", 团队: "50+", 周期: "2019.08 — 2020.04", 类型: "C 端 · Web · UX" },
   },
   {
     id: "41104488-5ef5-4e41-ad70-b5eed9068935", section: "projects", slug: "oppo-coloros-community",
     zh: "OPPO ColorOS 社区设计", en: "OPPO ColorOS community design", cover: "coloros.jpg", d: { zh: "社区设计", en: "Community design" },
-    summary: "为 ColorOS 团队打造新版社区，负责整体视觉设计、视觉走查与项目交付。",
+    summary: {
+      zh: "为 ColorOS 团队打造新版社区，负责整体视觉设计、视觉走查与项目交付。",
+      en: "Visual design, design QA, and delivery for the redesigned OPPO ColorOS community.",
+    },
     meta: { 状态: "已完成", 团队: "50+", 周期: "2020.04 — 2020.09", 类型: "C 端 · Web · UI" },
   },
   {
     id: "b83ed0d1-c222-4018-ae1e-593e73c1f023", section: "projects", slug: "cms-trading-master",
     zh: "招商证券 · 交易大师交互体验优化提案", en: "China Merchants Securities · Trading app UX proposal", cover: "cms-trading.jpg", d: { zh: "提案", en: "Proposal" },
-    summary: "为招商证券交易大师平台提供改版方案，在与竞争公司比稿中讲述方案并赢得合作。",
+    summary: {
+      zh: "为招商证券交易大师平台提供改版方案，在与竞争公司比稿中讲述方案并赢得合作。",
+      en: "UX redesign proposal for China Merchants Securities' desktop trading platform that won the competitive pitch.",
+    },
     meta: { 状态: "已完成", 团队: "50+", 周期: "2019.12 — 2020.05", 类型: "C 端 · 设计提案 · Windows" },
   },
   {
     id: "af7a191d-32f1-4aec-9802-5e9dd2254082", section: "projects", slug: "tencent-healthcare-website",
     zh: "腾讯 · 医疗健康官网设计策略提案", en: "Tencent · Healthcare website design strategy", cover: "tencent-health.jpg", d: { zh: "提案", en: "Proposal" },
-    summary: "为腾讯医疗健康官网提出视觉与信息策略，在咨询项目中形成可落地的设计方向。",
+    summary: {
+      zh: "为腾讯医疗健康官网提出视觉与信息策略，在咨询项目中形成可落地的设计方向。",
+      en: "Visual and information architecture strategy for the Tencent Healthcare official website.",
+    },
     meta: { 状态: "已完成", 团队: "50+", 日期: "2019.05", 类型: "设计提案 · Web · UI" },
   },
   {
     id: "4de2c030-5826-4efe-8fff-23a75b8f901a", section: "projects", slug: "cmb-tiangong-proposal",
     zh: "招商银行 · 天工设计平台提案", en: "China Merchants Bank · Tiangong design platform proposal", cover: "cmb-proposal.jpg", d: { zh: "提案", en: "Proposal" },
-    summary: "在设计咨询公司期间完成的代表性提案，为客户与团队带来方法和设计沉淀。",
+    summary: {
+      zh: "在设计咨询公司期间完成的代表性提案，为客户与团队带来方法和设计沉淀。",
+      en: "A flagship design consultancy proposal for China Merchants Bank's Tiangong design platform.",
+    },
     meta: { 状态: "已完成", 团队: "50+", 日期: "2019.05", 类型: "C 端 · 设计提案 · 产品策划" },
   },
 
@@ -159,12 +189,18 @@ const manualPages = [
   {
     id: "28e2fd95-f55e-80af-b98e-e5103baee850", section: "photography", slug: "nothing-ear-1",
     zh: "Nothing ear (1)", en: "Nothing ear (1)", cover: "nothing-ear.jpg", d: { zh: "收获了 Nothing CEO 的点赞", en: "Got a like from the Nothing CEO" },
-    summary: "一组 Nothing ear (1) 产品摄影，收获了 Nothing CEO 的点赞。",
+    summary: {
+      zh: "一组 Nothing ear (1) 产品摄影，收获了 Nothing CEO 的点赞。",
+      en: "A product photography series of Nothing ear (1), liked by Nothing's CEO.",
+    },
   },
   {
     id: "28e2fd95-f55e-8092-a653-faf72b6db165", section: "photography", slug: "unsplash-2020",
     zh: "Unsplash 2020", en: "Unsplash 2020", cover: "unsplash-2020.jpg", d: { zh: "Interiors 类别入围", en: "Finalist, Interiors category" },
-    summary: "Unsplash Awards 2020 Interiors 类别入围作品。",
+    summary: {
+      zh: "Unsplash Awards 2020 Interiors 类别入围作品。",
+      en: "Finalist in the Interiors category at Unsplash Awards 2020.",
+    },
     external: { href: "https://awards.unsplash.com/2020/#/interiors", label: "Unsplash Awards 2020", verb: "入围页面" },
   },
 
