@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { firstShareImage, inferredAlt, renderBlocks } from "./render-notion.mjs";
+import { firstShareImage, inferredAlt, pickShareMedia, renderBlocks } from "./render-notion.mjs";
 
 const ctx = { media: "/media/", resolveLink: () => null };
 
@@ -110,4 +110,12 @@ test("firstShareImage skips tall screenshots and gifs, picking first landscape/s
   ];
   assert.equal(firstShareImage(nodes)?.file, "good.jpg");
   assert.equal(firstShareImage([{ t: "image", file: "tall.jpg", w: 511, h: 1600 }]), null);
+});
+
+test("pickShareMedia prefers Notion page cover over body images", () => {
+  const body = [{ t: "image", file: "post/01.jpg", w: 1600, h: 900 }];
+  const cover = { file: "post/cover.jpg", w: 1600, h: 533 };
+  assert.equal(pickShareMedia({ cover, body })?.file, "post/cover.jpg");
+  assert.equal(pickShareMedia({ body })?.file, "post/01.jpg");
+  assert.equal(pickShareMedia({ body }, { ogCover: true }), null);
 });

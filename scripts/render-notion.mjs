@@ -278,3 +278,9 @@ export function firstShareImage(nodes) {
   })(nodes);
   return found;
 }
+
+export function pickShareMedia(data, { ogCover = false } = {}) {
+  if (data?.cover?.file) return data.cover;
+  if (!ogCover) return firstShareImage(data?.body);
+  return null;
+}

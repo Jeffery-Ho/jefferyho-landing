@@ -76,27 +76,29 @@ function imageSize(file) {
   return { w: Number(/pixelWidth: (\d+)/.exec(out)[1]), h: Number(/pixelHeight: (\d+)/.exec(out)[1]) };
 }
 
-async function downloadImage(block, slug, index) {
-  const src = block.properties?.source?.[0]?.[0] || block.format?.display_source;
-  if (!src) return null;
-  const url = `${NOTION}/image/${encodeURIComponent(src)}?table=block&id=${block.id}&cache=v2`;
-  let res, buf;
-  for (let attempt = 1; ; attempt++) {
-    try {
-      res = await fetch(url);
-      if (!res.ok) {
-        console.warn(`  ! image ${block.id} ${res.status}`);
-        return null;
+async function fetchImageBuffer(urls, label) {
+  for (const url of urls) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          return { buf: Buffer.from(await res.arrayBuffer()), type: res.headers.get("content-type") || "" };
+        }
+        if (attempt >= 2) break;
+      } catch (err) {
+        if (attempt >= 3) {
+          if (url === urls[urls.length - 1]) throw err;
+          break;
+        }
       }
-      buf = Buffer.from(await res.arrayBuffer());
-      break;
-    } catch (err) {
-      if (attempt >= 4) throw err;
-      await new Promise((r) => setTimeout(r, 1500 * attempt));
+      await new Promise((r) => setTimeout(r, 1000 * attempt));
     }
   }
-  const type = res.headers.get("content-type") || "";
-  const name = String(index).padStart(2, "0");
+  console.warn(`  ! image ${label} download failed`);
+  return null;
+}
+
+function saveImageBuffer(buf, type, slug, name, tmpId) {
   const dir = join(MEDIA, slug);
   mkdirSync(dir, { recursive: true });
   if (type.includes("gif")) {
@@ -105,11 +107,34 @@ async function downloadImage(block, slug, index) {
     return { file: `${slug}/${name}.gif`, ...imageSize(file) };
   }
   mkdirSync(TMP, { recursive: true });
-  const raw = join(TMP, `${block.id}`);
+  const raw = join(TMP, tmpId);
   writeFileSync(raw, buf);
   const file = join(dir, `${name}.jpg`);
   sh("sips", ["-Z", "1600", "-s", "format", "jpeg", "-s", "formatOptions", "78", raw, "--out", file]);
   return { file: `${slug}/${name}.jpg`, ...imageSize(file) };
+}
+
+async function downloadImage(block, slug, index) {
+  const src = block.properties?.source?.[0]?.[0] || block.format?.display_source;
+  if (!src) return null;
+  const url = `${NOTION}/image/${encodeURIComponent(src)}?table=block&id=${block.id}&cache=v2`;
+  const fetched = await fetchImageBuffer([url], block.id);
+  if (!fetched) return null;
+  return saveImageBuffer(fetched.buf, fetched.type, slug, String(index).padStart(2, "0"), block.id);
+}
+
+async function downloadCover(root, slug) {
+  const src = root.format?.page_cover;
+  if (!src || typeof src !== "string") return undefined;
+  const proxyUrl = `${NOTION}/image/${encodeURIComponent(src)}?table=block&id=${root.id}&cache=v2`;
+  const urls = src.startsWith("/")
+    ? [`${NOTION}${src}`]
+    : /^https?:\/\//.test(src) && !/(amazonaws\.com|notion-static\.com|notion\.so)/i.test(src)
+      ? [src, proxyUrl]
+      : [proxyUrl];
+  const fetched = await fetchImageBuffer(urls, `${root.id}:cover`);
+  if (!fetched) return undefined;
+  return saveImageBuffer(fetched.buf, fetched.type, slug, "cover", `${root.id}-cover`);
 }
 
 // Simplified node: { t: type, r?: rich text, c?: children, ...type specific }
@@ -184,6 +209,7 @@ for (const page of targets) {
   const root = blocks[page.id];
   if (!root) throw new Error(`page ${page.id} not found`);
   rmSync(join(MEDIA, page.slug), { recursive: true, force: true });
+  const cover = await downloadCover(root, page.slug);
   const ctx = { slug: page.slug, images: 0 };
   const body = await convert(blocks, root.content, ctx);
   const titles = Object.fromEntries(
@@ -193,6 +219,7 @@ for (const page of targets) {
     id: page.id,
     title: (root.properties?.title ?? []).map((s) => s[0]).join(""),
     icon: root.format?.page_icon && !root.format.page_icon.startsWith("http") ? root.format.page_icon : undefined,
+    ...(cover ? { cover } : {}),
     created: new Date(root.created_time).toISOString(),
     edited: new Date(root.last_edited_time).toISOString(),
     titles,

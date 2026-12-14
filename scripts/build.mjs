@@ -33,7 +33,7 @@ import SunIcon from "kubai-icons/duotone/icons/sun";
 import ToolboxIcon from "kubai-icons/duotone/icons/toolbox";
 import UserIcon from "kubai-icons/duotone/icons/user";
 import { footprints, friends, independentSlugs, pagePath, pages, toolCategories, tools, ventures } from "../content/pages.mjs";
-import { esc, firstShareImage, renderBlocks, textOf } from "./render-notion.mjs";
+import { esc, pickShareMedia, renderBlocks, textOf } from "./render-notion.mjs";
 import { gitSourceDate, indexLastmods, lastmodXml, shDate } from "./sitemap-lastmod.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -1589,7 +1589,7 @@ function articlePage(p) {
             : i18n.en.sections.thoughts;
   const titleEn = `${p.en ?? p.zh} · Jeffery Ho`;
   const descriptionEn = summaryEn || `${p.en ?? p.zh} — ${p.d?.en ? `${p.d.en} · ` : ""}${sectionEn} by Jeffery Ho.`;
-  const img = !p.ogCover ? firstShareImage(d.body) : null;
+  const img = pickShareMedia(d, { ogCover: p.ogCover });
   const image = img
     ? { url: SITE + imgUrl(`media/${img.file}`), w: img.w, h: img.h, alt: p.zh }
     : p.cover

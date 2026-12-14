@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 · Notion 页面配置 Cover 时优先用作分享链接封面图
+
+- 在 `scripts/notion-sync.mjs` 中新增 `downloadCover()`：同步 Notion 页面时自动读取 `format.page_cover`（兼容外链、Notion 内置封面路径与上传附件），压缩保存至 `public/media/<slug>/cover.(jpg|gif)` 并将尺寸与路径写入 `content/notion/<id>.json` 的 `cover` 字段。
+- 在 `scripts/render-notion.mjs` 中新增 `pickShareMedia()` 并在 `scripts/build.mjs` 中启用：文章页生成 `og:image`、`twitter:image`、JSON-LD `image` 与分享浮层缩略图时，若 Notion 页面已配置封面图则优先使用，否则再按原顺序回退至正文首图、手动 `cover` 或站点默认 OG 图；补充对应单元测试（`scripts/render-notion.test.mjs`）。
+- 已重新同步《2026 年终总结》（`2026-year-in-review`），分享封面图已切换为 Notion 配置的封面图（`media/2026-year-in-review/cover.jpg`）。
+- 验证方式：`npm run sync -- 2026-year-in-review`、`npm run build`、`npm test`（18 项通过）、检查 `public/writing/2026-year-in-review/index.html` 的 `og:image` / `twitter:image` 与 `npm run deploy`。
+
 ## 2026-12-14 · 全站新增页面分享链接浮层并优化外部链接预览卡片（缩略图与描述）
 
 - 优化全站 50 个页面的社交分享元数据（`scripts/build.mjs`、`scripts/render-notion.mjs`、`scripts/og.swift`）：

@@ -2,8 +2,13 @@
  "id": "4322fd95-f55e-8025-9f51-c9840e0ac088",
  "title": "2026年终总结",
  "icon": "/icons/document_red.svg",
+ "cover": {
+  "file": "2026-year-in-review/cover.jpg",
+  "w": 1600,
+  "h": 533
+ },
  "created": "2026-12-10T13:11:05.536Z",
- "edited": "2026-12-14T12:13:00.065Z",
+ "edited": "2026-12-14T15:51:41.964Z",
  "titles": {
   "4322fd95-f55e-8025-9f51-c9840e0ac088": "2026年终总结",
   "4609df01-dda7-4b6e-b016-0c96942aee8a": "Jeffery Studio"
