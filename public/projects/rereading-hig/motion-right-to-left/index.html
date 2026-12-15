@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>（七）Foundations / Motion、Right to left · Jeffery Ho</title>
-  <meta name="description" content="Motion 动效 Motion can be a great way to enhance feedback and understanding by showing how things change, what w…">
+  <meta name="description" content="重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。">
   <meta name="author" content="Jeffery Ho">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta itemprop="name" content="（七）Foundations / Motion、Right to left · Jeffery Ho">
-  <meta itemprop="description" content="Motion 动效 Motion can be a great way to enhance feedback and understanding by showing how things change, what w…">
+  <meta itemprop="description" content="重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。">
   <meta itemprop="image" content="https://jefferyho.com/media/motion-right-to-left/01.jpg?v=b35d33e0">
   <link rel="canonical" href="https://jefferyho.com/projects/rereading-hig/motion-right-to-left/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jeffery Ho">
   <meta property="og:title" content="（七）Foundations / Motion、Right to left · Jeffery Ho">
-  <meta property="og:description" content="Motion 动效 Motion can be a great way to enhance feedback and understanding by showing how things change, what w…">
+  <meta property="og:description" content="重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。">
   <meta property="og:url" content="https://jefferyho.com/projects/rereading-hig/motion-right-to-left/">
   <meta property="og:image" content="https://jefferyho.com/media/motion-right-to-left/01.jpg?v=b35d33e0">
   <meta property="og:image:secure_url" content="https://jefferyho.com/media/motion-right-to-left/01.jpg?v=b35d33e0">
@@ -33,7 +33,7 @@
   <meta name="twitter:creator" content="@JefferyHo_">
   <meta name="twitter:url" content="https://jefferyho.com/projects/rereading-hig/motion-right-to-left/">
   <meta name="twitter:title" content="（七）Foundations / Motion、Right to left · Jeffery Ho">
-  <meta name="twitter:description" content="Motion 动效 Motion can be a great way to enhance feedback and understanding by showing how things change, what w…">
+  <meta name="twitter:description" content="重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。">
   <meta name="twitter:image" content="https://jefferyho.com/media/motion-right-to-left/01.jpg?v=b35d33e0">
   <meta name="twitter:image:alt" content="（七）Foundations / Motion、Right to left">
 
@@ -43,7 +43,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);var w=+localStorage.getItem("v2-side-w");if(w>=192&&w<=420)d.style.setProperty("--side-w",w+"px");if(localStorage.getItem("v2-side-collapsed")==="1")d.setAttribute("data-side-collapsed","");}catch(e){}})();</script>
   <link rel="stylesheet" href="/assets/site.css?v=fc4c89092f">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/#content","headline":"（七）Foundations / Motion、Right to left","name":"（七）Foundations / Motion、Right to left","description":"Motion 动效 Motion can be a great way to enhance feedback and understanding by showing how things change, what w…","url":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/","image":"https://jefferyho.com/media/motion-right-to-left/01.jpg?v=b35d33e0","inLanguage":"zh-CN","datePublished":"2022-12-12","dateModified":"2025-05-22","author":{"@id":"https://jefferyho.com/#person"},"breadcrumb":{"@id":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/#breadcrumb","name":"（七）Foundations / Motion、Right to left","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jefferyho.com/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://jefferyho.com/projects/"},{"@type":"ListItem","position":3,"name":"重读 HIG","item":"https://jefferyho.com/projects/rereading-hig/"},{"@type":"ListItem","position":4,"name":"（七）Foundations / Motion、Right to left","item":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/#content","headline":"（七）Foundations / Motion、Right to left","name":"（七）Foundations / Motion、Right to left","description":"重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。","url":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/","image":"https://jefferyho.com/media/motion-right-to-left/01.jpg?v=b35d33e0","inLanguage":"zh-CN","datePublished":"2022-12-12","dateModified":"2025-05-22","author":{"@id":"https://jefferyho.com/#person"},"breadcrumb":{"@id":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/#breadcrumb","name":"（七）Foundations / Motion、Right to left","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jefferyho.com/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://jefferyho.com/projects/"},{"@type":"ListItem","position":3,"name":"重读 HIG","item":"https://jefferyho.com/projects/rereading-hig/"},{"@type":"ListItem","position":4,"name":"（七）Foundations / Motion、Right to left","item":"https://jefferyho.com/projects/rereading-hig/motion-right-to-left/"}]}]}</script>
 </head>
 <body data-home="/">
 <div class="app">
@@ -215,7 +215,7 @@
             <div class="share-card-body">
               <span class="share-host" data-share-host>jefferyho.com/projects/rereading-hig/motion-right-to-left/</span>
               <strong class="share-title" data-share-title-el>（七）Foundations / Motion、Right to left · Jeffery Ho</strong>
-              <p class="share-desc" data-share-desc-el>Motion 动效 Motion can be a great way to enhance feedback and understanding by showing how things change, what w…</p>
+              <p class="share-desc" data-share-desc-el>重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。</p>
             </div>
           </div>
           <div class="share-link-row">
@@ -233,7 +233,7 @@
     </div>
   </header>
     <div class="panels" data-panels>
-      <main class="panel" data-panel="/projects/rereading-hig/motion-right-to-left/" data-title="（七）Foundations / Motion、Right to left · Jeffery Ho" data-share-title="（七）Foundations / Motion、Right to left · Jeffery Ho" data-share-desc="Motion 动效 Motion can be a great way to enhance feedback and understanding by showing how things change, what w…" data-share-image="https://jefferyho.com/media/motion-right-to-left/01.jpg?v=b35d33e0" data-share-url="https://jefferyho.com/projects/rereading-hig/motion-right-to-left/" data-share-title-en="(7) Foundations / Motion, Right to left · Jeffery Ho" data-share-desc-en="(7) Foundations / Motion, Right to left — Revisiting HIG by Jeffery Ho.">
+      <main class="panel" data-panel="/projects/rereading-hig/motion-right-to-left/" data-title="（七）Foundations / Motion、Right to left · Jeffery Ho" data-share-title="（七）Foundations / Motion、Right to left · Jeffery Ho" data-share-desc="重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。" data-share-image="https://jefferyho.com/media/motion-right-to-left/01.jpg?v=b35d33e0" data-share-url="https://jefferyho.com/projects/rereading-hig/motion-right-to-left/" data-share-title-en="(7) Foundations / Motion, Right to left · Jeffery Ho" data-share-desc-en="Revisiting Apple HIG on Motion and Right-to-Left (RTL) interfaces — pairing purposeful feedback animations with systematic rules for text alignment, numerals, control ordering, and selective icon mirroring in RTL languages.">
         <div class="doc">
           <article class="article">
             <nav class="crumbs" aria-label="面包屑"><a href="/projects/" data-tab-title="项目">项目</a><span aria-hidden="true">/</span><a href="/projects/rereading-hig/">重读 HIG</a></nav>

@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>（一）Platforms · Jeffery Ho</title>
-  <meta name="description" content="「平台」 介绍指南适用的各个端，一个卡片对应一个端的OS，里面介绍了不同设备的特征，并建议设计师和开发者根据这些特征展开设计或开发。 iOS Enable interactions that support the wa…">
+  <meta name="description" content="重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。">
   <meta name="author" content="Jeffery Ho">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta itemprop="name" content="（一）Platforms · Jeffery Ho">
-  <meta itemprop="description" content="「平台」 介绍指南适用的各个端，一个卡片对应一个端的OS，里面介绍了不同设备的特征，并建议设计师和开发者根据这些特征展开设计或开发。 iOS Enable interactions that support the wa…">
+  <meta itemprop="description" content="重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。">
   <meta itemprop="image" content="https://jefferyho.com/media/platforms/01.jpg?v=e9d11d9b">
   <link rel="canonical" href="https://jefferyho.com/projects/rereading-hig/platforms/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jeffery Ho">
   <meta property="og:title" content="（一）Platforms · Jeffery Ho">
-  <meta property="og:description" content="「平台」 介绍指南适用的各个端，一个卡片对应一个端的OS，里面介绍了不同设备的特征，并建议设计师和开发者根据这些特征展开设计或开发。 iOS Enable interactions that support the wa…">
+  <meta property="og:description" content="重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。">
   <meta property="og:url" content="https://jefferyho.com/projects/rereading-hig/platforms/">
   <meta property="og:image" content="https://jefferyho.com/media/platforms/01.jpg?v=e9d11d9b">
   <meta property="og:image:secure_url" content="https://jefferyho.com/media/platforms/01.jpg?v=e9d11d9b">
@@ -33,7 +33,7 @@
   <meta name="twitter:creator" content="@JefferyHo_">
   <meta name="twitter:url" content="https://jefferyho.com/projects/rereading-hig/platforms/">
   <meta name="twitter:title" content="（一）Platforms · Jeffery Ho">
-  <meta name="twitter:description" content="「平台」 介绍指南适用的各个端，一个卡片对应一个端的OS，里面介绍了不同设备的特征，并建议设计师和开发者根据这些特征展开设计或开发。 iOS Enable interactions that support the wa…">
+  <meta name="twitter:description" content="重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。">
   <meta name="twitter:image" content="https://jefferyho.com/media/platforms/01.jpg?v=e9d11d9b">
   <meta name="twitter:image:alt" content="（一）Platforms">
 
@@ -43,7 +43,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);var w=+localStorage.getItem("v2-side-w");if(w>=192&&w<=420)d.style.setProperty("--side-w",w+"px");if(localStorage.getItem("v2-side-collapsed")==="1")d.setAttribute("data-side-collapsed","");}catch(e){}})();</script>
   <link rel="stylesheet" href="/assets/site.css?v=fc4c89092f">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://jefferyho.com/projects/rereading-hig/platforms/#content","headline":"（一）Platforms","name":"（一）Platforms","description":"「平台」 介绍指南适用的各个端，一个卡片对应一个端的OS，里面介绍了不同设备的特征，并建议设计师和开发者根据这些特征展开设计或开发。 iOS Enable interactions that support the wa…","url":"https://jefferyho.com/projects/rereading-hig/platforms/","image":"https://jefferyho.com/media/platforms/01.jpg?v=e9d11d9b","inLanguage":"zh-CN","datePublished":"2022-09-23","dateModified":"2024-11-13","author":{"@id":"https://jefferyho.com/#person"},"breadcrumb":{"@id":"https://jefferyho.com/projects/rereading-hig/platforms/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jefferyho.com/projects/rereading-hig/platforms/#breadcrumb","name":"（一）Platforms","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jefferyho.com/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://jefferyho.com/projects/"},{"@type":"ListItem","position":3,"name":"重读 HIG","item":"https://jefferyho.com/projects/rereading-hig/"},{"@type":"ListItem","position":4,"name":"（一）Platforms","item":"https://jefferyho.com/projects/rereading-hig/platforms/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://jefferyho.com/projects/rereading-hig/platforms/#content","headline":"（一）Platforms","name":"（一）Platforms","description":"重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。","url":"https://jefferyho.com/projects/rereading-hig/platforms/","image":"https://jefferyho.com/media/platforms/01.jpg?v=e9d11d9b","inLanguage":"zh-CN","datePublished":"2022-09-23","dateModified":"2024-11-13","author":{"@id":"https://jefferyho.com/#person"},"breadcrumb":{"@id":"https://jefferyho.com/projects/rereading-hig/platforms/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jefferyho.com/projects/rereading-hig/platforms/#breadcrumb","name":"（一）Platforms","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jefferyho.com/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://jefferyho.com/projects/"},{"@type":"ListItem","position":3,"name":"重读 HIG","item":"https://jefferyho.com/projects/rereading-hig/"},{"@type":"ListItem","position":4,"name":"（一）Platforms","item":"https://jefferyho.com/projects/rereading-hig/platforms/"}]}]}</script>
 </head>
 <body data-home="/">
 <div class="app">
@@ -215,7 +215,7 @@
             <div class="share-card-body">
               <span class="share-host" data-share-host>jefferyho.com/projects/rereading-hig/platforms/</span>
               <strong class="share-title" data-share-title-el>（一）Platforms · Jeffery Ho</strong>
-              <p class="share-desc" data-share-desc-el>「平台」 介绍指南适用的各个端，一个卡片对应一个端的OS，里面介绍了不同设备的特征，并建议设计师和开发者根据这些特征展开设计或开发。 iOS Enable interactions that support the wa…</p>
+              <p class="share-desc" data-share-desc-el>重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。</p>
             </div>
           </div>
           <div class="share-link-row">
@@ -233,7 +233,7 @@
     </div>
   </header>
     <div class="panels" data-panels>
-      <main class="panel" data-panel="/projects/rereading-hig/platforms/" data-title="（一）Platforms · Jeffery Ho" data-share-title="（一）Platforms · Jeffery Ho" data-share-desc="「平台」 介绍指南适用的各个端，一个卡片对应一个端的OS，里面介绍了不同设备的特征，并建议设计师和开发者根据这些特征展开设计或开发。 iOS Enable interactions that support the wa…" data-share-image="https://jefferyho.com/media/platforms/01.jpg?v=e9d11d9b" data-share-url="https://jefferyho.com/projects/rereading-hig/platforms/" data-share-title-en="(1) Platforms · Jeffery Ho" data-share-desc-en="(1) Platforms — Revisiting HIG by Jeffery Ho.">
+      <main class="panel" data-panel="/projects/rereading-hig/platforms/" data-title="（一）Platforms · Jeffery Ho" data-share-title="（一）Platforms · Jeffery Ho" data-share-desc="重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。" data-share-image="https://jefferyho.com/media/platforms/01.jpg?v=e9d11d9b" data-share-url="https://jefferyho.com/projects/rereading-hig/platforms/" data-share-title-en="(1) Platforms · Jeffery Ho" data-share-desc-en="Revisiting Apple HIG Chapter 1 (Platforms) — distilling hardware ergonomics, control reachability, display traits, and actionable notification patterns across iOS, iPadOS, macOS, tvOS, and watchOS.">
         <div class="doc">
           <article class="article">
             <nav class="crumbs" aria-label="面包屑"><a href="/projects/" data-tab-title="项目">项目</a><span aria-hidden="true">/</span><a href="/projects/rereading-hig/">重读 HIG</a></nav>

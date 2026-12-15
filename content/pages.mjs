@@ -127,24 +127,92 @@ const manualPages = [
 
   // Revisiting HIG chapters (rows of the inline database on the Revisiting HIG page)
   ...[
-    ["978c89f265cb40f3a3c36f8a55d6f4f4", "intro", "写在开头", "Introduction"],
-    ["1d2b004aa6db48f485b5181ae043e45c", "new-architecture", "新的 HIG 架构", "The new HIG structure"],
-    ["452b1756619442cbbdbe84091dde5d29", "platforms", "（一）Platforms", "(1) Platforms"],
-    ["1f423762cf874793bdee39014f5c1807", "accessibility", "（二）Foundations / Accessibility", "(2) Foundations / Accessibility", "weekly-22-revisit-hig-2-accessibility"],
-    ["41b6b7f24e7043d8833ea439048379f0", "app-icons-brand-color", "（三）Foundations / App icons、Brand、Color", "(3) Foundations / App icons, Brand, Color", "weekly-23-revisiting-hig-3-app-icons-brand-color"],
-    ["94efbbc9865e45d5a6a59fdb889892bb", "dark-mode-icons", "（四）Foundations / Dark Mode、Icons", "(4) Foundations / Dark Mode, Icons", "weekly-24-revisit-hig-4-dark-mode-icons"],
-    ["6d5fc46e1b214f7f96c5287c35782abe", "images-inclusion", "（五）Foundations / Images、Inclusion", "(5) Foundations / Images, Inclusion"],
-    ["7ce4bcd3c6d740bda9a4f0e5c9ceff87", "layout-materials", "（六）Foundations / Layout、Materials", "(6) Foundations / Layout, Materials"],
-    ["af3e46523cc64d60a7dbcec684c5b0da", "motion-right-to-left", "（七）Foundations / Motion、Right to left", "(7) Foundations / Motion, Right to left", "weekly-26-hig-revisit-motion-right-to-left"],
+    [
+      "978c89f265cb40f3a3c36f8a55d6f4f4", "intro", "写在开头", "Introduction", null,
+      {
+        zh: "Jeffery Ho「重读 HIG」系列开篇：缘起于新版 Apple Human Interface Guidelines 全新改版的信息架构与全平台设计视野，记录边重读官方指南边沉淀交互设计思考的初衷及中文社区同路人索引。",
+        en: "Opening note to Jeffery Ho's Revisiting HIG series — explaining why Apple's overhauled Human Interface Guidelines and cross-platform architecture inspired a chapter-by-chapter close reading, alongside links to fellow Chinese-language writers.",
+      },
+    ],
+    [
+      "1d2b004aa6db48f485b5181ae043e45c", "new-architecture", "新的 HIG 架构", "The new HIG structure", null,
+      {
+        zh: "将新版 Apple Human Interface Guidelines 当作产品拆解其信息架构：对比旧版按设备分端的模式，分析 Platforms、Foundations、Patterns、Components 由面到点的递进层级，以及 Inputs 与 Technologies 的导航定位。",
+        en: "Analyzing the information architecture of Apple's redesigned Human Interface Guidelines — contrasting the old OS-siloed docs with the progressive hierarchy of Platforms, Foundations, Patterns, and Components, plus Inputs and Technologies.",
+      },
+    ],
+    [
+      "452b1756619442cbbdbe84091dde5d29", "platforms", "（一）Platforms", "(1) Platforms", null,
+      {
+        zh: "重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。",
+        en: "Revisiting Apple HIG Chapter 1 (Platforms) — distilling hardware ergonomics, control reachability, display traits, and actionable notification patterns across iOS, iPadOS, macOS, tvOS, and watchOS.",
+      },
+    ],
+    [
+      "1f423762cf874793bdee39014f5c1807", "accessibility", "（二）Foundations / Accessibility", "(2) Foundations / Accessibility", "weekly-22-revisit-hig-2-accessibility",
+      {
+        zh: "重读 Apple HIG 无障碍设计指南（Accessibility）：围绕触控热区交互、VoiceOver 朗读适配、动态字号文本排版，以及色盲友好与 WCAG 色彩对比度校验，总结面向所有人的包容性交互设计要点。",
+        en: "Revisiting Apple HIG on Accessibility — covering touch interaction targets, VoiceOver screen-reader support, Dynamic Type legibility, color-blindness considerations, and WCAG contrast verification for inclusive app design.",
+      },
+    ],
+    [
+      "41b6b7f24e7043d8833ea439048379f0", "app-icons-brand-color", "（三）Foundations / App icons、Brand、Color", "(3) Foundations / App icons, Brand, Color", "weekly-23-revisiting-hig-3-app-icons-brand-color",
+      {
+        zh: "重读 Apple HIG 基础篇之应用图标、品牌与色彩：解析图标去文字化与图形化识别原则、克制融入品牌特征的方式、语义化与包容性色彩体系，以及 watchOS 纯黑背景等跨平台色彩考量。",
+        en: "Revisiting Apple HIG on App Icons, Branding, and Color — examining graphic simplicity and localization in icons, restrained in-app brand expression, semantic and inclusive color systems, and platform rules like pure-black watchOS backgrounds.",
+      },
+    ],
+    [
+      "94efbbc9865e45d5a6a59fdb889892bb", "dark-mode-icons", "（四）Foundations / Dark Mode、Icons", "(4) Foundations / Dark Mode, Icons", "weekly-24-revisit-hig-4-dark-mode-icons",
+      {
+        zh: "重读 Apple HIG 基础篇之深色模式与图标设计：探讨浅色与深色双外观适配、沉浸式内容应用纯深色界面策略、色彩对比度保障，以及界面图标本地化与 macOS 文档图标的栅格和出血位规范。",
+        en: "Revisiting Apple HIG on Dark Mode and Icons — covering dual-appearance adaptation, content-first dark-only UI cases, contrast safeguards, icon localization, and macOS document icon margins and badge typography.",
+      },
+    ],
+    [
+      "6d5fc46e1b214f7f96c5287c35782abe", "images-inclusion", "（五）Foundations / Images、Inclusion", "(5) Foundations / Images, Inclusion", null,
+      {
+        zh: "重读 Apple HIG 基础篇之图像与包容性设计：梳理多设备真机图像分辨率测试与 tvOS 分层视差图像特性，以及包容性语言表达、避免性别与文化刻板印象、广义国际化符号与格式适配原则。",
+        en: "Revisiting Apple HIG on Images and Inclusion — discussing multi-device image testing, tvOS layered parallax artwork, welcoming copywriting, avoiding cultural and gender stereotypes, and internationalization of symbols and formats.",
+      },
+    ],
+    [
+      "7ce4bcd3c6d740bda9a4f0e5c9ceff87", "layout-materials", "（六）Foundations / Layout、Materials", "(6) Foundations / Layout, Materials", null,
+      {
+        zh: "重读 Apple HIG 基础篇之布局与材质（Layout & Materials）：解析安全区域（Safe Area）、视觉层级排版与跨尺寸自适应布局原则，并梳理 iOS 与 macOS 半透明毛玻璃材质（Vibrancy 与 Blending）的使用场景。",
+        en: "Revisiting Apple HIG on Layout and Materials — breaking down Safe Areas, visual hierarchy, adaptive multi-screen layouts, and how iOS and macOS translucent materials and vibrancy preserve spatial context.",
+      },
+    ],
+    [
+      "af3e46523cc64d60a7dbcec684c5b0da", "motion-right-to-left", "（七）Foundations / Motion、Right to left", "(7) Foundations / Motion, Right to left", "weekly-26-hig-revisit-motion-right-to-left",
+      {
+        zh: "重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。",
+        en: "Revisiting Apple HIG on Motion and Right-to-Left (RTL) interfaces — pairing purposeful feedback animations with systematic rules for text alignment, numerals, control ordering, and selective icon mirroring in RTL languages.",
+      },
+    ],
     // （八）SF Symbols、Typography (a689d724…) is still a draft that mostly duplicates chapter 7 — not migrated.
-  ].map(([hex, slug, zh, en, quaily]) => ({
-    id: dashed(hex), section: "projects", parent: "rereading-hig", slug, zh, en,
+  ].map(([hex, slug, zh, en, quaily, summary]) => ({
+    id: dashed(hex), section: "projects", parent: "rereading-hig", slug, zh, en, summary,
     external: quaily ? { href: QUAILY + quaily, label: "Quaily Newsletter" } : undefined,
   })),
 
   // Writing · Thoughts
-  { id: "3652fd95-f55e-801c-b2b6-f57db7801d93", section: "writing", group: "thoughts", slug: "meditation", zh: "离冥想最近的一次“接触”", en: "My closest brush with meditation" },
-  { id: "28d2fd95-f55e-80b1-ab13-e579c40e5339", section: "writing", group: "thoughts", slug: "before-turning-thirty", zh: "写在 30 岁前夕", en: "On the eve of turning 30" },
+  {
+    id: "3652fd95-f55e-801c-b2b6-f57db7801d93", section: "writing", group: "thoughts", slug: "meditation",
+    zh: "离冥想最近的一次“接触”", en: "My closest brush with meditation",
+    summary: {
+      zh: "Jeffery Ho 记录 30 岁后面对高敏感（HSP）与过度思考的一次自我觉察：借由与 AI 的多轮对话识别不安全感引发的思维惯性，学会像观察列车驶过一样放下即时反射、减少精神内耗。",
+      en: "A personal reflection by Jeffery Ho on high sensitivity (HSP) and overthinking at 30 — using AI conversations to recognize anxiety-driven mental loops and learning to let thoughts pass like a train rather than boarding every one.",
+    },
+  },
+  {
+    id: "28d2fd95-f55e-80b1-ab13-e579c40e5339", section: "writing", group: "thoughts", slug: "before-turning-thirty",
+    zh: "写在 30 岁前夕", en: "On the eve of turning 30",
+    summary: {
+      zh: "Jeffery Ho 写在 30 岁生日前夕的阶段复盘：回顾身兼软件产品经理与交互设计的忙碌一年，思考摆脱外部环境依赖、结合 AI Coding 将个人思考转化为独立产品与公开写作，以自己作为事业支点。",
+      en: "Written by Jeffery Ho on the eve of turning 30 — reflecting on a demanding year straddling product management and UI/UX design, outgrowing organizational ceilings, and embracing AI coding and public writing to become his own anchor.",
+    },
+  },
   { id: "3d2d5f4a-a24f-4177-a6d2-34877021e1c9", section: "writing", group: "thoughts", slug: "weekly-26", zh: "Weekly 26 重读 HIG（七）/ Motion、Right to left", en: "Weekly 26 · Revisiting HIG (7): Motion, Right to left", alias: "projects/rereading-hig/motion-right-to-left" },
   { id: "3ae962f9-ba32-4447-be07-e31335005d13", section: "writing", group: "thoughts", slug: "weekly-24", zh: "Weekly 24 重读 HIG（四）/ Dark Mode、Icons", en: "Weekly 24 · Revisiting HIG (4): Dark Mode, Icons", alias: "projects/rereading-hig/dark-mode-icons" },
   { id: "2de134c9-0864-42ff-9f88-3f8bf52eb393", section: "writing", group: "thoughts", slug: "weekly-23", zh: "Weekly 23 重读 HIG（三）/ App icons、Brand、Color", en: "Weekly 23 · Revisiting HIG (3): App icons, Brand, Color", alias: "projects/rereading-hig/app-icons-brand-color" },
@@ -152,11 +220,19 @@ const manualPages = [
   {
     id: "f4429ca7-155f-4998-ae8e-41eb97793607", section: "writing", group: "thoughts", slug: "weekly-20",
     zh: "Weekly 20 从内容分发到工具体验", en: "Weekly 20 · From content distribution to tool experience",
+    summary: {
+      zh: "Jeffery Ho 来深圳五周年的职业阶段梳理：回顾从早期互联网广告与媒体资源平台（围绕信息抓取与内容分发做业务设计），转向物联网与智能硬件领域（围绕软硬件交互与工具效率做体验设计）的思路演进。",
+      en: "Jeffery Ho reflects on five years in Shenzhen and his career transition from internet media and ad-resource distribution platforms to IoT and smart-hardware tool experiences, contrasting business distribution with utility-focused UX.",
+    },
     external: { href: QUAILY + "weekly-20-from-content-distribution-to-tool-experience", label: "Quaily Newsletter" },
   },
   {
     id: "74747545-2466-4e18-8a0e-5bd36428d652", section: "writing", group: "thoughts", slug: "weekly-19",
     zh: "Weekly 19 设计师的面试官心得", en: "Weekly 19 · Notes from interviewing designers",
+    summary: {
+      zh: "交互设计师首次担任招聘面试官的实战复盘：分享如何结合 Web 中台与 SaaS 产品现状校准候选人画像，以及在作品集与面谈中评估设计推理、主动性与团队匹配度的具体标准。",
+      en: "Practical notes from Jeffery Ho on stepping into the design interviewer role — calibrating candidate criteria around SaaS platform needs and evaluating portfolio rigor, design reasoning, and ownership.",
+    },
     external: { href: QUAILY + "weekly-19-designer-interview-tips", label: "Quaily Newsletter" },
   },
 
@@ -166,22 +242,41 @@ const manualPages = [
     zh: "找不到 ChatGPT 里的一个数字，我用一天做了个插件",
     en: "Couldn't find one number in ChatGPT, so I built an extension in a day",
     src: { zh: "微信公众号", en: "WeChat" },
+    summary: {
+      zh: "独立产品 Polaris: AI Chat Navigator 的诞生故事：从行业调研时在数千字 ChatGPT 长对话中难以回溯市场数据的真实痛点出发，借助 Codex 用一天做出浏览器目录导航插件原型，开启白天做智能硬件、晚上独立开发产品的创作路径。",
+      en: "The origin story behind Polaris: AI Chat Navigator — how losing track of market figures inside long ChatGPT threads led Jeffery Ho to prototype a browser table-of-contents extension in one day with Codex and start shipping solo products.",
+    },
     external: {
       href: "https://mp.weixin.qq.com/s?__biz=MzA4MjU3Nzg0NQ==&mid=2247483992&idx=1&sn=de9cb440343d95b9deb2bf7cfe839f4e&chksm=9f82d282a8f55b944f6cbadfabc5025027a5bcfa7f4aab2f1ccf588b57f6bc8c45b536db0642#rd",
       label: "微信公众号「Jeffery做产品」",
     },
   },
-  { id: "37b2fd95-f55e-8008-9bff-e84844983b1a", section: "writing", group: "public", slug: "wwdc26", zh: "WWDC26 观后感（设计吐槽 & 期待）", en: "WWDC26 takeaways: design gripes & hopes" },
+  {
+    id: "37b2fd95-f55e-8008-9bff-e84844983b1a", section: "writing", group: "public", slug: "wwdc26",
+    zh: "WWDC26 观后感（设计吐槽 & 期待）", en: "WWDC26 takeaways: design gripes & hopes",
+    summary: {
+      zh: "从产品设计师视角拆解 Apple WWDC26 的设计更新与行业信号：围绕 Liquid Glass 设计语言、端侧 Apple Intelligence 与 Agent 时代设计师角色演进、跨平台统一规范，以及 Xcode 27 横向拉伸释放的折叠屏适配信号展开探讨。",
+      en: "Product designer Jeffery Ho's critical takeaways from Apple WWDC26 — examining Liquid Glass, the shift from screen design to agent behavior with on-device Apple Intelligence, cross-OS design unification, and foldable iPhone signals in Xcode 27.",
+    },
+  },
   {
     id: "acd09984-3f35-45c7-914d-67c1c5b6de72", section: "writing", group: "public", slug: "flomo-notion-yuque",
     zh: "我的 flomo 心得，及 Notion、语雀、flomo 如何搭配使用", en: "My flomo notes, and how I pair Notion, Yuque and flomo",
     src: { zh: "微信公众号", en: "WeChat" },
+    summary: {
+      zh: "连续使用 flomo 27 天后整理的设计师记录方法论：按 WHY-HOW-WHAT 拆解微信服务号零打断的轻量记录路径，并分享将 flomo 作为碎片灵感素材库、搭配语雀结构化知识库与 Notion 个人网站的知识管理分工。",
+      en: "A WHY-HOW-WHAT breakdown of 27 consecutive days using flomo — exploring friction-free memo capture via WeChat and how Jeffery Ho pairs flomo's fleeting idea stream with Yuque's structured knowledge base and Notion's personal site publishing.",
+    },
     external: { href: "https://mp.weixin.qq.com/s/gye5hmJsBTA2ZdWDW39gpw", label: "微信公众号「flomo浮墨笔记」" },
   },
   {
     id: "6141acf3-1e7f-42b4-b22c-abda734d5a66", section: "writing", group: "public", slug: "my-recording-stack",
     zh: "我的记录战队：flomo + 语雀 + Notion", en: "My note-taking stack: flomo + Yuque + Notion",
     src: { zh: "小红书", en: "Xiaohongshu" },
+    summary: {
+      zh: "Jeffery Ho 在小红书分享的个人知识管理与记录工具组合：用 flomo 无负担捕捉日常碎片化想法，用语雀沉淀结构化长文与知识库，用 Notion 搭建与维护个人公开主页。",
+      en: "Jeffery Ho's three-tool personal knowledge workflow shared on Xiaohongshu: pairing flomo for frictionless fleeting notes, Yuque for structured long-form documentation, and Notion for maintaining a public personal site.",
+    },
     external: { href: "https://www.xiaohongshu.com/discovery/item/62f4c1b400000000090079d9", label: "小红书" },
   },
 
@@ -205,9 +300,30 @@ const manualPages = [
   },
 
   // About
-  { id: "90008a05-eb1c-4c1a-a077-b126993d6b0a", section: "about", slug: "personal-manual", zh: "个人说明书", en: "A user manual for me", date: "2022-09-23" },
-  { id: "6cc3629e-5d22-4463-bd8a-723a29237028", section: "about", slug: "personal-swot", zh: "基于 SWOT 分析自己", en: "A SWOT analysis of myself", date: "2022-09-23" },
-  { id: "12a7ce80-d37d-4d7f-a757-0135c495d1f9", section: "about", slug: "creativity-questions", zh: "和创造力有关的 6 个问题", en: "6 questions about creativity", date: "2022-09-23" },
+  {
+    id: "90008a05-eb1c-4c1a-a077-b126993d6b0a", section: "about", slug: "personal-manual",
+    zh: "个人说明书", en: "A user manual for me", date: "2022-09-23",
+    summary: {
+      zh: "Jeffery Ho（何显济）的个人说明书：介绍从中文系跨界到产品交互设计的经历、在深圳专注智能软硬件体验与设计项目管理的工作方式，以及 Unsplash 520 万浏览摄影与深圳咖啡探店等生活侧面。",
+      en: "A personal user manual for Jeffery Ho — tracing his path from Chinese literature to smart-hardware interaction design and design project management in Shenzhen, alongside photography (5.2M+ Unsplash views) and specialty coffee.",
+    },
+  },
+  {
+    id: "6cc3629e-5d22-4463-bd8a-723a29237028", section: "about", slug: "personal-swot",
+    zh: "基于 SWOT 分析自己", en: "A SWOT analysis of myself", date: "2022-09-23",
+    summary: {
+      zh: "Jeffery Ho 用 SWOT 框架对设计师职业能力的自我剖析：梳理设计咨询与产品规划复合背景带来的优势、个人能力边界与短板、智能硬件与垂直内容创作的机会，以及在信息过载下保持专注与健康的策略。",
+      en: "A candid personal SWOT analysis by product designer Jeffery Ho — mapping strengths from design consultancy and product planning, honest skill boundaries, opportunities in smart hardware and writing, and habits for focus and health.",
+    },
+  },
+  {
+    id: "12a7ce80-d37d-4d7f-a757-0135c495d1f9", section: "about", slug: "creativity-questions",
+    zh: "和创造力有关的 6 个问题", en: "6 questions about creativity", date: "2022-09-23",
+    summary: {
+      zh: "受 Spotify Design 团队启发回答关于设计师与创造力的 6 个问题：从童年自制模型零件的巧思出发，分享不用「设计师」头衔定义的工作本质、桌面设备秩序、跨界启发来源与简约个人头像背后的故事。",
+      en: "Jeffery Ho answers six Spotify Design-inspired questions on creativity — from improvising model parts as a kid to describing design work without jargon, desk setup philosophy, non-designer influences, and a three-year minimalist avatar.",
+    },
+  },
 ];
 
 const manualIds = new Set(manualPages.map((p) => p.id));

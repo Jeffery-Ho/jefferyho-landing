@@ -36,19 +36,68 @@ Recap makes photo organizing easy: auto-organize your library, get weekly photo 
 - https://www.linkedin.com/in/jefferyho-build/
 - https://quaily.com/jefferystudio
 
-## Site
+## Sections
 
-- https://jefferyho.com/writing/
-- https://jefferyho.com/en/writing/
-- https://jefferyho.com/projects/
-- https://jefferyho.com/en/projects/
-- https://jefferyho.com/photography/
-- https://jefferyho.com/en/photography/
-- https://jefferyho.com/tools/
-- https://jefferyho.com/en/tools/
-- https://jefferyho.com/map/
-- https://jefferyho.com/en/map/
-- https://jefferyho.com/music/
-- https://jefferyho.com/en/music/
+- [写作](https://jefferyho.com/writing/): Jeffery Ho 的公开写作与设计思考：收录独立开发与 AI Coding 实践、年度总结、WWDC 设计观察、重读 Apple Human Interface Guidelines（HIG）系列笔记、flomo 与 Notion 记录工作流，以及关于个人与创造力的自述。
+- [Writing](https://jefferyho.com/en/writing/): Essays and design notes by Jeffery Ho — covering AI coding and indie product building, annual reviews, WWDC design critiques, the Revisiting Apple Human Interface Guidelines (HIG) series, flomo and Notion workflows, and reflections on design craft and creativity.
+- [项目](https://jefferyho.com/projects/): Jeffery Ho 的项目与设计作品集：涵盖独立开发的 Polaris: AI Chat Navigator 与 Recap、重读 Apple HIG 系列研究，以及在优必选（UBTECH）、中海物业与设计咨询时期主导的智能硬件、B 端物联网平台与企业级体验设计案例。
+- [Projects](https://jefferyho.com/en/projects/): Projects and portfolio by Jeffery Ho — featuring independently built products Polaris: AI Chat Navigator and Recap, the Revisiting Apple HIG research series, and smart hardware, B2B IoT platform, and enterprise UX case studies for UBTECH, China Merchants Bank, OPPO, and Tencent.
+- [摄影](https://jefferyho.com/photography/): Jeffery Ho 的摄影作品集：收录获 Nothing CEO 点赞的 Nothing ear (1) 产品静物摄影、入围 Unsplash Awards 2020 Interiors 类别的建筑空间摄影与日常影像记录。
+- [Photography](https://jefferyho.com/en/photography/): Photography by Jeffery Ho — featuring the Nothing ear (1) product still-life series liked by Nothing's CEO, an Unsplash Awards 2020 Interiors finalist selection, and everyday architectural frames.
+- [工具](https://jefferyho.com/tools/): Jeffery Ho 日常高频使用的 15 款产品设计与独立开发工具清单：涵盖 Figma、Claude、Antigravity、Codex、Xcode、Linear、Hive、Notion 与 Cloudflare 等界面设计、AI Coding、灵感管理与边缘部署技术栈。
+- [Tools](https://jefferyho.com/en/tools/): Jeffery Ho's daily stack of 15 product design and indie development tools — spanning Figma, Claude, Antigravity, Codex, Xcode, Linear, Hive, Notion, and Cloudflare across interface design, AI coding, visual reference, and edge deployment.
+- [地图](https://jefferyho.com/map/): Jeffery Ho 的旅行与生活足迹地图：常住深圳，交互式记录走过的香港、上海、成都、重庆、杭州、长沙、桂林等 28 座城市与地区。
+- [Map](https://jefferyho.com/en/map/): Interactive footprint map of Jeffery Ho — based in Shenzhen, tracking 28 cities and regions visited across Hong Kong, Shanghai, Chengdu, Chongqing, Hangzhou, Guilin, and beyond.
+- [Jeffery's POP（中文）](https://jefferyho.com/music/): Jeffery's POP · Jeffery Ho 的 Spotify 常听音乐歌单：同步近期高频收听的 12 位歌手与 18 张专辑，支持站内浏览歌手专辑列表并直接试听曲目。
+- [Jeffery's POP (English)](https://jefferyho.com/en/music/): Jeffery's POP — Jeffery Ho's live-synced Spotify rotation of 12 most-listened artists and 18 top albums, complete with in-page discographies and audio track previews.
+
+## Writing
+
+- [2026 年终总结 / 2026 Year in Review](https://jefferyho.com/writing/2026-year-in-review/): Jeffery Ho 的 2026 年终总结：复盘从 81kg 减脂至 74kg 的饮食与训练计划、AI Coding 时代的情绪与专注力管理、主业与独立开发双线推进（独立上线 Polaris 与 Recap）、Swift 与 Chrome MV3 索引架构实践，以及 2027 年转向 AI 硬件与拆解 Agent 的新目标。 (Jeffery Ho's 2026 Year in Review — reflecting on fitness and mental focus in the AI coding era, shipping two solo products end-to-end, learning Swift/PhotoKit and Chrome MV3 indexing architectures, and 2027 goals.)
+- [找不到 ChatGPT 里的一个数字，我用一天做了个插件 / Couldn't find one number in ChatGPT, so I built an extension in a day](https://jefferyho.com/writing/polaris-story/): 独立产品 Polaris: AI Chat Navigator 的诞生故事：从行业调研时在数千字 ChatGPT 长对话中难以回溯市场数据的真实痛点出发，借助 Codex 用一天做出浏览器目录导航插件原型，开启白天做智能硬件、晚上独立开发产品的创作路径。 (The origin story behind Polaris: AI Chat Navigator — prototyping a browser table-of-contents extension in one day with Codex.)
+- [WWDC26 观后感（设计吐槽 & 期待） / WWDC26 takeaways: design gripes & hopes](https://jefferyho.com/writing/wwdc26/): 从产品设计师视角拆解 Apple WWDC26 的设计更新与行业信号：围绕 Liquid Glass 设计语言、端侧 Apple Intelligence 与 Agent 时代设计师角色演进、跨平台统一规范，以及 Xcode 27 横向拉伸释放的折叠屏适配信号展开探讨。 (Critical takeaways from Apple WWDC26 on Liquid Glass, on-device Apple Intelligence, cross-OS design unification, and foldable iPhone signals.)
+- [离冥想最近的一次“接触” / My closest brush with meditation](https://jefferyho.com/writing/meditation/): Jeffery Ho 记录 30 岁后面对高敏感（HSP）与过度思考的一次自我觉察：借由与 AI 的多轮对话识别不安全感引发的思维惯性，学会像观察列车驶过一样放下即时反射、减少精神内耗。 (A reflection on high sensitivity and overthinking at 30 — using AI conversations to let anxiety-driven mental loops pass like a train.)
+- [写在 30 岁前夕 / On the eve of turning 30](https://jefferyho.com/writing/before-turning-thirty/): Jeffery Ho 写在 30 岁生日前夕的阶段复盘：回顾身兼软件产品经理与交互设计的忙碌一年，思考摆脱外部环境依赖、结合 AI Coding 将个人思考转化为独立产品与公开写作，以自己作为事业支点。 (Reflecting on turning 30, straddling product management and UI/UX design, and embracing AI coding and public writing as an independent anchor.)
+- [Weekly 20 从内容分发到工具体验 / Weekly 20 · From content distribution to tool experience](https://jefferyho.com/writing/weekly-20/): Jeffery Ho 来深圳五周年的职业阶段梳理：回顾从早期互联网广告与媒体资源平台（围绕信息抓取与内容分发做业务设计），转向物联网与智能硬件领域（围绕软硬件交互与工具效率做体验设计）的思路演进。 (Tracing a five-year Shenzhen career transition from ad-media distribution platforms to IoT and smart-hardware tool experiences.)
+- [Weekly 19 设计师的面试官心得 / Weekly 19 · Notes from interviewing designers](https://jefferyho.com/writing/weekly-19/): 交互设计师首次担任招聘面试官的实战复盘：分享如何结合 Web 中台与 SaaS 产品现状校准候选人画像，以及在作品集与面谈中评估设计推理、主动性与团队匹配度的具体标准。 (Practical notes on interviewing product designers — calibrating candidate criteria around SaaS platform needs and evaluating design reasoning.)
+- [我的记录战队：flomo + 语雀 + Notion / My note-taking stack: flomo + Yuque + Notion](https://jefferyho.com/writing/my-recording-stack/): Jeffery Ho 在小红书分享的个人知识管理与记录工具组合：用 flomo 无负担捕捉日常碎片化想法，用语雀沉淀结构化长文与知识库，用 Notion 搭建与维护个人公开主页。 (Pairing flomo for fleeting notes, Yuque for structured long-form documentation, and Notion for maintaining a public personal site.)
+- [我的 flomo 心得，及 Notion、语雀、flomo 如何搭配使用 / My flomo notes, and how I pair Notion, Yuque and flomo](https://jefferyho.com/writing/flomo-notion-yuque/): 连续使用 flomo 27 天后整理的设计师记录方法论：按 WHY-HOW-WHAT 拆解微信服务号零打断的轻量记录路径，并分享将 flomo 作为碎片灵感素材库、搭配语雀结构化知识库与 Notion 个人网站的知识管理分工。 (A WHY-HOW-WHAT breakdown of frictionless memo capture with flomo alongside Yuque and Notion.)
+
+## Projects & Case Studies
+
+- [重读 HIG / Revisiting HIG](https://jefferyho.com/projects/rereading-hig/): 持续重读 Apple Human Interface Guidelines，把设计原则整理成一组公开写作。 (Revisiting Apple's Human Interface Guidelines and distilling its design principles into a public writing series.)
+- [小报童付费专栏 / Paid column on Xiaobaotong](https://jefferyho.com/projects/xiaobot-column/): 围绕产品设计、记录与个人成长建立的付费内容专栏。 (A paid newsletter column covering product design, note-taking workflows, and personal growth.)
+- [Telegram 设计分享频道 / Telegram design channel](https://jefferyho.com/projects/telegram-design-channel/): 在 Telegram 持续整理和分享设计、产品与工具信息。 (A Telegram channel curating design, product, and tool discoveries.)
+- [智能猫砂机系列的软件设计 / Smart litter box series software design](https://jefferyho.com/projects/smart-litter-box/): 在优必选主导 C10 至 C40 四代智能猫砂机的 App 产品规划与交互设计，打通远程清理、多猫如厕识别、便仓提醒及售后运营链路，支撑系列实现整体盈利。 (Led app product planning and interaction design across four generations of UBTECH smart litter boxes C10–C40.)
+- [物联网开放平台 / IoT open platform](https://jefferyho.com/projects/iot-open-platform/): 公司年度重点项目，通过把握设计调性、规则和引导、简化复杂任务构成第一版，已上线，个人职级获得晋级。 (A flagship IoT open platform designed from 0 to 1, establishing visual direction, design rules, and streamlined B2B workflows.)
+- [室内网关中控屏 / Indoor gateway control panel](https://jefferyho.com/projects/indoor-gateway-control-panel/): 10 寸中控屏交互设计，侧重点在补全功能和主页改版。 (Interaction design for a 10-inch indoor gateway control panel, focusing on core feature completion and a home screen redesign.)
+- [招商银行 · 天工设计平台的设计探索 / China Merchants Bank · Tiangong design platform exploration](https://jefferyho.com/projects/cmb-tiangong-design-exploration/): 面向招商银行活动运营场景，探索一款提升设计效率、释放运营资源的智能设计工具。 (Design exploration of an intelligent campaign design platform for China Merchants Bank.)
+- [OPPO ColorOS 社区设计 / OPPO ColorOS community design](https://jefferyho.com/projects/oppo-coloros-community/): 为 ColorOS 团队打造新版社区，负责整体视觉设计、视觉走查与项目交付。 (Visual design, design QA, and delivery for the redesigned OPPO ColorOS community.)
+- [招商证券 · 交易大师交互体验优化提案 / China Merchants Securities · Trading app UX proposal](https://jefferyho.com/projects/cms-trading-master/): 为招商证券交易大师平台提供改版方案，在与竞争公司比稿中讲述方案并赢得合作。 (UX redesign proposal for China Merchants Securities' desktop trading platform that won the competitive pitch.)
+- [腾讯 · 医疗健康官网设计策略提案 / Tencent · Healthcare website design strategy](https://jefferyho.com/projects/tencent-healthcare-website/): 为腾讯医疗健康官网提出视觉与信息策略，在咨询项目中形成可落地的设计方向。 (Visual and information architecture strategy for the Tencent Healthcare official website.)
+- [招商银行 · 天工设计平台提案 / China Merchants Bank · Tiangong design platform proposal](https://jefferyho.com/projects/cmb-tiangong-proposal/): 在设计咨询公司期间完成的代表性提案，为客户与团队带来方法和设计沉淀。 (A flagship design consultancy proposal for China Merchants Bank's Tiangong design platform.)
+
+## Revisiting Apple Human Interface Guidelines (HIG)
+
+- [写在开头 / Introduction](https://jefferyho.com/projects/rereading-hig/intro/): Jeffery Ho「重读 HIG」系列开篇：缘起于新版 Apple Human Interface Guidelines 全新改版的信息架构与全平台设计视野，记录边重读官方指南边沉淀交互设计思考的初衷及中文社区同路人索引。 (Opening note to Jeffery Ho's Revisiting HIG series.)
+- [新的 HIG 架构 / The new HIG structure](https://jefferyho.com/projects/rereading-hig/new-architecture/): 将新版 Apple Human Interface Guidelines 当作产品拆解其信息架构：对比旧版按设备分端的模式，分析 Platforms、Foundations、Patterns、Components 由面到点的递进层级，以及 Inputs 与 Technologies 的导航定位。 (Analyzing the information architecture of Apple's redesigned Human Interface Guidelines.)
+- [（一）Platforms / (1) Platforms](https://jefferyho.com/projects/rereading-hig/platforms/): 重读 Apple HIG 第一章 Platforms：结合手持握姿与操作热区、大屏多任务、桌面窗口、遥控焦点及抬腕通知处理，梳理 iOS、iPadOS、macOS、tvOS 与 watchOS 五大平台的显示特征与核心交互差异。 (Distilling hardware ergonomics, control reachability, and notification patterns across Apple platforms.)
+- [（二）Foundations / Accessibility / (2) Foundations / Accessibility](https://jefferyho.com/projects/rereading-hig/accessibility/): 重读 Apple HIG 无障碍设计指南（Accessibility）：围绕触控热区交互、VoiceOver 朗读适配、动态字号文本排版，以及色盲友好与 WCAG 色彩对比度校验，总结面向所有人的包容性交互设计要点。 (Touch targets, VoiceOver, Dynamic Type legibility, color-blindness, and WCAG contrast verification.)
+- [（三）Foundations / App icons、Brand、Color / (3) Foundations / App icons, Brand, Color](https://jefferyho.com/projects/rereading-hig/app-icons-brand-color/): 重读 Apple HIG 基础篇之应用图标、品牌与色彩：解析图标去文字化与图形化识别原则、克制融入品牌特征的方式、语义化与包容性色彩体系，以及 watchOS 纯黑背景等跨平台色彩考量。 (Graphic simplicity in icons, restrained brand expression, semantic color systems, and platform color rules.)
+- [（四）Foundations / Dark Mode、Icons / (4) Foundations / Dark Mode, Icons](https://jefferyho.com/projects/rereading-hig/dark-mode-icons/): 重读 Apple HIG 基础篇之深色模式与图标设计：探讨浅色与深色双外观适配、沉浸式内容应用纯深色界面策略、色彩对比度保障，以及界面图标本地化与 macOS 文档图标的栅格和出血位规范。 (Dual-appearance adaptation, dark-only media UIs, icon localization, and macOS document icon specs.)
+- [（五）Foundations / Images、Inclusion / (5) Foundations / Images, Inclusion](https://jefferyho.com/projects/rereading-hig/images-inclusion/): 重读 Apple HIG 基础篇之图像与包容性设计：梳理多设备真机图像分辨率测试与 tvOS 分层视差图像特性，以及包容性语言表达、避免性别与文化刻板印象、广义国际化符号与格式适配原则。 (Multi-device image testing, tvOS layered artwork, inclusive copywriting, and internationalization.)
+- [（六）Foundations / Layout、Materials / (6) Foundations / Layout, Materials](https://jefferyho.com/projects/rereading-hig/layout-materials/): 重读 Apple HIG 基础篇之布局与材质（Layout & Materials）：解析安全区域（Safe Area）、视觉层级排版与跨尺寸自适应布局原则，并梳理 iOS 与 macOS 半透明毛玻璃材质（Vibrancy 与 Blending）的使用场景。 (Safe Areas, visual hierarchy, adaptive layouts, and translucent vibrancy materials across iOS and macOS.)
+- [（七）Foundations / Motion、Right to left / (7) Foundations / Motion, Right to left](https://jefferyho.com/projects/rereading-hig/motion-right-to-left/): 重读 Apple HIG 基础篇之动效与从右到左（RTL）界面：探讨目标明确的反馈动效与减弱动态效果兼容，并系统拆解阿拉伯语等 RTL 语言环境下的文本对齐、数字字符、控件顺序与图标镜像翻转规则。 (Purposeful feedback motion alongside RTL text alignment, numeral, control ordering, and icon mirroring rules.)
+
+## Photography
+
+- [Nothing ear (1)](https://jefferyho.com/photography/nothing-ear-1/): 一组 Nothing ear (1) 产品摄影，收获了 Nothing CEO 的点赞。 (A product photography series of Nothing ear (1), liked by Nothing's CEO.)
+- [Unsplash 2020](https://jefferyho.com/photography/unsplash-2020/): Unsplash Awards 2020 Interiors 类别入围作品。 (Finalist in the Interiors category at Unsplash Awards 2020.)
+
+## About
+
+- [个人说明书 / A user manual for me](https://jefferyho.com/about/personal-manual/): Jeffery Ho（何显济）的个人说明书：介绍从中文系跨界到产品交互设计的经历、在深圳专注智能软硬件体验与设计项目管理的工作方式，以及 Unsplash 520 万浏览摄影与深圳咖啡探店等生活侧面。 (Personal user manual tracing Jeffery Ho's path from Chinese literature to smart-hardware interaction design in Shenzhen.)
+- [基于 SWOT 分析自己 / A SWOT analysis of myself](https://jefferyho.com/about/personal-swot/): Jeffery Ho 用 SWOT 框架对设计师职业能力的自我剖析：梳理设计咨询与产品规划复合背景带来的优势、个人能力边界与短板、智能硬件与垂直内容创作的机会，以及在信息过载下保持专注与健康的策略。 (A candid personal SWOT analysis mapping design consultancy strengths, skill boundaries, and focus habits.)
+- [和创造力有关的 6 个问题 / 6 questions about creativity](https://jefferyho.com/about/creativity-questions/): 受 Spotify Design 团队启发回答关于设计师与创造力的 6 个问题：从童年自制模型零件的巧思出发，分享不用「设计师」头衔定义的工作本质、桌面设备秩序、跨界启发来源与简约个人头像背后的故事。 (Answering six Spotify Design-inspired questions on creative origins, design philosophy, and influences.)
 
 Sitemap: https://jefferyho.com/sitemap.xml

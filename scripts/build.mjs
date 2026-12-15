@@ -294,6 +294,20 @@ const i18n = {
       musicLead: (artists, albums) => `Jeffery's POP — 近期在 Spotify 常听的 ${artists} 位歌手与 ${albums} 张专辑，支持站内查看专辑列表与曲目试听。`,
       seriesOverview: "专题概览",
     },
+    geo: {
+      projects:
+        "Jeffery Ho 的项目与设计作品集：涵盖独立开发的 Polaris: AI Chat Navigator 与 Recap、重读 Apple HIG 系列研究，以及在优必选（UBTECH）、中海物业与设计咨询时期主导的智能硬件、B 端物联网平台与企业级体验设计案例。",
+      writing:
+        "Jeffery Ho 的公开写作与设计思考：收录独立开发与 AI Coding 实践、年度总结、WWDC 设计观察、重读 Apple Human Interface Guidelines（HIG）系列笔记、flomo 与 Notion 记录工作流，以及关于个人与创造力的自述。",
+      photography:
+        "Jeffery Ho 的摄影作品集：收录获 Nothing CEO 点赞的 Nothing ear (1) 产品静物摄影、入围 Unsplash Awards 2020 Interiors 类别的建筑空间摄影与日常影像记录。",
+      tools: (n) =>
+        `Jeffery Ho 日常高频使用的 ${n} 款产品设计与独立开发工具清单：涵盖 Figma、Claude、Antigravity、Codex、Xcode、Linear、Hive、Notion 与 Cloudflare 等界面设计、AI Coding、灵感管理与边缘部署技术栈。`,
+      map: (n) =>
+        `Jeffery Ho 的旅行与生活足迹地图：常住深圳，交互式记录走过的香港、上海、成都、重庆、杭州、长沙、桂林等 ${n} 座城市与地区。`,
+      music: (artists, albums) =>
+        `Jeffery's POP · Jeffery Ho 的 Spotify 常听音乐歌单：同步近期高频收听的 ${artists} 位歌手与 ${albums} 张专辑，支持站内浏览歌手专辑列表并直接试听曲目。`,
+    },
     spotifyUi: {
       cardTitle: "Spotify",
       cardMeta: () => "Jeffery's POP",
@@ -420,6 +434,20 @@ const i18n = {
       mapLead: (n) => `Based in Shenzhen — ${n} cities and regions visited along the way. Select any city below to focus on the map.`,
       musicLead: (artists, albums) => `Jeffery's POP — my ${artists} most-listened artists and ${albums} top albums on Spotify, with in-page discographies and track previews.`,
       seriesOverview: "Series overview",
+    },
+    geo: {
+      projects:
+        "Projects and portfolio by Jeffery Ho — featuring independently built products Polaris: AI Chat Navigator and Recap, the Revisiting Apple HIG research series, and smart hardware, B2B IoT platform, and enterprise UX case studies for UBTECH, China Merchants Bank, OPPO, and Tencent.",
+      writing:
+        "Essays and design notes by Jeffery Ho — covering AI coding and indie product building, annual reviews, WWDC design critiques, the Revisiting Apple Human Interface Guidelines (HIG) series, flomo and Notion workflows, and reflections on design craft and creativity.",
+      photography:
+        "Photography by Jeffery Ho — featuring the Nothing ear (1) product still-life series liked by Nothing's CEO, an Unsplash Awards 2020 Interiors finalist selection, and everyday architectural frames.",
+      tools: (n) =>
+        `Jeffery Ho's daily stack of ${n} product design and indie development tools — spanning Figma, Claude, Antigravity, Codex, Xcode, Linear, Hive, Notion, and Cloudflare across interface design, AI coding, visual reference, and edge deployment.`,
+      map: (n) =>
+        `Interactive footprint map of Jeffery Ho — based in Shenzhen, tracking ${n} cities and regions visited across Hong Kong, Shanghai, Chengdu, Chongqing, Hangzhou, Guilin, and beyond.`,
+      music: (artists, albums) =>
+        `Jeffery's POP — Jeffery Ho's live-synced Spotify rotation of ${artists} most-listened artists and ${albums} top albums, complete with in-page discographies and audio track previews.`,
     },
     spotifyUi: {
       cardTitle: "Spotify",
@@ -1114,11 +1142,12 @@ function projectDetailCard(p, lang) {
 function projectsPage(lang) {
   const t = i18n[lang];
   const heading = t.sections.projects;
-  const description = t.curated.projectsLead;
+  const lead = t.curated.projectsLead;
+  const description = t.geo.projects;
   const panel = `        <section class="home index-page">
           <header class="index-head">
             <h1>${esc(heading)}</h1>
-            <p class="index-lead">${esc(description)}</p>
+            <p class="index-lead">${esc(lead)}</p>
           </header>
           <section class="home-sec" aria-labelledby="proj-indie">
             <div class="sec-head">
@@ -1151,14 +1180,15 @@ ${home.work.map((p) => projectDetailCard(p, lang)).join("\n")}
 function writingPage(lang) {
   const t = i18n[lang];
   const heading = t.sections.thoughts;
-  const description = t.curated.thoughtsLead;
+  const lead = t.curated.thoughtsLead;
+  const description = t.geo.writing;
   const rowOpts = { src: false };
   const higPage = bySlug["rereading-hig"];
   const higHeading = higPage[lang] ?? higPage.zh;
   const panel = `        <section class="home index-page index-writing">
           <header class="index-head">
             <h1>${esc(heading)}</h1>
-            <p class="index-lead">${esc(description)}</p>
+            <p class="index-lead">${esc(lead)}</p>
           </header>
           <ul class="writing-list writing-feed">
 ${home.writing.map((p) => writingRow(p, t, lang, t.date, rowOpts)).join("\n")}
@@ -1190,7 +1220,8 @@ ${home.about.map((p) => writingRow(p, t, lang, t.date, rowOpts)).join("\n")}
 function photographyPage(lang) {
   const t = i18n[lang];
   const heading = t.sections.photography;
-  const description = t.curated.photographyLead;
+  const lead = t.curated.photographyLead;
+  const description = t.geo.photography;
   const cards = home.photography
     .map((p) => {
       const title = p[lang] ?? p.zh;
@@ -1205,7 +1236,7 @@ function photographyPage(lang) {
   const panel = `        <section class="home index-page">
           <header class="index-head">
             <h1>${esc(heading)}</h1>
-            <p class="index-lead">${esc(description)}</p>
+            <p class="index-lead">${esc(lead)}</p>
           </header>
           <div class="featured-grid photo-index-grid">
 ${cards}
@@ -1231,7 +1262,8 @@ function toolCard(item, lang) {
 function toolsPage(lang) {
   const t = i18n[lang];
   const heading = t.sections.tools;
-  const description = t.curated.toolsLead;
+  const lead = t.curated.toolsLead;
+  const description = t.geo.tools(tools.length);
   const filterLabel = lang === "en" ? "Filter by category" : "按分类筛选";
   const filtersHtml = toolCategories
     .map((cat) => {
@@ -1242,7 +1274,7 @@ function toolsPage(lang) {
   const panel = `        <section class="home index-page">
           <header class="index-head">
             <h1>${esc(heading)}</h1>
-            <p class="index-lead">${esc(description)}</p>
+            <p class="index-lead">${esc(lead)}</p>
           </header>
           <div class="tools-filters" role="group" aria-label="${filterLabel}">
 ${filtersHtml}
@@ -1258,7 +1290,8 @@ ${tools.map((item) => toolCard(item, lang)).join("\n")}
 function mapPage(lang) {
   const t = i18n[lang];
   const heading = t.sections.map;
-  const description = t.curated.mapLead(footprints.length);
+  const lead = t.curated.mapLead(footprints.length);
+  const description = t.geo.map(footprints.length);
   const groups = [];
   for (const place of footprints) {
     const key = place.home ? t.mapUi.baseGroup : place.date.slice(0, 7).replace("-", ".");
@@ -1298,7 +1331,7 @@ ${list
   const panel = `        <section class="home index-page index-map">
           <header class="index-head">
             <h1>${esc(heading)}</h1>
-            <p class="index-lead">${esc(description)}</p>
+            <p class="index-lead">${esc(lead)}</p>
           </header>
           <div class="map-frame">
             <div class="map-canvas" data-map data-map-hl="${lang === "en" ? "en" : "zh-CN"}" data-open-label="${esc(t.mapUi.openGmaps)}" data-leaflet-css="${LEAFLET_CSS_URL}" data-leaflet-js="${LEAFLET_JS_URL}" role="region" aria-label="${esc(t.mapUi.label)}"></div>
@@ -1316,7 +1349,7 @@ function musicPage(lang) {
   const t = i18n[lang];
   const ui = t.spotifyUi;
   const heading = t.sections.music;
-  const description = t.curated.musicLead(spotifyArtists.length, spotifyAlbums.length);
+  const description = t.geo.music(spotifyArtists.length, spotifyAlbums.length);
   const tabs = [
     ["artists", ui.tabArtists, spotifyArtists.length],
     ["albums", ui.tabAlbums, spotifyAlbums.length],
@@ -1605,7 +1638,7 @@ function articlePage(p) {
   const metaTable = p.meta
     ? `<dl class="facts">${Object.entries(p.meta).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`
     : "";
-  const lead = summaryZh && p.section === "projects" ? `<p class="lead">${esc(summaryZh)}</p>` : "";
+  const lead = summaryZh && p.section === "projects" && !p.parent ? `<p class="lead">${esc(summaryZh)}</p>` : "";
   const external = p.external
     ? `<a class="n-card n-card-source" href="${esc(p.external.href)}" rel="noopener" target="_blank"><span class="n-card-title">${p.external.verb ?? (d.imported ? "原文发布于" : bodyHtml ? "同步发布于" : "阅读原文")} · ${esc(p.external.label)}</span><span class="n-card-host">${esc(new URL(p.external.href).hostname.replace(/^www\./, ""))}</span></a>`
     : "";

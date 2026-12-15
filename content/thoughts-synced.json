@@ -10,7 +10,11 @@
       "slug": "2026-year-in-review",
       "zh": "2026 年终总结",
       "en": "2026 Year in Review",
-      "created": "2026-12-10T13:11:05.536Z"
+      "created": "2026-12-10T13:11:05.536Z",
+      "summary": {
+        "zh": "Jeffery Ho 的 2026 年终总结：复盘从 81kg 减脂至 74kg 的饮食与训练计划、AI Coding 时代的情绪与专注力管理、主业与独立开发双线推进（独立上线 Polaris 与 Recap）、Swift 与 Chrome MV3 索引架构实践，以及 2027 年转向 AI 硬件与拆解 Agent 的新目标。",
+        "en": "Jeffery Ho's 2026 Year in Review — reflecting on fitness and mental focus in the AI coding era, shipping two solo products end-to-end (Polaris and Recap), learning Swift/PhotoKit and Chrome MV3 indexing architectures, personal milestones, and 2027 goals around AI hardware and agent harnesses."
+      }
     }
   ]
 }

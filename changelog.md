@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 · 为全站可分享页面补齐双语 GEO 描述并完善 llms.txt 索引
+
+- 为此前依赖正文首段截断或通用英文模板的 21 篇文章页（`content/thoughts-synced.json` 中的《2026 年终总结》，以及 `content/pages.mjs` 中的 8 篇写作文章、9 篇「重读 HIG」章节与 3 篇关于页）补齐手写双语 `summary`（`zh` / `en`）：统一写入 `<meta name="description">`、`itemprop="description"`、`og:description`、`twitter:description`、`BlogPosting` JSON-LD `description` 与顶栏「分享此页」浮层（`data-share-desc` / `data-share-desc-en`），同时限制 `.lead` 仅在顶层项目页渲染，保持所有文章与 HIG 章节可见正文不变。
+- 在 `scripts/build.mjs` 中为 6 个二级频道页（中英文共 12 页：`/projects/`、`/writing/`、`/photography/`、`/tools/`、`/map/`、`/music/`）新增独立双语 `geo` 描述，作用于页面 `<head>` 元数据、`CollectionPage` JSON-LD `description` 与分享卡片描述；页面内可见副标题（`.index-lead`）以及首页、项目页、摄影详情页既有核准文案保持不变。
+- 更新 `content/llms.txt`（构建同步至 `public/llms.txt`）：在保留既有个人简介、Polaris、Recap 与 Profiles 核准段落不变的前提下，按 `Sections`、`Writing`、`Projects & Case Studies`、`Revisiting Apple Human Interface Guidelines (HIG)`、`Photography` 与 `About` 结构化收录全站 48 个规范可分享 URL 及其 GEO 描述；新增自动化测试 `scripts/geo-desc.test.mjs`。
+- 验证方式：`npm run build`、`npm test`（26 项通过，覆盖全站 50 个 HTML 页面的 GEO 元数据一致性、双语分享描述、可见文案隔离及 `llms.txt` 对 `sitemap.xml` 48 条 URL 的全覆盖校验）、`xmllint --noout public/sitemap.xml`、`npx wrangler deploy --dry-run`、`npm run deploy` 以及线上实测页面 `og:description` / JSON-LD 与 `/llms.txt`。
+
 ## 2026-12-15 · 优化 Notion 图片读取管线优先下载高清原图并更新《2026 年终总结》
 
 - 优化 `scripts/notion-sync.mjs` 的图片读取与保存管线（`resolveImageUrls`、`saveImageBuffer`）：
