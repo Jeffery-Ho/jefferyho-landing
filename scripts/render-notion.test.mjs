@@ -119,3 +119,11 @@ test("pickShareMedia prefers Notion page cover over body images", () => {
   assert.equal(pickShareMedia({ body })?.file, "post/01.jpg");
   assert.equal(pickShareMedia({ body }, { ogCover: true }), null);
 });
+
+test("renderBlocks uses ctx.mediaUrl when provided for cache-busted image paths", () => {
+  const html = renderBlocks([img("post/01.png")], {
+    ...ctx,
+    mediaUrl: (file) => `/media/${file}?v=deadbeef`,
+  });
+  assert.match(html, /src="\/media\/post\/01\.png\?v=deadbeef"/);
+});

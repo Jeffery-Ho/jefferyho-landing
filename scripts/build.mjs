@@ -1568,6 +1568,7 @@ function articlePage(p) {
   const url = SITE + urlOf(p);
   const ctx = {
     media: `${BASE}media/`,
+    mediaUrl: (file) => (existsSync(join(OUT, "media", file)) ? imgUrl(`media/${file}`) : `${BASE}media/${file}`),
     resolveLink: resolver(p),
     collection: () => (p.slug === "rereading-hig" ? chapterList() : null),
     fallbackAlt: p.section === "photography" ? p.zh : "",

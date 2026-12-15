@@ -109,7 +109,8 @@ export function inferredAlt(nodes, index, { fallbackAlt = "", asShownAlt = "" } 
 
 function image(n, ctx, alt = "") {
   const cap = n.caption?.length ? `<figcaption>${rich(n.caption, ctx)}</figcaption>` : "";
-  return `<figure class="n-image"><img src="${ctx.media}${esc(n.file)}" width="${n.w}" height="${n.h}" alt="${esc(alt)}" loading="lazy" decoding="async">${cap}</figure>`;
+  const src = ctx.mediaUrl ? ctx.mediaUrl(n.file) : `${ctx.media}${n.file}`;
+  return `<figure class="n-image"><img src="${esc(src)}" width="${n.w}" height="${n.h}" alt="${esc(alt)}" loading="lazy" decoding="async">${cap}</figure>`;
 }
 
 function host(href) {

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15 · 优化 Notion 图片读取管线优先下载高清原图并更新《2026 年终总结》
+
+- 优化 `scripts/notion-sync.mjs` 的图片读取与保存管线（`resolveImageUrls`、`saveImageBuffer`）：
+  - 对 Notion 附件与内置存储图片优先请求 `/api/v3/getSignedFileUrls` 获取签名原图直链下载，失败时再回退至 `/image/` 代理地址；外链图片继续优先直连原地址。
+  - 移除统一强制 `sips -Z 1600` 限高与 JPEG 78 有损转码：宽度不超过 `2400px` 且体积不超过 `4 MiB` 的原生 `png` / `jpg` / `webp` 直接无损保留原图（彻底修复竖版长截图因高度受限被压缩至 `222px` 宽及小尺寸照片被反向放大二次压缩失真的问题）；超宽图片仅按宽度等比缩放并保留 PNG 格式或高质量 JPEG（`88`）；新增单元测试 `scripts/notion-sync.test.mjs`。
+- 在 `scripts/render-notion.mjs` 与 `scripts/build.mjs` 中为正文图片补充 `?v=<hash>` 内容版本参数（`ctx.mediaUrl`），避免同名图片更新后命中浏览器与边缘节点 7 天强缓存。
+- 重新同步《2026 年终总结》（`2026-year-in-review`）的最新 Notion 正文与 5 张高清原图（`01.png` `720×2254`、`02.png` `720×5180`、`03.jpg` `768×1024`、`04.jpg` `768×1024`、`cover.jpg` `2172×724`）并部署上线。
+- 验证方式：`npm run sync -- 2026-year-in-review`、`npm run build`、`npm test`（23 项通过）、`xmllint --noout public/sitemap.xml`、`npx wrangler deploy --dry-run`、`npm run deploy`，以及线上实测 `https://jefferyho.com/writing/2026-year-in-review/` 最新正文与 5 张高清原图 HTTP 200 响应及原始字节体积。
+
 ## 2026-12-14 · Notion 页面配置 Cover 时优先用作分享链接封面图
 
 - 在 `scripts/notion-sync.mjs` 中新增 `downloadCover()`：同步 Notion 页面时自动读取 `format.page_cover`（兼容外链、Notion 内置封面路径与上传附件），压缩保存至 `public/media/<slug>/cover.(jpg|gif)` 并将尺寸与路径写入 `content/notion/<id>.json` 的 `cover` 字段。

@@ -4,11 +4,11 @@
  "icon": "/icons/document_red.svg",
  "cover": {
   "file": "2026-year-in-review/cover.jpg",
-  "w": 1600,
-  "h": 533
+  "w": 2172,
+  "h": 724
  },
  "created": "2026-12-10T13:11:05.536Z",
- "edited": "2026-12-14T15:51:41.964Z",
+ "edited": "2026-12-15T04:24:33.817Z",
  "titles": {
   "4322fd95-f55e-8025-9f51-c9840e0ac088": "2026年终总结",
   "4609df01-dda7-4b6e-b016-0c96942aee8a": "Jeffery Studio"
@@ -85,9 +85,9 @@
          "image.png"
         ]
        ],
-       "file": "2026-year-in-review/01.jpg",
-       "w": 511,
-       "h": 1600
+       "file": "2026-year-in-review/01.png",
+       "w": 720,
+       "h": 2254
       }
      ]
     },
@@ -104,9 +104,9 @@
          "image.png"
         ]
        ],
-       "file": "2026-year-in-review/02.jpg",
-       "w": 222,
-       "h": 1600
+       "file": "2026-year-in-review/02.png",
+       "w": 720,
+       "h": 5180
       }
      ]
     }
@@ -251,8 +251,8 @@
     ]
    ],
    "file": "2026-year-in-review/03.jpg",
-   "w": 1200,
-   "h": 1600
+   "w": 768,
+   "h": 1024
   },
   {
    "t": "bulleted_list",
@@ -455,8 +455,8 @@
     ]
    ],
    "file": "2026-year-in-review/04.jpg",
-   "w": 1200,
-   "h": 1600
+   "w": 768,
+   "h": 1024
   },
   {
    "t": "bulleted_list",
@@ -603,6 +603,15 @@
    "r": [
     [
      "稳定增加存款"
+    ]
+   ]
+  },
+  {
+   "t": "bulleted_list",
+   "id": "4372fd95-f55e-80e9-a6ed-f01dfe769d3c",
+   "r": [
+    [
+     "认真学习日语课程，准备考证"
     ]
    ]
   },
