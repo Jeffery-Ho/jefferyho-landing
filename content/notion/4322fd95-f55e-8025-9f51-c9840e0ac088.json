@@ -8,7 +8,7 @@
   "h": 724
  },
  "created": "2026-12-10T13:11:05.536Z",
- "edited": "2026-12-15T04:24:33.817Z",
+ "edited": "2026-12-16T02:57:00.000Z",
  "titles": {
   "4322fd95-f55e-8025-9f51-c9840e0ac088": "2026年终总结",
   "4609df01-dda7-4b6e-b016-0c96942aee8a": "Jeffery Studio"
@@ -550,7 +550,156 @@
   },
   {
    "t": "text",
-   "id": "4342fd95-f55e-80a8-9353-eef1860e37ff"
+   "id": "4382fd95-f55e-80d0-8fc9-f21959a7a911"
+  },
+  {
+   "t": "sub_header",
+   "id": "4382fd95-f55e-8075-b558-e9032e6ccc6b",
+   "r": [
+    [
+     "X高光时刻"
+    ]
+   ]
+  },
+  {
+   "t": "bulleted_list",
+   "id": "4382fd95-f55e-8048-a35f-cf76523c2e16",
+   "r": [
+    [
+     "被61关注"
+    ]
+   ]
+  },
+  {
+   "t": "column_list",
+   "id": "4382fd95-f55e-8043-ba3b-ef7454e48c95",
+   "c": [
+    {
+     "t": "column",
+     "id": "4382fd95-f55e-802f-9a16-c2900a242757",
+     "ratio": 0.5,
+     "c": [
+      {
+       "t": "image",
+       "id": "4382fd95-f55e-8063-9322-fddf53aedb37",
+       "r": [
+        [
+         "image.png"
+        ]
+       ],
+       "file": "2026-year-in-review/05.png",
+       "w": 1274,
+       "h": 1214
+      }
+     ]
+    },
+    {
+     "t": "column",
+     "id": "4382fd95-f55e-809a-9dde-c7fa77738e40",
+     "ratio": 0.5,
+     "c": [
+      {
+       "t": "image",
+       "id": "4382fd95-f55e-802e-bc14-fac876b23c54",
+       "r": [
+        [
+         "image.png"
+        ]
+       ],
+       "file": "2026-year-in-review/06.png",
+       "w": 1196,
+       "h": 1710
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "bulleted_list",
+   "id": "4342fd95-f55e-80a8-9353-eef1860e37ff",
+   "r": [
+    [
+     "被苏老师关注"
+    ]
+   ]
+  },
+  {
+   "t": "image",
+   "id": "4382fd95-f55e-802b-9357-fdb9d8eb13b3",
+   "r": [
+    [
+     "image.png"
+    ]
+   ],
+   "file": "2026-year-in-review/07.png",
+   "w": 1272,
+   "h": 1150
+  },
+  {
+   "t": "bulleted_list",
+   "id": "4382fd95-f55e-80ef-8ad3-c3636583bd24",
+   "r": [
+    [
+     "被"
+    ],
+    [
+     "nowdex",
+     [
+      [
+       "a",
+       "https://nowdex.app/"
+      ]
+     ]
+    ],
+    [
+     "的作者关注p"
+    ]
+   ]
+  },
+  {
+   "t": "image",
+   "id": "4382fd95-f55e-801a-ac94-dffa2c79f75c",
+   "r": [
+    [
+     "image.png"
+    ]
+   ],
+   "file": "2026-year-in-review/08.png",
+   "w": 1278,
+   "h": 1192
+  },
+  {
+   "t": "bulleted_list",
+   "id": "4382fd95-f55e-809c-bedb-d297e5efe8d2",
+   "r": [
+    [
+     "在X上被"
+    ],
+    [
+     "no fusion",
+     [
+      [
+       "a",
+       "https://www.nofusion.app/en/"
+      ]
+     ]
+    ],
+    [
+     "的作者关注"
+    ]
+   ]
+  },
+  {
+   "t": "image",
+   "id": "4382fd95-f55e-803b-ad71-c48720db595e",
+   "r": [
+    [
+     "image.png"
+    ]
+   ],
+   "file": "2026-year-in-review/09.png",
+   "w": 1276,
+   "h": 1138
   },
   {
    "t": "sub_header",
