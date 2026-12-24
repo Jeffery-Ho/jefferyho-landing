@@ -689,10 +689,13 @@ export default {
     if (location) return Response.redirect(location, 301);
 
     const response = await env.ASSETS.fetch(request);
+    const out = new Response(response.body, response);
+    out.headers.set("X-Content-Type-Options", "nosniff");
+    out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     const cacheControl = cachePolicy(url);
-    if (!cacheControl || !response.ok) return response;
-    const cached = new Response(response.body, response);
-    cached.headers.set("Cache-Control", cacheControl);
-    return cached;
+    if (cacheControl && response.ok) {
+      out.headers.set("Cache-Control", cacheControl);
+    }
+    return out;
   },
 };
