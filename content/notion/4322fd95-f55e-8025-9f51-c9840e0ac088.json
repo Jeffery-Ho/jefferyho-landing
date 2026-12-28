@@ -8,7 +8,7 @@
   "h": 724
  },
  "created": "2026-12-10T13:11:05.536Z",
- "edited": "2026-12-16T07:28:45.032Z",
+ "edited": "2026-12-25T06:57:42.469Z",
  "titles": {
   "4322fd95-f55e-8025-9f51-c9840e0ac088": "2026年终总结",
   "4609df01-dda7-4b6e-b016-0c96942aee8a": "Jeffery Studio"
@@ -616,6 +616,27 @@
   },
   {
    "t": "bulleted_list",
+   "id": "4412fd95-f55e-8030-8040-ed4680336290",
+   "r": [
+    [
+     "被readmate的作者clu关注"
+    ]
+   ]
+  },
+  {
+   "t": "image",
+   "id": "4412fd95-f55e-80ce-b214-ea342cef808f",
+   "r": [
+    [
+     "image.png"
+    ]
+   ],
+   "file": "2026-year-in-review/07.png",
+   "w": 1274,
+   "h": 1418
+  },
+  {
+   "t": "bulleted_list",
    "id": "4342fd95-f55e-80a8-9353-eef1860e37ff",
    "r": [
     [
@@ -631,7 +652,7 @@
      "image.png"
     ]
    ],
-   "file": "2026-year-in-review/07.png",
+   "file": "2026-year-in-review/08.png",
    "w": 1272,
    "h": 1150
   },
@@ -664,7 +685,7 @@
      "image.png"
     ]
    ],
-   "file": "2026-year-in-review/08.png",
+   "file": "2026-year-in-review/09.png",
    "w": 1278,
    "h": 1192
   },
@@ -697,7 +718,7 @@
      "image.png"
     ]
    ],
-   "file": "2026-year-in-review/09.png",
+   "file": "2026-year-in-review/10.png",
    "w": 1276,
    "h": 1138
   },
